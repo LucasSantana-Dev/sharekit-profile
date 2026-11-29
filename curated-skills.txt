@@ -47,6 +47,7 @@ streamer-mode
 sync-memories
 tdd
 test-driven-development
+test-integrity-audit
 three-man-team
 verify-before-done
 xp
