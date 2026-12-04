@@ -6,17 +6,27 @@
 #   way Claude Code names it (~/.claude/projects/<cwd with : \ / . as ->/memory)
 #   and the project name is the cwd basename.
 #
+# Where the brain is and how it is pushed come from brain-path.sh:
+#   direct (local default): commit on the clone's branch and push it.
+#   pr (cloud default):     commit on chore/brain-sync-<project>-<utc stamp> cut from
+#                           origin/<default>, push that branch, open a pull request
+#                           with `gh api` and squash-merge it (BRAIN_PR_MERGE=0 leaves
+#                           it open). A cloud clone is a detached HEAD and pushes to
+#                           the default branch are refused there, so direct mode
+#                           cannot work in a cloud session.
+#
+# Cloud sessions have no ~/.claude/projects memory: export the project memory
+# (memory tools) into a directory first and pass it as the first argument.
+#
 # Why the copy step: the brain only receives what is already inside
 # $BRAIN/memory. Per-project memory lives in ~/.claude/projects/<slug>/memory,
 # and nothing copied it over, so a session that only wrote project memory got
 # "nothing to push" while its notes stayed on this machine (seen 2026-11-09).
-# Earlier projects had been copied by hand.
 
 set -e  # fail loud
 
-# An unset env var is not an unmounted disk; the reachability test is the guard.
-DEV_ROOT="${DEV_ROOT:-$HOME/dev}"
-BRAIN="${DEV_ROOT}/knowledge-brain"
+# shellcheck source=brain-path.sh
+. "$(dirname "$0")/brain-path.sh"
 
 # Mount guard (standards/knowledge-brain.md §1): fail loud, never silent.
 if [ ! -d "$BRAIN/.git" ]; then
@@ -24,7 +34,11 @@ if [ ! -d "$BRAIN/.git" ]; then
   exit 1
 fi
 
-# --- Copy this project's memory into the brain -------------------------------
+case "$BRAIN_PUSH_MODE" in
+  direct|pr) ;;
+  *) echo "BLOCKED: BRAIN_PUSH_MODE must be direct or pr, got '$BRAIN_PUSH_MODE'." >&2; exit 1 ;;
+esac
+
 if [ -n "$1" ]; then
   PROJ_MEM="$1"
 else
@@ -35,6 +49,25 @@ fi
 PROJ_NAME="${2:-$(basename "$(pwd)")}"
 INDEX="$BRAIN/memory/INDEX_${PROJ_NAME}.md"
 
+# --- PR mode: start from the remote default branch -----------------------------
+# Done before the copy so the copied files land on the new branch. A dirty tree
+# would be carried over or refuse the checkout, so require a clean one.
+if [ "$BRAIN_PUSH_MODE" = pr ]; then
+  if [ -n "$(git -C "$BRAIN" status --porcelain)" ]; then
+    echo "BLOCKED: $BRAIN has uncommitted changes; PR mode needs a clean clone. Nothing was pushed." >&2
+    exit 1
+  fi
+  BASE="$(git -C "$BRAIN" symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null | sed 's#^origin/##')"
+  BASE="${BASE:-main}"
+  git -C "$BRAIN" fetch -q origin "$BASE" || {
+    echo "BLOCKED: git fetch origin $BASE failed, nothing was pushed." >&2
+    exit 1
+  }
+  SYNC_BRANCH="chore/brain-sync-$(printf '%s' "$PROJ_NAME" | tr -c 'A-Za-z0-9._-' '-')-$(date -u +%Y%m%d%H%M%S)"
+  git -C "$BRAIN" checkout -q -B "$SYNC_BRANCH" FETCH_HEAD
+fi
+
+# --- Copy this project's memory into the brain -------------------------------
 if [ -d "$PROJ_MEM" ] && [ -d "$BRAIN/memory" ]; then
   copiados=0
   for f in "$PROJ_MEM"/*.md; do
@@ -45,8 +78,10 @@ if [ -d "$PROJ_MEM" ] && [ -d "$BRAIN/memory" ]; then
     if [ -e "$alvo" ] && ! cmp -s "$f" "$alvo"; then
       # Same name, different content: only overwrite our own earlier copy,
       # never another project's note that happens to share the file name.
-      if ! { [ -e "$INDEX" ] && grep -q "($n)" "$INDEX"; }; then
+      # The index links notes as (name.md) or as [[name]], so match the stem.
+      if ! { [ -e "$INDEX" ] && grep -qF "${n%.md}" "$INDEX"; }; then
         echo "BLOCKED: $n already exists in the brain from another source; rename it in $PROJ_MEM. Nothing was pushed." >&2
+        git -C "$BRAIN" checkout -q -- memory 2>/dev/null || true
         exit 1
       fi
     fi
@@ -89,9 +124,44 @@ fi
 
 if git -C "$BRAIN" diff --cached --quiet; then
   echo "knowledge-brain: nothing to push"
-else
-  n=$(git -C "$BRAIN" diff --cached --name-only | wc -l | tr -d ' ')
-  git -C "$BRAIN" commit -q -m "chore: knowledge-brain sync from ${PROJ_NAME} session"
+  exit 0
+fi
+
+n=$(git -C "$BRAIN" diff --cached --name-only | wc -l | tr -d ' ')
+MSG="chore: knowledge-brain sync from ${PROJ_NAME} session"
+git -C "$BRAIN" commit -q -m "$MSG"
+
+if [ "$BRAIN_PUSH_MODE" = direct ]; then
   git -C "$BRAIN" push -q
   echo "knowledge-brain pushed: $n arquivo(s), commit $(git -C "$BRAIN" rev-parse --short HEAD)"
+  exit 0
+fi
+
+# --- PR mode: push the branch, open and merge the PR ---------------------------
+git -C "$BRAIN" push -q -u origin "$SYNC_BRANCH" || {
+  echo "BLOCKED: brain push failed (branch $SYNC_BRANCH). Nothing reached the remote." >&2
+  exit 1
+}
+echo "knowledge-brain branch pushed: $SYNC_BRANCH, $n arquivo(s), commit $(git -C "$BRAIN" rev-parse --short HEAD)"
+
+REPO="$(git -C "$BRAIN" remote get-url origin | sed -E 's#\.git$##; s#^.*[:/]([^/]+/[^/]+)$#\1#')"
+if ! command -v gh >/dev/null 2>&1; then
+  echo "BRAIN_PR_TODO: open a PR on $REPO from $SYNC_BRANCH into $BASE (gh not installed)."
+  exit 0
+fi
+PR_NUM="$(gh api "repos/$REPO/pulls" -f title="$MSG" -f head="$SYNC_BRANCH" -f base="$BASE" \
+  -f body="Memory sync from the ${PROJ_NAME} session ($n file(s))." --jq .number)" || {
+  echo "BRAIN_PR_TODO: branch $SYNC_BRANCH is pushed, but opening the PR failed; open it on $REPO." >&2
+  exit 1
+}
+echo "knowledge-brain PR: https://github.com/$REPO/pull/$PR_NUM"
+
+if [ "${BRAIN_PR_MERGE:-1}" = 1 ]; then
+  if gh api -X PUT "repos/$REPO/pulls/$PR_NUM/merge" -f merge_method=squash -f commit_title="$MSG (#$PR_NUM)" >/dev/null; then
+    gh api -X DELETE "repos/$REPO/git/refs/heads/$SYNC_BRANCH" >/dev/null 2>&1 || true
+    echo "knowledge-brain PR #$PR_NUM merged into $BASE"
+  else
+    echo "BRAIN_PR_TODO: PR #$PR_NUM is open but the merge failed; merge it on $REPO." >&2
+    exit 1
+  fi
 fi

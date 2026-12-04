@@ -2,7 +2,7 @@
 
 **When to run Phase 5:**
 - Memory or graph changed this session (not pure recall).
-- External HD is mounted (mount guard §1 in mount-guard.sh).
+- The brain clone is reachable (mount guard §1 in mount-guard.sh): External HD mounted locally, or the knowledge-brain repo attached in a cloud session.
 
 **When to skip Phase 5:**
 - Recall-only session with no writes.
@@ -20,7 +20,7 @@ Note: the SessionEnd `sync push` hook mirrors the claude-env harness, skills and
 - Graph: Compare `graphify-out/graph.json` node count to prior via `jq '.nodes | length'`.
 
 **Push protocol**
-See `references/push-protocol.sh` — fail loud if mount guard blocks; never retry silently.
+See `references/push-protocol.sh`: fail loud if mount guard blocks; never retry silently. Mode `direct` (local) pushes the clone's branch; mode `pr` (cloud default, or `BRAIN_PUSH_MODE=pr`) opens and merges a PR. In the cloud pass the exported memory dir and a project name (SKILL.md, Cloud sessions).
 
 ## Idempotency safeguard
 

@@ -14,6 +14,13 @@ set -euo pipefail
 HTML="${1:-index.html}"
 CANON="${2:-$HOME/.claude/skills}"
 
+# A cloud session's ~/.claude/skills holds only the skills synced to that container,
+# not the operator's canonical set, so every page entry would read as stale there.
+if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] && [ -z "${2:-}" ]; then
+  echo "SKIP: cloud session, ~/.claude/skills is not the canonical set (run on the operator machine)."
+  exit 0
+fi
+
 if [ ! -d "$CANON" ]; then
   echo "SKIP: canonical dir '$CANON' not present (run on the operator machine)."
   exit 0

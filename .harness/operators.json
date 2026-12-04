@@ -5,7 +5,10 @@
     {
       "name": "Lucas Santana",
       "github": "LucasSantana-Dev",
-      "emails": ["lucas.diassantana@gmail.com"],
+      "emails": [
+        "lucas.diassantana@gmail.com",
+        "98131142+LucasSantana-Dev@users.noreply.github.com"
+      ],
       "role": "owner"
     }
   ]

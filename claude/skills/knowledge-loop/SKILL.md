@@ -37,9 +37,10 @@ so capture and retrieval stop being separate manual acts.
 ## Workflow
 
 **Mount guard (required before any RAG/brain op, `standards/skill-authoring.md §mount-guard`):**
-run [references/mount-guard.sh](references/mount-guard.sh) — if External HD is unmounted,
-surface `BLOCKED: External HD unmounted — RAG/vault unreachable` and halt; do not return
+run [references/mount-guard.sh](references/mount-guard.sh). If External HD is unmounted,
+surface `BLOCKED: External HD unmounted, RAG/vault unreachable` and halt; do not return
 empty recall as if the index were searched. In close mode the guard is per phase, see Close mode.
+In a cloud session the guard passes when a knowledge-brain clone is present; see Cloud sessions.
 
 ### Phase 1 — Query (always)
 Invoke `/recall` (MCP: `rag_query(query="<topic>", top=5)`) with the user's question
@@ -79,6 +80,30 @@ executed by [references/push-protocol.sh](references/push-protocol.sh).
 verified 2026-08-29, no hook references that script on any event, so nothing was pushing and
 the sentence was a phantom guardrail. `knowledge-loop-nudge.sh` (below) reminds you to run
 the loop; it does not push for you.
+
+## Cloud sessions (claude.ai/code, `CLAUDE_CODE_REMOTE=true`)
+
+There is no external drive, no `~/.claude/projects/*/memory` and no RAG index in a cloud
+container. The brain is still reachable when the `knowledge-brain` repo is attached to the
+session; [references/brain-path.sh](references/brain-path.sh) finds the clone (sibling of the
+repo, child of the cwd, `/home/user/knowledge-brain`, or `KNOWLEDGE_BRAIN_DIR`).
+
+- **Recall:** `rag_query` is local-only. Say `RAG: local-only, grep fallback` and search the
+  clone (`grep -ril "<term>" "$BRAIN/memory"`) plus the session's memory tools. Phase 3 is
+  `SKIPPED: no RAG index in the cloud`.
+- **Capture:** project memory lives behind the memory tools (`memory_list`/`memory_read`),
+  not on disk. Export it first: write each document verbatim to a temp dir (`MEMORY.md`
+  included), then pass that dir to the push. Use a project name of its own (for example
+  `<project>-cloud`) so `INDEX_<name>.md` never overwrites the index a local install pushes.
+- **Identity:** the clone's git author is the platform default. Set the owner's
+  `user.name`/`user.email` in the clone before pushing (no AI author, `standards/` attribution rules).
+- **Push:** `push-protocol.sh <export-dir> <name>` runs in PR mode by default in the cloud:
+  branch `chore/brain-sync-<name>-<stamp>` from `origin/main`, PR via `gh api`, squash
+  merge (`BRAIN_PR_MERGE=0` leaves it open). The cloud proxy accepts a push of a new branch
+  but refuses direct pushes to `main` and branch deletes, so the merged branch stays on
+  the remote. If the merge is refused, report the PR link as `BLOCKED: brain PR open`.
+- **Privacy:** the brain is a private repo. Still never copy tokens, keys or `.env` values;
+  grep the export for them before pushing.
 
 ## Checkpoint mode — what a mid-session stopping point runs
 
