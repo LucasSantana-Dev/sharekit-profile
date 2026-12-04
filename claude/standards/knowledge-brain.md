@@ -33,6 +33,10 @@ fi
 "Drive unmounted" is a hard stop, not a reason to guess. `[ -f "$SYM/x.md" ]` false
 during an unmount means unknown, not absent: never delete or reconcile on it.
 
+Cloud sessions (`CLAUDE_CODE_REMOTE=true`) have no drive: the guard is the knowledge-brain
+clone attached to the session, resolved by `knowledge-loop/references/brain-path.sh`, and the
+push goes through a PR (`push-protocol.sh`, PR mode). See knowledge-loop SKILL.md, Cloud sessions.
+
 ## 2. Write via the symlink path
 
 Memory writes target `$SYM/<name>.md`, not raw `$BRAIN/memory/`, so `reindex-hook.sh`
