@@ -102,6 +102,7 @@ Once an anchor is locked, later variants are recombinations of *its own* axes (c
 | Color | OKLCH triplets for `bg`, `fg`, `muted`, `border`, one `accent` — tinted toward the accent hue. Never `#000`/`#fff`. |
 | Type | Display family + weight, body family + weight, mono. Weight contrast ≥400 between display and body. **Name the actual faces** — never Inter/Roboto/Arial as the default body, not even in the fallback stack, and not a bare `font-serif`/`font-sans` generic (that resolves to Georgia/system — the "no-personality" tell). Pick a real face from [context-anchors.md](references/context-anchors.md) §E. |
 | Spacing | Base unit (4pt or 8pt). Max 6 steps. State where each applies. |
+| Text rhythm | For every heading level: size, leading, tracking, and the gaps eyebrow→title, title→subtitle, heading group→content, section→section. Follow the rules in [context-anchors.md](references/context-anchors.md) §C "Heading rhythm"; check the face's space width before using negative tracking. |
 | Radius | ≤3 values, assigned per component. |
 | Motion | Duration tokens (120/200/320ms). Ease curve. No bounce. |
 | Accessibility | WCAG 2.2: 4.5:1 (normal text), 3:1 (large/UI), focus ring ≥2px at ≥3:1, touch targets ≥44px. |
@@ -195,6 +196,7 @@ Run these on the output. Any critical finding = fix before done.
 | Bento trifecta | major | bento + dark + repeated feature blocks |
 | Borrowed identity (when Gate 1 ran) | critical | logo-swap test: replace the logo with a competitor's and nothing else on the page breaks; or the page reproduces its anchor's look instead of the Gate 1 source |
 | Still-state failure | major | a section only communicates while animating (with reduced motion it is empty or meaningless); content waits on an observer or entrance animation |
+| Cramped headings | major | in the rendered screenshot, words in a heading nearly touch (negative tracking on a face with a narrow space), an eyebrow or subtitle sits as far from its title as the next block does, sections are separated by less than twice the heading→content gap, or the page title is restated in a top bar right above the `<h1>` |
 | Split-personality surface | critical | two design systems on one page — a compact/utility section beside big editorial-hero sections that don't share type/color/framing; content behind a "more details" toggle styled unlike the main page; the same data rendered twice in two styles |
 
 **Hard bans** (instant rewrite): purple/blue gradient on white · generic bento hero (3×2 colored tiles) · identical card grid (icon + heading + 2 lines × N) · glassmorphism by default · `box-shadow: 0 4px 6px rgba(0,0,0,0.1)` as elevation · em dashes in UI copy · **emoji as UI icons** (`📊` `🔧` in cards/nav/buttons — one of the loudest "AI made that" tells; use the project's icon set or inline SVG). The extended 2026 catalog is in [context-anchors.md](references/context-anchors.md) §D.
