@@ -156,6 +156,12 @@ Foundries to draw from (named, current): **Pangram Pangram, Grilli Type, Klim, C
 
 - **Spacing:** 8px grid for layout, 4px sub-grid for internal padding. Steps 4/8/12/16/24/32/48/80/120.
 - **Type scale:** 16px base, modular ratio ~1.25; line-height snapped to the 4px grid (e.g. 14/20, 16/24). Editorial body 1.5–1.65.
+- **Heading rhythm** (applies to every surface, also when a DESIGN.md owns the tokens; recurring failure across projects):
+  - *Tracking by size:* body and anything under 20px: `0`. 20 to 32px: `0` to `-0.01em`. 32 to 64px: `-0.01em` to `-0.02em`. Only display above 64px goes past `-0.02em`. The §B values are for the display size only; step them back toward `0` for h2/h3.
+  - *Word gap check:* letter-spacing also shrinks the space. Effective word gap = the face's space advance + tracking; keep it at or above `0.22em` on headings. Narrow-space faces fail fast: Manrope's space is `0.20em`, so any negative tracking on it needs `word-spacing` (`0.04` to `0.06em`) or no tracking. Read the space width from the font (`hmtx` of U+0020 / unitsPerEm) before locking tracking. Heavy weights (700+) look tighter still: one step less tracking than the table.
+  - *Leading:* display `1.05` to `1.15`, h1/h2 `1.15` to `1.25`, h3 and titles `1.3` to `1.4`; any heading that wraps on mobile gets at least `1.15`. `text-wrap: balance` on headings, `pretty` on subtitles; subtitle measure `60` to `70ch`.
+  - *Proximity (Gestalt):* eyebrow→title `4` to `8px`; title→subtitle `8` to `12px` (about a quarter of the title size); heading group→its content `16` to `24px`; section→section at least 2× the heading→content gap (`48` to `64px` on a page, `32px` inside a panel). Each gap must be smaller than the one outside it.
+  - *No restating:* a top bar that repeats the page `<h1>` right above it is a duplicate title; show one. `truncate` on a heading clips descenders unless leading is at least `1.25`.
 - **Radius:** semantic XS/S/M/L/XL/Full = 2/4/8/12/16–24/9999. Assign per component; don't paint one radius on everything.
 - **Elevation:** ≤5 levels; modern depth = two-part shadow (sharp key + soft ambient), or color-contrast elevation (Carbon). Avoid the default `0 4px 6px rgba(0,0,0,.1)`.
 - **Color naming:** semantic tokens (`bg-surface`, `text-muted`, `border`, `accent`), one name → per-theme value. Dark mode is a first-class context, not a `dark:` afterthought; step surfaces +5–8% luminance.
