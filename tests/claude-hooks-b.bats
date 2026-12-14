@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# tests/claude-hooks-b.bats - distributable hooks in claude/hooks/: rate-limit-watch,
+# tests/claude-hooks-b.bats - distributable hooks in claude/hooks/:
 # rtk-rewrite, session-budget-guard, skill-quality-gate, statusline, check-harness-drift,
 # check-idempotency. Hermetic: HOME is a tmpdir, rtk is a stub, per-test session ids keep
 # the /tmp state flags unique (removed in teardown). No network.
@@ -14,97 +14,11 @@ setup() {
 }
 
 teardown() {
-  rm -f /tmp/claude-rate-limit-${SID}.json /tmp/claude-rate-limit-band-${SID}.txt \
-        /tmp/claude-rate-limit-block-${SID} /tmp/claude-ctxnudge-calls-${SID}.txt* \
+  rm -f /tmp/claude-ctxnudge-calls-${SID}.txt* \
         /tmp/claude-ctxnudge-${SID}-*
 }
 
 need() { command -v "$1" >/dev/null 2>&1 || skip "$1 not installed"; }
-
-# --- rate-limit-watch -------------------------------------------------------
-
-rl_session() { # $1 = remaining tokens
-  printf '{"headers":{"anthropic-ratelimit-tokens-remaining":"%s"}}\n' "$1" \
-    > "$HOME/.claude/projects/p/${SID}.jsonl"
-}
-rl() { printf '{"session_id":"%s"}' "$SID" | bash "$H/rate-limit-watch.sh"; }
-
-@test "rate-limit-watch: empty stdin exits 0 silently" {
-  need jq
-  run bash -c "printf '' | bash '$H/rate-limit-watch.sh'"
-  [ "$status" -eq 0 ]
-  [ -z "$output" ]
-}
-
-@test "rate-limit-watch: malformed JSON stdin exits 0 silently" {
-  need jq
-  run bash -c "printf 'not json' | bash '$H/rate-limit-watch.sh' 2>/dev/null"
-  [ "$status" -eq 0 ]
-  [ -z "$output" ]
-}
-
-@test "rate-limit-watch: missing session transcript exits 0 silently" {
-  need jq
-  run rl
-  [ "$status" -eq 0 ]
-  [ -z "$output" ]
-}
-
-@test "rate-limit-watch: plentiful headroom writes state file and emits nothing" {
-  need jq
-  rl_session 900000
-  run rl
-  [ "$status" -eq 0 ]
-  [ -z "$output" ]
-  [ "$(jq -r '.tokens_remaining' /tmp/claude-rate-limit-${SID}.json)" = "900000" ]
-}
-
-@test "rate-limit-watch: crossing the 10000 band emits a yellow warn-only message" {
-  need jq
-  rl_session 9000
-  run rl
-  [ "$status" -eq 0 ]
-  [[ "$(echo "$output" | jq -r '.systemMessage')" == "[yellow]"* ]]
-  [ "$(echo "$output" | jq -r '.hookSpecificOutput // empty')" = "" ]
-}
-
-@test "rate-limit-watch: crossing the 500 band emits decision block with handoff reason" {
-  need jq
-  rl_session 100
-  run rl
-  [ "$status" -eq 0 ]
-  [ "$(echo "$output" | jq -r '.hookSpecificOutput.decision' | tail -1)" = "block" ]
-  [[ "$output" == *"/handoff"* ]]
-}
-
-@test "rate-limit-watch: block is emitted once per session then falls back to systemMessage" {
-  need jq
-  rl_session 100
-  run rl
-  [ "$status" -eq 0 ]
-  rm -f /tmp/claude-rate-limit-band-${SID}.txt   # re-arm band, keep block flag
-  run rl
-  [ "$status" -eq 0 ]
-  [[ "$output" == *"[red]"* ]]
-  [[ "$output" != *'"decision"'* ]]
-}
-
-@test "rate-limit-watch: same band is not re-announced on the next turn" {
-  need jq
-  rl_session 9000
-  run rl
-  [ -n "$output" ]
-  run rl
-  [ -z "$output" ]
-}
-
-@test "rate-limit-watch: transcript without ratelimit headers exits 0 silently" {
-  need jq
-  echo '{"type":"user"}' > "$HOME/.claude/projects/p/${SID}.jsonl"
-  run rl
-  [ "$status" -eq 0 ]
-  [ -z "$output" ]
-}
 
 # --- rtk-rewrite ------------------------------------------------------------
 

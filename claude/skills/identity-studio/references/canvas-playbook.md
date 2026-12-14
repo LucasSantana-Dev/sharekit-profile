@@ -1,6 +1,6 @@
 # Canvas playbook (claude.ai Design artifacts)
 
-Practice that kept a long-running canvas fast and correct across 80+ versions. Each item cost a round
+Practice that kept the INS canvas fast and correct across 80+ versions. Each item cost a round
 when it was missing.
 
 ## Boards
@@ -27,14 +27,14 @@ when it was missing.
 - The Design type blocks images from other domains. Every outside image (avatars, official art)
   becomes an uploaded asset: `asset: true` with up to 25 `file_paths`; reference the returned
   `/_blob/<id>` verbatim. In the shipped code, avatars stay live links to the public API.
-- Origins that refuse scripted fetches (for example, a game avatar service that answers
+- Origins that refuse scripted fetches (example from the INS project: the Habbo imager answers
   463 to curl; the same steps work for any such origin): in the built-in
   browser, on that origin, draw every image onto one canvas, put a visible link with the data
   URL, front the tab and click it for real. Only the first scripted download per page goes
   through. Crop the sheet locally (Pillow), upload, then hand the owner the command to move the
   file out of Downloads. Every download needs the owner's explicit ok, each time.
 - Never transcribe base64 by hand; it corrupts silently.
-- Before using a person's avatar, confirm the account (for example, the profile motto and groups):
+- Before using a person's avatar, confirm the account (INS example: the Habbo motto and groups):
   a nick given from memory can match an unrelated account.
 
 ## Previews and checks (scripts in this folder)

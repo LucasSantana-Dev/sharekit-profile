@@ -12,11 +12,9 @@ set -uo pipefail
 #  "$250 runaway" threshold — meaningless on a usage plan, and it interrupted real work.)
 #
 # Division of responsibility:
-#   - rate-limit-watch.sh  -> the REAL usage guard: reads anthropic-ratelimit-*-remaining
-#       headers (the actual plan constraint) and is the ONLY hook allowed to tell the agent
-#       to pause/handoff, and only when genuine headroom is low.
-#   - this hook            -> a soft, ADVISORY context-window hygiene nudge (non-redundant:
-#       rate-limit-watch does not look at context size). Emits systemMessage only — never an
+#   - rate-limit-watch.sh  -> archived (hooks/archive/): no transcript ever carried the
+#       anthropic-ratelimit-* headers it read, so there is no live usage guard hook.
+#   - this hook            -> a soft, ADVISORY context-window hygiene nudge. Emits systemMessage only, never an
 #       agent directive. The user decides whether to /compact.
 
 command -v jq &>/dev/null || exit 0

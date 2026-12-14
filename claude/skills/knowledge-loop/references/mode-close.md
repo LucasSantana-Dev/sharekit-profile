@@ -45,7 +45,7 @@ If the write fails, surface the error and halt the phase; do not auto-skip.
 Precondition: the Memory or Handoff step wrote to the brain. Otherwise `SKIPPED: no brain changes detected`.
 Mount guard before any vault write (standards/knowledge-brain.md section 1):
 ```bash
-mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External HD unmounted, cannot push brain"; exit 0; }
+mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: external disk unmounted, cannot push brain"; exit 0; }
 ```
 Then run the shared script, never an inline copy:
 ```bash
@@ -59,7 +59,7 @@ state is already updated, next session retries.
 
 ## Stop conditions
 
-1. External HD unmounted at any step (the guard is per step): `BLOCKED: External HD unmounted`, offer local-only
+1. external disk unmounted at any step (the guard is per step): `BLOCKED: external disk unmounted`, offer local-only
    memory under `.agents/memory/`, defer the brain push, halt that step, do not continue
    past it as if it succeeded, never claim the brain was pushed.
 2. Handoff write fails: halt that step, surface the error.

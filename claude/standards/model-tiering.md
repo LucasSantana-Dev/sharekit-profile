@@ -9,7 +9,9 @@ Moved from CLAUDE.md (Wave A, 2026-10-02). Cache reads are billed at the model's
 - **Sonnet** (execution, default session): implementation, feature work, code review, test generation, single-phase sub-agent dispatch. Run routine execution sessions on Sonnet.
 Subagent default comes from `CLAUDE_CODE_SUBAGENT_MODEL` in settings (sonnet here); agent frontmatter overrides it. Without that env var, subagents inherit the session model. Haiku is retired (2026-09-17): do not route new work to it.
 
-**Changing the session model.** Only at a task boundary, after a handoff, in a fresh session: a changed model rewrites the whole cache. The one mid-session exception is low rate-limit headroom (advisory: `rate-limit-watch.sh` is currently unwired). Subagent models are unaffected; they come from frontmatter.
+In the Claude desktop app (Code tab) the session model comes from the model picker and `model` in settings.json is ignored: Oct to Dec 2026 about 85% of measured cost was Opus while settings said sonnet. For routine work set the picker to Sonnet. Drift shows as `opus_share_7d` above 0.60 in the weekly harness-metrics row.
+
+**Changing the session model.** Only at a task boundary, after a handoff, in a fresh session: a changed model rewrites the whole cache. Subagent models are unaffected; they come from frontmatter.
 
 `/fast` is Opus with faster output, not a downgrade. Reasoning effort: `xhigh` for architecture, multi-layer refactors and ADR chains; lower for routine generation (settings default `high`).
 

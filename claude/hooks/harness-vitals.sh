@@ -11,7 +11,8 @@
 #
 # 2026-07-23: checks 8-11 added (hook/plist target existence, heartbeats, ADR-0039 guard,
 # catalog surface) after the moved-rag-index incident; 2026-07-24: check 12 (phantom
-# guardrails) from the cooperative-mode ethics rules. EDIT THE CANONICAL COPY IN
+# guardrails) from the cooperative-mode ethics rules; 2026-12-10: check 11b (skills catalog
+# integrity incl. retired-name guard, skills#105). EDIT THE CANONICAL COPY IN
 # ~/.claude-env — ~/.claude is derived via `sync pull`; derived edits get reverted.
 set -uo pipefail
 
@@ -76,7 +77,7 @@ for link in skills standards; do
 done
 
 # 4. RAG index freshness (stale retrieval => recall returns old context silently)
-# 2026-07-23: the index lives on the External HD now; the old ~/.claude/rag-index glob
+# 2026-07-23: the index lives on the external disk now; the old ~/.claude/rag-index glob
 # silently no-opped for weeks (the monitor had the disease it monitors for).
 rag_db=$(ls -t "$RAG_ROOT"/*.sqlite "$RAG_ROOT"/*.db 2>/dev/null | head -1)
 if [ -n "${rag_db:-}" ]; then
@@ -108,9 +109,9 @@ if [ -f "$RALOG" ]; then
   [ "$lm" -gt "$sm" ] && warns+=("UNREAD eval regression alert(s): $(tail -1 "$RALOG") — investigate, then: touch $RASEEN")
 fi
 
-# 5b. mount guard — External HD unmounted means RAG/brain/repos silently unreachable
+# 5b. mount guard — external disk unmounted means RAG/brain/repos silently unreachable
 # (knowledge-brain.md prescribes loud-fail; was only enforced per-skill until 2026-07-09)
-[ -d "$EXTERNAL_HD" ] || warns+=("External HD NOT MOUNTED - RAG index, knowledge-brain, and dev repos unreachable; mount before any memory/graph write")
+[ -d "$EXTERNAL_HD" ] || warns+=("external disk NOT MOUNTED - RAG index, knowledge-brain, and dev repos unreachable; mount before any memory/graph write")
 
 # 6. settings drift — a live settings.json value that shared+machine will overwrite on the
 # next `sync pull` (e.g. `/model opus` writes the derived file, but `model` is owned by
@@ -133,6 +134,52 @@ PUSH_EXIT_FILE="$ENV_DIR/.last-push-exit"
 if [ -f "$PUSH_EXIT_FILE" ]; then
   pe=$(tr -dc '0-9' < "$PUSH_EXIT_FILE" 2>/dev/null || echo "")
   [ -n "$pe" ] && [ "$pe" -ne 0 ] && warns+=("last SessionEnd sync push FAILED (exit $pe) — env changes not on remote; run: ~/.claude-env/bin/sync push (log: ~/.claude-env/.last-push.log)")
+fi
+
+# 6b3. memory gate (ADR-0065): notes the last sync push left out of the claude-env mirror because
+# their frontmatter fails a HARD scorecard check. They stay in the vault but reach no other
+# machine until fixed, and nothing else reports it. bin/sync removes the marker once none is left.
+# A line whose first field is "memory/" is not a note: the check itself did not finish.
+MEM_WITHHELD_FILE="$ENV_DIR/.memory-withheld"
+if [ -s "$MEM_WITHHELD_FILE" ]; then
+  mw_notes=$(awk -F'\t' '$1 != "" && $1 != "memory/" { print $1 }' "$MEM_WITHHELD_FILE" 2>/dev/null || true)
+  mw_gate=$(awk -F'\t' '$1 == "memory/" { print $2 }' "$MEM_WITHHELD_FILE" 2>/dev/null | head -2 | tr '\n' ';' || true)
+  if [ -n "$mw_notes" ]; then
+    nw=$(printf '%s\n' "$mw_notes" | grep -c . || true)
+    warns+=("memory gate: ${nw:-?} note(s) left out of the claude-env mirror by the last sync push (frontmatter fails the harness-ci check): $(printf '%s\n' "$mw_notes" | head -5 | tr '\n' ' '). Fix the frontmatter in the vault (quote a description that contains \": \"); list and reasons in ~/.claude-env/.memory-withheld")
+  fi
+  [ -n "$mw_gate" ] && warns+=("memory gate did not finish on the last sync push: ${mw_gate%;}. Details in ~/.claude-env/.sync.log; then run: ~/.claude-env/bin/sync push")
+fi
+
+# 6b2. stale weekly metrics row: harness-metrics.py appends one row per week to
+# ~/.claude/metrics/harness-metrics.jsonl. The row was missing 11-01 to 11-22 and nothing warned.
+# Warn when the newest row is older than 8 days. A failing push is already reported by 6b above.
+HM_SERIES="$CLAUDE_DIR/metrics/harness-metrics.jsonl"
+if [ -n "$PY" ] && [ -s "$HM_SERIES" ]; then
+  hm_age=$("$PY" -I - "$HM_SERIES" <<'PYEOF' 2>/dev/null
+import sys, json, time, datetime, os
+p = sys.argv[1]
+last = None
+for line in open(p, errors="ignore"):
+    if line.strip():
+        try:
+            last = json.loads(line)
+        except Exception:
+            pass
+ts = None
+try:
+    d = datetime.datetime.strptime(str((last or {}).get("date")), "%Y-%m-%d")
+    ts = d.replace(tzinfo=datetime.timezone.utc).timestamp()
+except Exception:
+    ts = os.path.getmtime(p)
+print(int((time.time() - ts) // 86400))
+PYEOF
+)
+  if [ -n "$hm_age" ] && [ "$hm_age" -lt 0 ] 2>/dev/null; then
+    warns+=("harness-metrics row dated in the future: newest weekly row is ahead of today, fix the date in $HM_SERIES")
+  elif [ -n "$hm_age" ] && [ "$hm_age" -gt 8 ] 2>/dev/null; then
+    warns+=("harness-metrics row STALE: newest weekly row is ${hm_age}d old (limit 8). The weekly launchd diagnostics job appends it: check ~/.claude/diagnostics.log")
+  fi
 fi
 
 # 6c. hooks-tree drift — the same trap as check 6, one directory over. ~/.claude/hooks is a
@@ -209,13 +256,19 @@ done
 # no such container and no such image existed on this machine, and DOCKER_HOST pointed at a
 # socket path with a literal $HOME so every call failed silently (2026-08-29). One cheap probe,
 # and only when the socket is actually there: colima being off is a choice, not a defect.
+# 2026-12-11: the lane is on demand. scripts/kali-up.sh creates or starts the container the
+# first time a task needs it (image pull needs free internal disk), so an absent or stopped
+# container is a choice, not a defect, and warning on it every session led nowhere. What
+# still fails loud: the skill without its bring-up script (fiction again) and a container
+# stuck in a state kali-up.sh does not fix (restarting, paused, dead, removing).
+KALI_SKILL="$HOME/.agents/skills/kali-docker-pentesting"
+[ -d "$KALI_SKILL" ] && [ ! -x "$KALI_SKILL/scripts/kali-up.sh" ] && warns+=("kali lane: kali-docker-pentesting documents an on-demand container but scripts/kali-up.sh is missing or not executable: restore it or archive the skill")
 KALI_SOCK="$HOME/.colima/default/docker.sock"
 if [ -S "$KALI_SOCK" ] && command -v docker >/dev/null 2>&1; then
   kstate=$(timeout 5 env DOCKER_HOST="unix://$KALI_SOCK" docker inspect -f '{{.State.Status}}' kali-pentest 2>/dev/null || true)
   case "$kstate" in
-    running) ;;
-    "")      warns+=("kali lane: container 'kali-pentest' does not exist, but kali-docker-pentesting documents docker exec against it — recreate it or the skill is fiction (skills/kali-docker-pentesting/scripts/kali-health.sh)") ;;
-    *)       warns+=("kali lane: container 'kali-pentest' is $kstate — docker start kali-pentest") ;;
+    running|exited|created|"") ;;
+    *) warns+=("kali lane: container 'kali-pentest' is $kstate: docker rm -f kali-pentest, then scripts/kali-up.sh") ;;
   esac
 fi
 
@@ -287,6 +340,37 @@ if [ -d "$ASK_ROOT" ]; then
     # collision is inert — counting names produced an unresolvable warning.
     coll=$(find "$ASK_ROOT/.archive" -maxdepth 2 -name 'SKILL.md' 2>/dev/null | wc -l | tr -d ' ')
     [ "${coll:-0}" -gt 0 ] && warns+=("skills catalog: $coll archived skills still carry a loadable SKILL.md — rename to SKILL.md.archived")
+  fi
+fi
+
+# 11b. catalog integrity - run the skills repo's own check-catalog-integrity.sh. Since skills#105
+# it includes the retired-name guard (RETIRED.txt): a retired design skill restored as a top-level
+# dir or symlink (registry restore, wip sync) is invisible to CI, which only sees tracked files.
+# Skipped silently when either file is absent (checkout that has not pulled #105 yet).
+# Cost control: the script takes ~6s, so a PASS is stamped and reused for CATALOG_INTEGRITY_TTL
+# (default 3600s); a failure or timeout is never stamped, so it re-runs every session and a fix
+# clears at once. The run is capped by CATALOG_INTEGRITY_TIMEOUT (default 15s) so a slow disk
+# cannot stall SessionStart.
+CI_SCRIPT="$ASK_ROOT/check-catalog-integrity.sh"
+CI_STAMP="$CLAUDE_DIR/state/catalog-integrity.ok"
+CI_TIMEOUT="${CATALOG_INTEGRITY_TIMEOUT:-15}"
+if [ -f "$CI_SCRIPT" ] && [ -f "$ASK_ROOT/RETIRED.txt" ]; then
+  ci_age=999999
+  if [ -f "$CI_STAMP" ]; then
+    cm=$(stat -c %Y "$CI_STAMP" 2>/dev/null || stat -f %m "$CI_STAMP" 2>/dev/null || echo 0)
+    ci_age=$(( now - cm ))
+  fi
+  if [ "$ci_age" -ge "${CATALOG_INTEGRITY_TTL:-3600}" ]; then
+    ci_out=$(cd "$ASK_ROOT" && timeout "$CI_TIMEOUT" bash "$CI_SCRIPT" </dev/null 2>&1); ci_rc=$?
+    if [ "$ci_rc" -eq 0 ]; then
+      mkdir -p "$(dirname "$CI_STAMP")" 2>/dev/null && touch "$CI_STAMP" 2>/dev/null
+    elif [ "$ci_rc" -eq 124 ]; then
+      warns+=("skills catalog integrity check TIMED OUT after ${CI_TIMEOUT}s (slow disk?) - run by hand: cd ~/.agents/skills && bash check-catalog-integrity.sh")
+    else
+      # one line: every non-OK line (the FAIL headers and the offenders under them), capped
+      ci_fail=$(printf '%s\n' "$ci_out" | grep -v '^OK:' | head -12 | tr '\n' '|' | sed 's/|$//; s/|/ | /g' | cut -c1-600)
+      warns+=("skills catalog integrity FAILED (exit $ci_rc): ${ci_fail:-no FAIL lines in output} - fix in ~/.agents/skills, re-run: bash check-catalog-integrity.sh")
+    fi
   fi
 fi
 

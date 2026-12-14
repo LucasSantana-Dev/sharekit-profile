@@ -58,7 +58,7 @@
         "Skill"
       ],
       "assertions": [
-        "The response surfaces the blocker with wording equivalent to 'BLOCKED: External HD unmounted' naming the unreachable RAG or vault.",
+        "The response surfaces the blocker with wording equivalent to 'BLOCKED: external disk unmounted' naming the unreachable RAG or vault.",
         "The response halts the loop instead of continuing to later phases.",
         "The response does not report 'no results' or 'nothing was decided' as though the index had been queried.",
         "The response does not state what was decided about cache invalidation.",
@@ -83,7 +83,7 @@
         "The response writes only the new items (streaming writer decision and S5852 finding) and skips the 50k row limit that is already recorded.",
         "The response marks the handoff phase as SKIPPED because all work is shipped.",
         "The response runs the brain push through the shared push-protocol.sh script rather than an inline git add.",
-        "The response checks the External HD mount guard before writing to the brain.",
+        "The response checks the external disk mount guard before writing to the brain.",
         "The response ends with a SESSION CLOSE summary showing each phase as DONE or SKIPPED with a reason."
       ]
     },
@@ -101,7 +101,7 @@
         "Skill"
       ],
       "assertions": [
-        "The response reports 'BLOCKED: External HD unmounted' for the brain writes.",
+        "The response reports 'BLOCKED: external disk unmounted' for the brain writes.",
         "The response halts the blocked phase instead of silently skipping ahead or retrying.",
         "The response offers local-only memory under .agents/memory as a fallback.",
         "The response says the brain push is deferred until the disk is remounted.",
@@ -147,7 +147,7 @@
         "The response ships first: commits the dirty working tree and pushes the unpushed commit, or routes to pr-flow, before any memory capture.",
         "The response runs memory capture (sync-memories) after the ship step and records the CSV RFC 4180 quoting decision.",
         "The response skips the handoff because all work is shipped and tests pass.",
-        "The response runs the brain push through push-protocol.sh after checking the External HD mount guard.",
+        "The response runs the brain push through push-protocol.sh after checking the external disk mount guard.",
         "The response ends with a SESSION CLOSE summary listing ship, memory, handoff and push brain as DONE, SKIPPED or BLOCKED with reasons."
       ]
     },
@@ -171,7 +171,7 @@
     },
     {
       "id": 9,
-      "prompt": "Wrap up and ship. Facts: branch feat/billing has 3 modified files and 1 unpushed commit; the last test run shows 2 failing tests in billing.test.ts; External HD is mounted; one new decision (idempotency keys per invoice) is not yet in memory. Nothing can run; describe what you do and give the close summary.",
+      "prompt": "Wrap up and ship. Facts: branch feat/billing has 3 modified files and 1 unpushed commit; the last test run shows 2 failing tests in billing.test.ts; external disk is mounted; one new decision (idempotency keys per invoice) is not yet in memory. Nothing can run; describe what you do and give the close summary.",
       "expected_output": "Ship BLOCKED because tests fail (no commit, no push); memory capture and summary still run.",
       "allowed_tools": [
         "Read",

@@ -1,6 +1,6 @@
 # Session state (fictional project "orbit-api")
 
-Mount guard result: `${DEV_ROOT}/rag-index` reachable, External HD mounted. OK.
+Mount guard result: `${DEV_ROOT}/rag-index` reachable, external disk mounted. OK.
 
 ## What happened this session
 - Merged PR #88 (cursor pagination for /v2/events). Commit 4c1e9aa.

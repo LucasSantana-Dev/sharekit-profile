@@ -118,6 +118,7 @@ that stops existing, so it needs a reason here, not just an entry in the hook.
 | `<github-user>/knowledge-brain` | Private, single-author memory vault. `skills/knowledge-loop/references/push-protocol.sh` pushes it from the session Stop hook every session; routing memory sync through a PR per session is friction with no reviewer on the other side. | **None** (`protected: false`, verified 2026-08-20) |
 
 | `<github-user>/claude-env` | Private, single-author config mirror for `~/.claude`. 125 commits in 30 days, so a PR per config edit is ceremony. Requiring it bought nothing measurable: `harness-ci.yml` runs `on: push: [main]` as well as `on: pull_request`, so the structural gate, gitleaks, Socket and GitGuardian all run on a direct push too. Revisit if a second author joins, or if any required check becomes `pull_request`-only. | **None** (`protected: false`, verified 2026-08-21) |
+| `<github-user>/<project-a>` | Private, single-author notes vault. Exempted by the owner on 2026-12-02. The only workflow is `automerge.yml` (on `pull_request`), so a direct push skips no check; it just does not go through automerge. Revisit if a second author joins or a check is added. | **None** (`protected: false`, verified 2026-12-02; private repo on the free plan, no branch protection or rulesets) |
 
 Two things that make this honest rather than a loophole:
 

@@ -17,7 +17,7 @@ OPENROUTER_API_KEY="$(cat ~/.repaint-openrouter.key)" npx agent-skills-eval@0.1.
 
 ## The delta-gate (how to read a run)
 
-The source repo's `baseline.json` (not shipped in this profile) holds a committed reference run (mean **88.4%**, noise band **4.0pp**, measured 2026-06-23 over 3 runs). Treat the evals as a **regression gate on the delta**, not a certificate of absolute quality. Six rules:
+`baseline.json` holds a committed reference run (mean **88.4%**, noise band **4.0pp**, measured 2026-06-23 over 3 runs). Treat the evals as a **regression gate on the delta**, not a certificate of absolute quality. Six rules:
 
 1. **Advisory, not hard-blocking.** The pipeline is doubly stochastic — the model *generates* and an LLM *judges*. A hard CI fail would flap. A run that drops within the noise band is noise, not a regression.
 2. **Gate on the delta, not the absolute.** Never claim "88% = good." Claim "−X pp vs baseline = something broke." The absolute number is judge-optimistic by construction (auto-scored, no hand-labeled holdout).

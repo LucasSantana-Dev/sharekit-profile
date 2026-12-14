@@ -209,6 +209,99 @@ grep_glob_hit="${f[9]:-}"
 # private keys, npm/netrc, and cloud credential stores (AWS / GCP / kube / docker).
 secret_re='(^|/|[[:space:]])(\.zshrc|\.zprofile|\.bash_profile|\.bashrc)|secrets\.zsh|(^|/)\.env([.][^/[:space:]]+)?([[:space:]]|$)|\.pem([[:space:]]|$)|(^|/)id_(rsa|ed25519|ecdsa)|\.netrc|\.npmrc|(^|/)\.aws/(credentials|config)|(^|/)\.kube/config|(^|/)\.config/gcloud/[^[:space:]]*credentials|(^|/)\.docker/config\.json'
 
+# secret-store (bin/secret-store, 2026-12-13): secrets live in the Keychain and leave it only
+# through that tool, which never prints a value. Four rules, accident-level like the rest of this
+# file (a split or encoded command passes). A critic pass the same day shaped each of them.
+#  1. A password lookup that prints the value (-w / -g) is refused when it names the service
+#     `secret-store` OR names no service at all (`-a NAME -w` matches any service, ours included).
+#     Checked per simple command: the text is split on ; & | first, so a commit message or a grep
+#     that merely mentions the words is not refused. A segment that starts with git/grep/rg is
+#     exempt unless it carries $( or a backtick. f[3] already has line breaks turned into spaces,
+#     so a `security -i` heredoc is one segment and stays caught.
+#  2. `security dump-keychain -d` prints every secret in the keychain.
+#  3. The tool's state dir (allowlist, audit log), case-insensitive because the disk is, and also
+#     through a relative `secret-store/` path. `secret-store allowed/list` read it safely.
+#  4. Scripting a click on the tool's confirm dialog (System Events) defeats its only human check.
+#     Computer-use clicks are not visible here; the rule against them lives in the agent rules.
+if [ "$tool" = Bash ]; then
+    kc_cmd="${f[3]:-}"
+    # Rule 6 patterns (see the comment in the loop below)
+    # Rule 6 also allows VAR=x assignments and a quote or backslash before the name (`FOO=1 env`,
+    # `\env`, `'env'`), a quote after it (`bash -c 'ls; env'` splits into ` env'`), and
+    # `declare -x NAME=1`, which sets rather than prints. Second critic pass 2026-12-13.
+    env_prefix_re='^[[:space:]]*((\(|\{|!|then|do|else|time|command|builtin|exec|nohup|sudo|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*)[[:space:]]*)*([^[:space:]]*/)?[\\"'"'"']?'
+    env_end='[[:space:]);}"'"'"']*$'
+    env_dump_re='(printenv([[:space:]"'"'"']|$)|env["'"'"']?([[:space:]]+(-u[[:space:]]+[^[:space:]]+|-[A-Za-z0-9]+|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*))*'"$env_end"'|export["'"'"']?([[:space:]]+-p)?'"$env_end"'|set["'"'"']?'"$env_end"'|(declare|typeset)[[:space:]]+-[A-Za-z]*[xp][A-Za-z]*([[:space:]]+[A-Za-z_][A-Za-z0-9_]*)*'"$env_end"'|launchctl[[:space:]]+getenv)'
+    # BSD `ps e...` as the first argument, or `-E` anywhere (macOS prints the environment)
+    ps_env_re='[Pp][Ss][[:space:]]+([A-Za-z]*e[A-Za-z]*([[:space:]]|$)|([^;|&]*[[:space:]])?-[A-Za-z]*E[A-Za-z]*([[:space:]]|$))'
+    env_nested_re='/proc/[^[:space:]]*/environ|(\$\(|`)[[:space:]]*([^[:space:]]*/)?(printenv|env|export|set)[[:space:]]*(\)|`|$)|(\$\(|`)[[:space:]]*([^[:space:]]*/)?printenv|(^|[[:space:]/(])(ba|z|da|k)?sh[[:space:]]+(-[A-Za-z]+[[:space:]]+)*-[A-Za-z]*c[[:space:]]+["'"'"']?[[:space:]]*([^[:space:]]*/)?(printenv|env|export|set)([[:space:]"'"'"');]|$)|environ([^.[A-Za-z0-9_]|$|\.(items|copy|values|keys)\()|process\.env([^.[]|$)|process\[["'"'"']env["'"'"']\]|\{[^}]*env[^}]*\}[[:space:]]*=[[:space:]]*process|%ENV|ENV\.(to_h|each|inspect)|(system|execSync|spawnSync|popen|exec)\([[:space:]]*["'"'"'][[:space:]]*(printenv|env|export|set)([[:space:]"'"'"']|$)|(os\.getenv\(|ENVIRON\[|\$ENV\{|ENV\[|(os\.environ|process\.env)(\[|\.get\(|\.))["'"'"']?([A-Za-z0-9_]*_)?(TOKEN|KEY|SECRET|PASSWORD)([^A-Za-z0-9_]|$)'
+    secret_var_re='\$\{?([A-Za-z0-9_]*_)?(TOKEN|KEY|SECRET|PASSWORD|PASSWD|CREDENTIALS?|PAT)([^A-Za-z0-9_]|$)'
+    # Prefilter: the per-segment loop forks several greps per segment, so it runs only when the
+    # command mentions something rules 1, 5 or 6 look for (one fork for every other command)
+    kc_prefilter_re='[Ee][Nn][Vv]|(^|[^A-Za-z0-9_-])(set|export|declare|typeset|[Pp][Ss]|[Ll][Aa][Uu][Nn][Cc][Hh][Cc][Tt][Ll]|[Bb][Ww])([^A-Za-z0-9_-]|$)|[Bb][Ww]_|TOKEN|KEY|SECRET|PASSW|CREDENTIAL|PAT|find-'
+    #  5. The Bitwarden vault behind secret-store: bw subcommands that print values or the session
+    #     key (get, list items, export, serve, unlock) and any mention of BW_SESSION.
+    kc_hit=""
+    printf '%s' "$kc_cmd" | grep -qE "$kc_prefilter_re" && \
+    kc_hit="$(printf '%s' "$kc_cmd" | tr ';&|' '\n\n\n' | while IFS= read -r seg || [ -n "$seg" ]; do
+        if printf '%s' "$seg" | grep -qE '^[[:space:]]*(git|grep|egrep|rg)([[:space:]]|$)' \
+           && ! printf '%s' "$seg" | grep -qE '\$\(|`'; then continue; fi
+        if printf '%s' "$seg" | grep -qE '(^|[^A-Za-z0-9_-])bw[[:space:]]+((get|export|serve|unlock)([[:space:]]|$)|list[[:space:]]+items)' \
+           || printf '%s' "$seg" | grep -qE 'BW_SESSION'; then
+            echo bw; break
+        fi
+        #  6. Environment dumps: live tokens are still exported in the shell (2026-12-13), so
+        #     printenv, bare env/export/set, declare -x/-p, ps with the BSD env flag, launchctl
+        #     getenv, /proc/*/environ and echo/printf of a *TOKEN/*KEY/*SECRET variable all print them.
+        #     Redirections are stripped first (`env 2>&1 | head` splits into `env 2>`), the command
+        #     may follow a path, `(`, `{`, `!` or then/do/else, and the names match in any case since
+        #     the disk is case-insensitive (`ENV` runs env). Also caught: a dump inside $( ) or
+        #     backticks, after `sh -c`, or in inline code (os.environ, process.env, %ENV; matched in any
+        #     segment, because `python3 -c 'import os; print(os.environ)'` splits at the `;`). A variable counts as
+        #     secret when its name ends in the keyword (GH_TOKEN, not TOKEN_COUNT), and ${VAR:+x} or
+        #     ${#VAR}, which print no part of it, are allowed. Critic pass 2026-12-13.
+        env_seg="$(printf '%s' "$seg" | sed -E 's/[0-9]*[<>]+&?[[:space:]]*[^[:space:]]*//g')"
+        if printf '%s' "$env_seg" | grep -qiE "${env_prefix_re}${env_dump_re}" \
+           || printf '%s' "$env_seg" | grep -qE "${env_prefix_re}${ps_env_re}" \
+           || printf '%s' "$seg" | grep -qE "$env_nested_re" \
+           || { printf '%s' "$seg" | grep -qE '^[[:space:]]*(echo|printf|print)([[:space:]]|$)|<<<|-c[[:space:]]+["'"'"']?[[:space:]]*(echo|printf|print)[[:space:]]' \
+                && printf '%s' "$seg" | sed -E 's/\$\{[A-Za-z0-9_]+:\+[^}]*\}//g; s/\$\{#[A-Za-z0-9_]+\}//g' \
+                   | grep -qE "$secret_var_re"; }; then
+            echo env; break
+        fi
+        printf '%s' "$seg" | grep -qE 'find-(generic|internet)-password' || continue
+        printf '%s' "$seg" | grep -qE "(^|[[:space:]'\"(])-[A-Za-z]*[wg]([[:space:]'\")]|\$)" || continue
+        if printf '%s' "$seg" | grep -qiE '(^|[^A-Za-z0-9_-])secret-store([^A-Za-z0-9_-]|$)' \
+           || ! printf '%s' "$seg" | grep -qE '(^|[[:space:]])-s([[:space:]]|$)'; then
+            echo kc; break
+        fi
+    done)"
+    if [ "$kc_hit" = bw ]; then
+        echo "BLOCKED: this bw command prints Bitwarden values or the session key into the transcript. Use 'secret-store push/list/unlock' instead; the owner runs bw by hand." >&2
+        exit 2
+    fi
+    if [ "$kc_hit" = env ]; then
+        echo "BLOCKED: this prints environment variables, and live tokens are exported here. Use 'secret-store list' for names, or 'secret-store exec NAME -- CMD' to hand a command a token without printing it." >&2
+        exit 2
+    fi
+    if [ -n "$kc_hit" ]; then
+        echo "BLOCKED: this Keychain lookup prints a secret-store value (or names no service, so it could). Use 'secret-store push NAME DEST' to move it, or 'secret-store list' for names." >&2
+        exit 2
+    fi
+    if printf '%s' "$kc_cmd" | grep -qE '(^|[^A-Za-z0-9_-])dump-keychain([^A-Za-z0-9_-][^;|&]*)?[[:space:]]-[A-Za-z]*d'; then
+        echo "BLOCKED: 'security dump-keychain -d' prints every Keychain secret into the transcript. Ask the operator for the specific value instead." >&2
+        exit 2
+    fi
+    if printf '%s' "$kc_cmd" | grep -qiE '\.config/+secret-store|(^|[^A-Za-z0-9_.-])secret-store/'; then
+        echo "BLOCKED: ~/.config/secret-store holds the secret-store allowlist and audit log; only the owner edits them by hand. Use 'secret-store allowed' to read the allowlist." >&2
+        exit 2
+    fi
+    if printf '%s' "$kc_cmd" | grep -qi 'system events' && printf '%s' "$kc_cmd" | grep -qiE 'permitir|secret-store'; then
+        echo "BLOCKED: scripting a click on the secret-store confirm dialog removes its only human check. The owner clicks it." >&2
+        exit 2
+    fi
+fi
+
 # Safe templates carry placeholder values, not real secrets — allow them.
 safe_re='\.env\.(example|sample|template|dist|defaults)([.][^/[:space:]]+)?([[:space:]]|/|$)'
 
@@ -254,7 +347,7 @@ mask_script="${CLAUDE_PLUGIN_ROOT:-$HOME/.claude}/scripts/omniroute-mask-secrets
 # maskSecret's LONG_TOKEN rule is /\b[A-Za-z0-9_-]{40,}\b/, which also matches a long
 # FILENAME or path component. A memory note named
 # gotcha_rag_nightly_regression_false_positive_launchd_fda_2026-08-15.md and a session dir
-# named -Volumes-External-HD-Desenvolvimento-rcc-brain were each refused as a pasted
+# named -Volumes-External-HD-Desenvolvimento-<project-a> were each refused as a pasted
 # credential. Only that ONE rule misfires on paths; sk-/ak-/pk-/Bearer/header shapes never
 # do. So the exemption below neutralises long runs inside a path and leaves everything else
 # in the word scannable. The secret-bearing PATH rules above are untouched.

@@ -20,12 +20,12 @@ GitHub remote: `<github-user>/knowledge-brain`.
 
 ## 1. Mount guard: ALWAYS run before any brain/RAG op
 
-The brain and the RAG embedder cache live on the External HD. Fail loud, never silent:
+The brain and the RAG embedder cache live on the external disk. Fail loud, never silent:
 
 ```bash
 BRAIN="${DEV_ROOT:-$HOME/dev}/knowledge-brain"
 if ! mount | grep -q "${DEV_ROOT:-$HOME/dev}" || [ ! -d "$BRAIN/.git" ]; then
-  echo "BLOCKED: External HD not mounted, knowledge-brain unreachable." >&2
+  echo "BLOCKED: external disk not mounted, knowledge-brain unreachable." >&2
   exit 0   # in a hook; in a skill, surface the blocker as output and halt the phase
 fi
 ```
@@ -86,7 +86,7 @@ the brain. Do not exit a knowledge workflow with uncommitted agent-actionable co
   (`cbm-session-reminder` hook says: run `index_repository` first if not indexed).
 - `index_repository(persistence:true)` is a no-op in cmm 0.34.x: do not rely on a
   portable `.codebase-memory/graph.db.zst` artifact.
-- Storage: stays under `$HOME` while <100MB; above that move to External HD with a
+- Storage: stays under `$HOME` while <100MB; above that move to external disk with a
   symlink, only with the MCP server stopped (open SQLite risks corruption).
 
 ## 6. RAGLight (Phase 2, deferred)

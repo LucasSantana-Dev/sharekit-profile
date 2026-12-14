@@ -5,6 +5,11 @@
         "hooks": [
           {
             "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/mode-reminder.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
             "command": "bash \"$HOME/.claude/hooks/session-length-guard.sh\"",
             "timeout": 5
           }
@@ -73,17 +78,6 @@
             "command": "bash \"$HOME/.claude/hooks/memory-scope-gate.sh\"",
             "timeout": 5,
             "onFailure": "block"
-          }
-        ]
-      }
-    ],
-    "SubagentStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$HOME/.claude/hooks/check-read-only-subagent.sh\"",
-            "timeout": 2
           }
         ]
       }

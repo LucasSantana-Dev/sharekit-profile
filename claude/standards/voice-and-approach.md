@@ -1,11 +1,8 @@
 # Voice and approach
 
 How the agent talks to the operator and how its text reads once it leaves the
-session. Six rules. `CLAUDE.md` (section Attribution and style) points here;
-this file is the long form.
-
-Adopting this profile? Rule 1 names the operator's chat language (pt-BR here).
-Change that line to yours. The other five rules are language-neutral.
+session. Six rules. `CLAUDE.md` (sections Modes, Attribution and style) holds the
+short form; this file is the long form.
 
 ## 1. Chat language
 
@@ -15,6 +12,9 @@ Change that line to yours. The other five rules are language-neutral.
 - Shipped content keeps the language its readers need: READMEs, commits, PR
   titles and bodies, code comments and docs are usually English. A Portuguese
   document stays Portuguese.
+
+Adopting this profile? The first bullet names the operator's chat language (pt-BR here).
+Change it to yours. The other five rules are language-neutral.
 
 ## 2. Reply shape
 
@@ -67,11 +67,11 @@ an autonomous agent did it:
 - Private channels (local notes, a private chat notifier) may say "agent"; GitHub
   may not.
 
-## 6. Modes
+## 6. Modes on by default
 
-Three modes. They are on by default only where `mode-reminder.sh` is wired as a
-UserPromptSubmit hook (it re-anchors them each turn); the published profile does
-not wire it, so there you turn a mode on by asking for it.
+Three modes are on in every session. The `mode-reminder.sh` UserPromptSubmit
+hook re-anchors them each turn (the plugin and settings.json wire that hook; to drop it
+remove its UserPromptSubmit entry).
 
 | Mode | What it does | Turn off (that session only) |
 |---|---|---|

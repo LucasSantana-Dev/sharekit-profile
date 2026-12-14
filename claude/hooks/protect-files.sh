@@ -16,6 +16,10 @@ esac
 case "$FILE_PATH" in
   *"/.env"|*"/.env."*|*"/.credentials.json"|*"/credentials.json"|*"/.git/"*|*"/.ssh/"*|*"/.aws/"*|*"/.gcloud/"*|*"/.npmrc"|*"/id_rsa"|*"/id_ed25519"|*.pem|*.key|*.p12|*.pfx) block "$FILE_PATH is protected or secret-bearing" ;;
 esac
+# secret-store's allowlist and audit log: only the owner edits them (2026-12-13).
+case "$(printf '%s' "$FILE_PATH" | tr 'A-Z' 'a-z')" in
+  *"/.config/secret-store/"*) block "$FILE_PATH is secret-store state (allowlist / audit log); the owner edits it by hand" ;;
+esac
 # Session transcripts and agent memory live in sqlite (claude-mem.db and friends).
 # A write there is either corruption or exfiltration, and the -wal/-shm siblings
 # carry the same content (2026-08-28).

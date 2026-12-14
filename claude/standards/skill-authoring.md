@@ -12,7 +12,7 @@ One standard for writing, checking, routing and cataloging skills. Sections: Qua
 4. **No-ops eliminated**: every sentence overrides a model default; cut "be thorough" filler.
 5. **Explicit completion criteria**: each step ends on a checkable done-condition.
 6. **Signal-first output**: verdict + top-3 inline; bulk gated or in a reference file.
-7. **Stop/failure conditions named**: >=1 explicit "if X missing, surface blocker, halt" (no silent fallback). Mount guard where External HD is touched.
+7. **Stop/failure conditions named**: >=1 explicit "if X missing, surface blocker, halt" (no silent fallback). Mount guard where external disk is touched.
 8. **Cross-link, don't duplicate**: cite `standards/<file>.md §N`; name auto-chain skills and their condition.
 9. **Exact RAG snippets embedded**: real command syntax (see RAG patterns), not "search for X".
 10. **Metadata complete**: frontmatter name and description; metadata.owner, metadata.tier, metadata.canonical_source for overlays.
@@ -55,9 +55,9 @@ graphify query "<codebase question>" --budget 500   # when graphify-out/graph.js
 Canonical reference: `~/.claude/skills/recall/SKILL.md`.
 
 ### mount-guard
-**Mandatory** before any RAG-index or knowledge-brain reliance (embedder cache and vault live on External HD, knowledge-brain.md §1). Place before the first `rag_query` / `search_knowledge`:
+**Mandatory** before any RAG-index or knowledge-brain reliance (embedder cache and vault live on external disk, knowledge-brain.md §1). Place before the first `rag_query` / `search_knowledge`:
 ```bash
-mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External HD unmounted, RAG/vault unreachable"; exit 1; }
+mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: external disk unmounted, RAG/vault unreachable"; exit 1; }
 ```
 If unmounted: say so plainly, fall back to grep, never return a confident-looking empty result.
 
@@ -132,6 +132,7 @@ Overlap: "prod is down" appears under both `hotfix` and `incident-response`; the
 - `spec-driven-develop`: **default for non-trivial build/add/fix/implement/refactor** with no more specific composite; check BEFORE `scope-and-execute`/`parallel-phases` (fallback only for e.g. read-only analysis). Skip for trivial edits (<3 files, mechanical).
 - `audit-deep`: "is this project healthy", weekly per active repo, pre-release.
 - `kali-docker-pentesting`: exploitation, cracking, AD/SMB, wireless, RE (Linux-only lane). NOT recon: `hack` stays on host.
+- `auditoria-autorizada`: owner-authorized security audit of a third-party system, eight fronts: webapp with the operator's session ("teste vivo", "rodada com sessão", "sondar a API", "prova de escrita"), API (authorization matrix, OWASP API Top 10, JWT, GraphQL), desktop ("auditar app desktop", Electron/Tauri/native, "analisar o .asar"), reverse engineering ("engenharia reversa", "decompilar"; deep work routes to `reverse-engineer-anything`), mobile ("analisar APK", "auditar app mobile", MASVS) cloud ("auditar a conta cloud", read-only Prowler, IaC, Vercel/Apps Script/Supabase/Cloudflare), networks and Wi-Fi ("auditar a rede", "testar o Wi-Fi"; written scope, no deauth/evil twin/jamming) and social engineering ("analisar phishing", "esse e-mail é golpe", account-flow abuse, SPF/DKIM/DMARC; no credential-harvesting pages). Also BEFORE ffuf, nuclei, katana or a Caido scan on a Vercel, Cloudflare or Netlify host (edge firewall rule: no volume, stop on challenge). Wins over `hack` and `caido-pentest` when the target belongs to someone who authorized the audit. The System DC keeps its project runner `dc-seguranca-empirico` (<project-a>), under the same rules.
 - `silent-failure-hunt`: "audit the harness", job/hook/gate suspected not firing, stale artifact, harness-vitals warning.
 - `docs-sync`: after editing any skill / standard / hook.
 - `identity-studio`: "sem identidade", "não tem identidade visual", "só tem o logo", "app parece genérico", "cara de IA", "criar identidade visual", "linguagem visual", "rebrand", "no visual identity", "looks generic", "only has a logo", "create a design language", a new product's first visual language. Router fires only when the skill directory exists. Chains recall, repaint Gate 1 method, logo-design (no mark), a Design canvas with the owner, adr-write, then repaint per page. Not for a single component or style-keeping polish (plain `repaint`).

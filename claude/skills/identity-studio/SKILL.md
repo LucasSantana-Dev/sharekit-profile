@@ -1,6 +1,6 @@
 ---
 name: identity-studio
-description: "Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner diagnosis, recognition board, a mark if missing, two directions on a design canvas, a language guide, surface-by-surface review, an ADR, then code through repaint. Use when an app has no identity or only a logo, looks generic or AI-made, or starts or rebrands its visual language."
+description: "Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner's diagnosis and real artifacts, a recognition board, a mark if missing, two directions on a design canvas, a language guide, every surface reviewed with the owner, an ADR, then code through repaint. Use when an app has no identity or only has a logo (<project-a>, <project-c>); when the owner says the product looks generic or AI-made; or when starting or rebranding a product's visual language. Use instead of running repaint, logo-design and adr-write separately for identity work."
 user-invocable: true
 auto-invoke: "sem identidade, não tem identidade visual, só tem o logo, app parece genérico, cara de IA, criar identidade visual, linguagem visual, rebrand, no visual identity, looks generic, looks AI-made, only has a logo, create a design language"
 metadata:
@@ -12,8 +12,8 @@ mcp_servers: [rag-index]
 
 # identity-studio
 
-The workflow behind a 2026 design canvas whose owner called it the best frontend the
-project had shipped. It turns "we only have a logo and a color" into a language
+The workflow behind the System dos INS canvas (2026-10-07), which its owner called the best
+frontend the project had shipped. It turns "we only have a logo and a color" into a language
 that is unmistakably the product's, reviews every surface with the owner, records the
 decisions, and only then builds. The method is repaint's Gate 1
 ([identity-language.md](../repaint/references/identity-language.md)); this composite adds the
@@ -30,16 +30,16 @@ references instead of invoking repaint, because repaint has no gate-only mode; P
 
 ### Phase 0: Classify the starting point (recall)
 ```bash
-test -n "${RAG_HOME:-}" || [ -d "$HOME/.sqlrecall" ] || [ -d "$HOME/.shelfmark" ] || echo "BLOCKED: no recall index, RAG/vault unreachable"
+mount | grep -q "${DEV_ROOT:-$HOME/dev}" || echo "BLOCKED: external disk unmounted, RAG/vault unreachable"
 ```
 ```
 rag_query(query="<product> identidade visual marca decisão do dono", top=6, scope_types=["memory"])
 ```
 Read DESIGN.md, design ADRs, brand memories and branches. Classify:
 - **none**: no mark, no language. All phases.
-- **mark-only**: final mark, no language. Skip Phase 2.
-- **direction chosen**: the owner already picked a direction, language unwritten (for
-  example, a retro kit already on a branch). Quote the recorded pick; Phase 1 only inventories artifacts; skip
+- **mark-only**: final mark, no language (<project-c>). Skip Phase 2.
+- **direction chosen**: the owner already picked a direction, language unwritten (<project-a>: retro
+  Japanese kit on a branch). Quote the recorded pick; Phase 1 only inventories artifacts; skip
   Phases 2-3; start building at Phase 4.
 - **language exists**: hand to `repaint`; report Phases 1-6 skipped.
 
@@ -63,7 +63,7 @@ Skip for mark-only and direction chosen. Feeds Phase 3: mark files and usage rul
 Build the two picked themes as directions A and B at both widths with real names and content
 (examples marked), same content in both. Canvas practice and scripts:
 [canvas-playbook.md](references/canvas-playbook.md). Both rejected: repaint's stop rule, back
-to the board, run `repaint/scripts/check_brief.py`. Feeds Phase 4: the pick, quoted.
+to the board, run [`check_brief.py`](../repaint/scripts/check_brief.py). Feeds Phase 4: the pick, quoted.
 **Done when:** the owner picks one in their own words.
 
 ### Phase 4: Write the language guide (composite logic)
@@ -125,12 +125,12 @@ IDENTITY STUDIO - <product>
   send the images; the .dc.html scripts do not apply. Continue with Directions `⚠️`.
 - **Official art unreachable** (CSP, login): upload local copies as assets; every download
   needs the owner's explicit ok. No ok: `BLOCKED: assets / Missing: owner ok / Next: ask`.
-- Recall index unreachable: say so, continue without recall, never claim recall ran.
+- external disk unmounted: say so, continue without recall, never claim recall ran.
 
 ## Negative rules
 
 - Do NOT skip the reconciliation block, even when the chain stops early.
-- Do NOT copy another client's look (another product's posters, a pixel grid) into a product whose world
+- Do NOT copy another client's look (the INS posters, a pixel grid) into a product whose world
   differs; copy the method only. Medium rules apply only when the product has that medium.
 - Do NOT let an industry anchor or a trend become the identity; it governs structure only.
 - Do NOT start Phase 7 before the ADR PR exists.

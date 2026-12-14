@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# UserPromptSubmit hook - combined caveman+ponytail reminder (ADR-0050).
+# UserPromptSubmit hook - combined caveman+ponytail+agent-econ reminder (ADR-0050).
 # Replaces caveman-mode.sh + ponytail-mode.sh: one ~110-token directive instead of
-# ~600 tokens/turn. Full mode definitions: skills/caveman/SKILL.md and ADR-0050; this is
-# the per-turn drift anchor. Toggle semantics:
+# ~600 tokens/turn. Full mode definitions: skills/caveman/SKILL.md
+# and ADR-0050; this is the per-turn drift anchor. Toggle semantics:
 #   "stop caveman" / "stop ponytail"  -> that mode off, THIS session only
-#   "normal mode"                     -> both off, this session
+#   "normal mode"                     -> caveman and ponytail off, this session
 #   "caveman on|/caveman" / "ponytail on|/ponytail" -> back on
 set -euo pipefail
 

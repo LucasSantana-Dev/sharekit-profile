@@ -3,8 +3,9 @@
 #
 # Usage: push-protocol.sh [project-memory-dir] [project-name]
 #   With no args, the memory dir is derived from the current directory the same
-#   way Claude Code names it (~/.claude/projects/<cwd with : \ / . as ->/memory)
-#   and the project name is the cwd basename.
+#   way Claude Code names it (~/.claude/projects/<cwd, non-alphanumerics as ->/memory;
+#   a git worktree maps to its main checkout) and the project name is that
+#   checkout's basename. Spaces broke the old ": \ / ." rule (seen 2026-12-03).
 #
 # Where the brain is and how it is pushed come from brain-path.sh:
 #   direct (local default): commit on the clone's branch and push it.
@@ -42,11 +43,15 @@ esac
 if [ -n "$1" ]; then
   PROJ_MEM="$1"
 else
-  cwd_win="$(pwd -W 2>/dev/null || pwd)"
-  slug="$(printf '%s' "$cwd_win" | sed 's#[:\\/.]#-#g')"
+  # A git worktree shares the main checkout's memory, as Claude Code does.
+  common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+  case "$common" in */.git) ROOT="${common%/.git}" ;; *) ROOT="$(pwd)" ;; esac
+  cwd_win="$(cd "$ROOT" && (pwd -W 2>/dev/null || pwd))"
+  # Claude Code turns every non-alphanumeric char (space included) into "-".
+  slug="$(printf '%s' "$cwd_win" | sed 's#[^A-Za-z0-9]#-#g')"
   PROJ_MEM="$HOME/.claude/projects/$slug/memory"
 fi
-PROJ_NAME="${2:-$(basename "$(pwd)")}"
+PROJ_NAME="${2:-$(basename "${ROOT:-$(pwd)}")}"
 INDEX="$BRAIN/memory/INDEX_${PROJ_NAME}.md"
 
 # --- PR mode: start from the remote default branch -----------------------------
@@ -68,29 +73,71 @@ if [ "$BRAIN_PUSH_MODE" = pr ]; then
 fi
 
 # --- Copy this project's memory into the brain -------------------------------
+# Same name, different content. The brain's consolidation job edits brain copies
+# in place (valid_to:/superseded_by: lines, or a whole frontmatter on top), and
+# each run used to block the next push on every note it touched (29 notes of
+# <project-a> on 2026-12-07, resolved by hand). collision.py tells those apart:
+#   brain_meta     brain is newer: copy it back to the project, never the reverse
+#   project_newer  both carry modified: and the project's is later: copy as usual
+#   conflict       what this guard always did: overwrite only our own earlier
+#                  copy (listed in INDEX_<project>.md), block on anything else
+# A missing python3 or a crash counts as conflict, so the old guard still holds.
+RESOLVER="$(cd "$(dirname "$0")" && pwd)/collision.py"
+TAB=$'\t'  # collision.py prints "<verdict><TAB><reason>"
+
 if [ -d "$PROJ_MEM" ] && [ -d "$BRAIN/memory" ]; then
   copiados=0
+  do_brain=0
+  bloqueados=""
   for f in "$PROJ_MEM"/*.md; do
     [ -e "$f" ] || continue
     n="$(basename "$f")"
     [ "$n" = "MEMORY.md" ] && continue
     alvo="$BRAIN/memory/$n"
     if [ -e "$alvo" ] && ! cmp -s "$f" "$alvo"; then
-      # Same name, different content: only overwrite our own earlier copy,
-      # never another project's note that happens to share the file name.
-      # The index links notes as (name.md) or as [[name]], so match the stem.
-      if ! { [ -e "$INDEX" ] && grep -qF "${n%.md}" "$INDEX"; }; then
-        echo "BLOCKED: $n already exists in the brain from another source; rename it in $PROJ_MEM. Nothing was pushed." >&2
-        git -C "$BRAIN" checkout -q -- memory 2>/dev/null || true
-        exit 1
-      fi
+      veredito="$(python3 "$RESOLVER" "$f" "$alvo" 2>/dev/null)" || veredito="conflict${TAB}collision.py failed"
+      motivo="${veredito#*"$TAB"}"
+      case "${veredito%%"$TAB"*}" in
+        brain_meta)
+          cp "$alvo" "$f"
+          do_brain=$((do_brain + 1))
+          echo "knowledge-brain: $n: brain to project ($motivo)"
+          continue ;;
+        project_newer)
+          echo "knowledge-brain: $n: project to brain ($motivo)" ;;
+        *)
+          if ! { [ -e "$INDEX" ] && grep -qF "${n%.md}" "$INDEX"; }; then
+            bloqueados="${bloqueados}  $n: $motivo
+"
+            continue
+          fi
+          echo "knowledge-brain: $n: in $(basename "$INDEX"), overwriting the brain copy ($motivo)" ;;
+      esac
     fi
     cmp -s "$f" "$alvo" 2>/dev/null || { cp "$f" "$alvo"; copiados=$((copiados + 1)); }
   done
+  if [ "$do_brain" -gt 0 ]; then
+    echo "knowledge-brain: $do_brain nota(s) trazida(s) do brain para $PROJ_MEM (metadados da consolidação); commite-as no projeto se a pasta é versionada"
+  fi
+  if [ -n "$bloqueados" ]; then
+    printf 'BLOCKED: these notes already exist in the brain with other content and are not in %s; rename them in %s or resolve by hand. Nothing was pushed.\n%s' \
+      "$(basename "$INDEX")" "$PROJ_MEM" "$bloqueados" >&2
+    # PR mode: leave the clone clean, or the next run refuses it as dirty.
+    [ "$BRAIN_PUSH_MODE" = pr ] && { git -C "$BRAIN" checkout -q -- memory 2>/dev/null || true; }
+    exit 1
+  fi
   # The project index becomes INDEX_<project>.md, the brain's convention.
   if [ -e "$PROJ_MEM/MEMORY.md" ]; then
     { printf '# %s\n\nCopied from the project memory index by push-protocol.sh.\n\n' "$PROJ_NAME"
-      cat "$PROJ_MEM/MEMORY.md"; } > "$INDEX.tmp"
+      cat "$PROJ_MEM/MEMORY.md"
+      # Another machine may push the same project: keep its index lines whose
+      # note is in the brain and not listed here (an overwrite dropped 30, 2026-12-03).
+      if [ -e "$INDEX" ]; then
+        awk -v dir="$BRAIN/memory/" 'NR==FNR { if (match($0, /\]\([^)]*\.md\)/)) seen[substr($0, RSTART+2, RLENGTH-3)]=1; next }
+          /^- \[/ && match($0, /\]\([^)]*\.md\)/) { f=substr($0, RSTART+2, RLENGTH-3)
+            if (!(f in seen) && (getline _ < (dir f)) > 0) { print; close(dir f) } }' \
+          "$PROJ_MEM/MEMORY.md" "$INDEX"
+      fi; } > "$INDEX.tmp"
     if cmp -s "$INDEX.tmp" "$INDEX" 2>/dev/null; then rm "$INDEX.tmp"; else mv "$INDEX.tmp" "$INDEX"; fi
     # Link the index from the brain's root index once.
     if [ -e "$BRAIN/memory/MEMORY.md" ] && ! grep -q "(INDEX_${PROJ_NAME}.md)" "$BRAIN/memory/MEMORY.md"; then

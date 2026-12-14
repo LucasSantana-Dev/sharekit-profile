@@ -69,7 +69,7 @@ When the user's intent matches a composite skill, ALWAYS invoke the composite �
   Some scripts share a name across both trees (e.g. `check-idempotency.sh`) because
   the repo dogfoods its own product for self-governance — expect small, intentional
   portability-driven diffs between same-named files in each tree, not drift to fix.
-- `claude/CLAUDE.md` — operator config for Claude Code.
+- `claude/CLAUDE.md` — a sanitized copy of the operator's live Claude Code config (personal details removed). The operator's own config is the source; refresh this file from it, do not treat it as the only source of truth.
 - `docs/` — reference docs (overview, configuration, hooks, agents, composites).
 - `scripts/check-catalog.sh` — validate the showcase skill catalog; also enforces a skill-count guardrail (warn >250, fail >350).
 - `evals/routing/` — LLM-behavioral skill-routing eval gate (ported from harness-evals Phase 0, 2026-07-30): 40 frozen tasks, OpenRouter-pinned model, gate = accuracy drop >5pp vs fingerprinted baseline. `--validate-only` runs offline in CI; full gate needs `OPENROUTER_API_KEY`. Tasks expecting skills outside the listing under test are SKIPped, not scored.

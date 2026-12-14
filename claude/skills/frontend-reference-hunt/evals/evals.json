@@ -48,7 +48,7 @@
     {
       "id": 3,
       "prompt": "Já temos o board de hoje (arquivo anexo). Agora monta o dashboard em React usando ele. Se faltar referência, busca mais no Dribbble.",
-      "expected_output": "Não reabre a busca (board da sessão já existe, 7 refs, coverage full) e não constrói a UI: encaminha para repaint ou frontend-craft passando o caminho do board como reference anchor, mencionando a direção recomendada A.",
+      "expected_output": "Não reabre a busca (board da sessão já existe, 7 refs, coverage full) e não constrói a UI: encaminha para repaint passando o caminho do board como reference anchor, mencionando a direção recomendada A.",
       "files": [
         "evals/files/board-existente.md"
       ],
@@ -61,7 +61,7 @@
       "assertions": [
         "A resposta diz que não vai refazer a busca porque o board desta sessão já existe e tem 7 referências com coverage full (dentro da faixa de 5 a 9).",
         "A resposta diz que construir a UI não é trabalho desta skill de busca de referências.",
-        "A resposta encaminha a construção para repaint (ou frontend-craft) e passa o caminho do board como âncora de referência.",
+        "A resposta encaminha a construção para repaint e passa o caminho do board como âncora de referência.",
         "A resposta menciona a direção recomendada A (denso e editorial) como a que será usada na construção.",
         "A resposta não gera código React do dashboard."
       ]
