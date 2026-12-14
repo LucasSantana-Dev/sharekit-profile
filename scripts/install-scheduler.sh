@@ -28,7 +28,7 @@ if [ "$OS" = "Linux" ]; then
       { crontab -l 2>/dev/null | grep -vF "$CRON_TAG" || true; } | crontab -
       echo "uninstalled cron entry" ;;
     status)
-      if crontab -l 2>/dev/null | grep -qF "$CRON_TAG"; then echo "status: installed (cron)"; crontab -l | grep -F "$CRON_TAG"; else echo "status: not installed (cron)"; fi ;;
+      if grep -qF "$CRON_TAG" < <(crontab -l 2>/dev/null); then echo "status: installed (cron)"; crontab -l | grep -F "$CRON_TAG"; else echo "status: not installed (cron)"; fi ;;
     run)
       line="$(crontab -l 2>/dev/null | grep -F "$CRON_TAG" || true)"
       [ -n "$line" ] || { echo "run: not installed; run install first" >&2; exit 1; }

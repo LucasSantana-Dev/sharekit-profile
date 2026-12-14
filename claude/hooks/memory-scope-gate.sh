@@ -176,7 +176,7 @@ if $is_note && [[ -e "$CLIENTS_FILE" ]]; then
       lexicons=$((lexicons + 1))
       while IFS= read -r term; do
         [[ -z "$term" || "$term" == \#* ]] && continue
-        printf '%s' "$scan" | grep -qiF -- "$term" && hits="$hits${hits:+, }$term"
+        grep -qiF -- "$term" <<< "$scan" && hits="$hits${hits:+, }$term"
       done < "$lex"
     done < <(jq -r --arg s "$active" '.[$s].roots[]?' "$CLIENTS_FILE")
     (( lexicons == 0 )) && echo "memory-scope-gate: warning - client '$active' has no .client/lexicon.txt; no term check ran." >&2
@@ -212,7 +212,7 @@ author="${HARNESS_AUTHOR:-$(git config user.email 2>/dev/null || echo unknown)}"
 project="$(basename "$ROOT")"
 
 # Rule 1: <private>-tagged content never leaves personal scope.
-if [[ "$(scope_rank "$target_scope")" -gt 1 ]] && printf '%s' "$content" | grep -qi '<private>'; then
+if [[ "$(scope_rank "$target_scope")" -gt 1 ]] && grep -qi '<private>' <<< "$content"; then
   echo "memory-scope-gate: BLOCK - <private>-tagged content never promotes to $target_scope scope" >&2
   exit 2
 fi
@@ -220,7 +220,7 @@ fi
 # Rule 2: cross-scope reads deny by default - a write into team/org scope must
 # not embed personal-scope material. Heuristic: content referencing personal
 # memory paths of another author.
-if [[ "$(scope_rank "$target_scope")" -gt 1 ]] && printf '%s' "$content" | grep -q '/.claude/projects/'; then
+if [[ "$(scope_rank "$target_scope")" -gt 1 ]] && grep -q '/.claude/projects/' <<< "$content"; then
   echo "memory-scope-gate: BLOCK - content references a personal-scope memory path; promote via review instead" >&2
   exit 2
 fi
