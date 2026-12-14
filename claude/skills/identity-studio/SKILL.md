@@ -12,7 +12,7 @@ mcp_servers: [rag-index]
 
 # identity-studio
 
-The workflow behind the System dos INS canvas (2026-10-07), which its owner called the best
+The workflow behind the <project-a> canvas (2026-10-07), which its owner called the best
 frontend the project had shipped. It turns "we only have a logo and a color" into a language
 that is unmistakably the product's, reviews every surface with the owner, records the
 decisions, and only then builds. The method is repaint's Gate 1
@@ -130,7 +130,7 @@ IDENTITY STUDIO - <product>
 ## Negative rules
 
 - Do NOT skip the reconciliation block, even when the chain stops early.
-- Do NOT copy another client's look (the INS posters, a pixel grid) into a product whose world
+- Do NOT copy another client's look (the <project-a> posters, a pixel grid) into a product whose world
   differs; copy the method only. Medium rules apply only when the product has that medium.
 - Do NOT let an industry anchor or a trend become the identity; it governs structure only.
 - Do NOT start Phase 7 before the ADR PR exists.
