@@ -7,7 +7,7 @@ Track replies in the validation ledger (launch-plan.md § 3) by handle + variant
 Win signal: "how does the eval gate work" / "what does the constitution check."
 Loss signal: "cool collection" / "nice skills."
 
-## Variant A — governance angle (PAS)
+## Variant A, governance angle (PAS)
 
 > Hey [name], saw [their .claude/ repo or post about hand-rolling agent config].
 > Quick question: if that config silently stopped enforcing something tomorrow,
@@ -23,7 +23,7 @@ Loss signal: "cool collection" / "nice skills."
 >
 > [link]
 
-## Variant B — compliance/CI angle (PAS)
+## Variant B, compliance/CI angle (PAS)
 
 > Hey [name], noticed [their setup/post]. Does your agent config get gated in
 > CI anywhere, or is drift/regression something you only catch by hand after

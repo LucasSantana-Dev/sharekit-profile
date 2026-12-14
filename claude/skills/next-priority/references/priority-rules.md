@@ -1,14 +1,14 @@
 # Priority Rules
 
-> Canonical decision order lives in `SKILL.md` — this file holds PR-state
+> Canonical decision order lives in `SKILL.md`, this file holds PR-state
 > interpretation detail only. (A divergent 6-tier ranking + 5-weight scoring
-> table lived here until 2026-07-09; removed — two ranking mechanisms was the
+> table lived here until 2026-07-09; removed, two ranking mechanisms was the
 > defect. SKILL.md's tier list is the single source of truth.)
 
 ## Common advisory-only checks (not required by default)
 
 These appear as `fail` in `gh pr checks` but are **never** required unless a ruleset
-explicitly lists them — do NOT call a PR CI-blocked because of these alone:
+explicitly lists them, do NOT call a PR CI-blocked because of these alone:
 
 | Check | Reason it's advisory |
 |-------|----------------------|
@@ -39,13 +39,13 @@ gh api repos/<owner>/<repo>/branches/main/protection 2>/dev/null | \
 |--------|---------|--------|
 | `CLEAN` | All required checks pass, no conflicts, policy satisfied | Merge |
 | `BLOCKED` | Required check failing OR `CHANGES_REQUESTED` review blocking | Fix the blocker |
-| `UNSTABLE` | All required checks pass but some non-required checks fail | Treat as `green with advisory noise` — merge is safe |
+| `UNSTABLE` | All required checks pass but some non-required checks fail | Treat as `green with advisory noise`, merge is safe |
 | `DIRTY` | Merge conflict against base branch | Rebase or merge base into PR branch |
 | `UNKNOWN` | GitHub is computing state OR stale-base (base already merged into default) | Wait a moment, then re-check; if base is merged → retarget |
 | `HAS_HOOKS` | Merge blocked pending pre-receive hooks | Rare; treat as BLOCKED |
 
 **DIRTY ≠ CI failure.** A DIRTY PR with all-passing required checks is merge-blocked
-only by the conflict — fix the rebase, CI reruns, then merge.
+only by the conflict, fix the rebase, CI reruns, then merge.
 
 **UNSTABLE ≠ CI failure.** `UNSTABLE` means GitHub detects non-required failing checks.
 Always verify required-vs-advisory before treating as blocked.

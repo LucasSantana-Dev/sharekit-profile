@@ -6,19 +6,19 @@
 
 **Output (plain text, no headers, no tool call):**
 ```
-Sonnet. Issue triage is text classification with straightforward decision logic — feature-implementation work, not synthesis. Sonnet costs 1/3× Opus per request with no quality loss on categorical edge cases.
+Sonnet. Issue triage is text classification with straightforward decision logic, feature-implementation work, not synthesis. Sonnet costs 1/3× Opus per request with no quality loss on categorical edge cases.
 ```
 
 ---
 
-## Example 2: Full Analysis — Sequential Re-read
+## Example 2: Full Analysis, Sequential Re-read
 
 **User input:** "I'm dispatching 8 agents sequentially, each reading a 400-line SKILL.md file independently. Is this efficient?"
 
 **Output:** One-line summary + JSON:
 
 ```
-Analysis: 8 agents are independent but sequential — parallelism-waste + re-read-waste pattern.
+Analysis: 8 agents are independent but sequential, parallelism-waste + re-read-waste pattern.
 
 {
   "analysis_type": "workflow",
@@ -38,7 +38,7 @@ Analysis: 8 agents are independent but sequential — parallelism-waste + re-rea
     },
     {
       "impact": "HIGH",
-      "title": "Re-read waste — 8× file load",
+      "title": "Re-read waste, 8× file load",
       "current": "Each of 8 agents independently reads 400-line file.",
       "better": "Orchestrator reads once, injects per-section summary to each agent or full file if small.",
       "saves_tokens_pct": 75,
@@ -53,14 +53,14 @@ Analysis: 8 agents are independent but sequential — parallelism-waste + re-rea
 
 ---
 
-## Example 3: Full Analysis — Opus Misuse + Parallelism
+## Example 3: Full Analysis, Opus Misuse + Parallelism
 
 **User input:** "Plan: Step 1 - security audit (Opus agent). Step 2 - wait, then test health (Opus agent). Step 3 - wait, then config drift (Opus agent). Step 4 - synthesize findings + write ADR (Opus agent)."
 
 **Output:** One-line summary + JSON:
 
 ```
-Analysis: Steps 1-3 are independent audits but sequential + using Opus for read-only analysis — parallelism-waste + model-tier-mismatch pattern.
+Analysis: Steps 1-3 are independent audits but sequential + using Opus for read-only analysis, parallelism-waste + model-tier-mismatch pattern.
 
 {
   "analysis_type": "workflow",

@@ -1,6 +1,6 @@
-# CORE — tier-0, always loaded
+# CORE, tier-0, always loaded
 
-> The handful of things that are always true. Keep this short — everything else lives on-demand in per-fact files indexed by MEMORY.md.
+> The handful of things that are always true. Keep this short, everything else lives on-demand in per-fact files indexed by MEMORY.md.
 
 ## Identity
 - Who the user is (role, stack, expertise level).

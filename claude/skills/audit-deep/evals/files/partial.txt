@@ -7,4 +7,4 @@ security-audit: ERROR "semgrep binary not found, exit 127".
 mcp-audit: ERROR "transcript dir unreadable (EACCES)".
 plugin-audit: OK, no findings.
 socket-audit: OK, no findings.
-Recall: External HD is mounted; RAG available; no memory hits for the test-health finding.
+Recall: External disk is mounted; RAG available; no memory hits for the test-health finding.

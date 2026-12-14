@@ -531,7 +531,7 @@ function calculateDiscount(
 
 1. **PREPARE**
    - Ensure tests exist (write them if missing)
-   - Run tests — must all pass
+   - Run tests, must all pass
    - Commit current state
    - Create feature branch
 

@@ -1,4 +1,4 @@
-# Target architecture — the mature self-improving harness
+# Target architecture, the mature self-improving harness
 
 This describes the mature form of the `sharekit-profile` harness after the
 P0-P5 roadmap: the flywheel (P0-P2) + the convergent cross-cutting patterns
@@ -8,14 +8,14 @@ roadmap has been building toward.
 The architecture exists to make one empirical claim true: **every model the
 user calls returns better results than last week.** That is achieved not by
 swapping models but by holding the model fixed and evolving the harness around
-it — the Stanford meta-harness result.
+it, the Stanford meta-harness result.
 
 ## The five load-bearing subsystems
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │                        1. Trajectory log (observe)                   │
-│   .harness/runtime/trajectory.jsonl — append-only, never pruned      │
+│   .harness/runtime/trajectory.jsonl, append-only, never pruned      │
 └──────────────────────────────────────────────────────────────────────┘
         │                                  │
         ▼                                  ▼
@@ -42,11 +42,11 @@ it — the Stanford meta-harness result.
 
 ### 1. Trajectory log (observe)
 
-`.harness/runtime/trajectory.jsonl` — the append-only, never-pruned log of
+`.harness/runtime/trajectory.jsonl`, the append-only, never-pruned log of
 every tool call, session boundary, compaction, and incident. Written by
 `trajectory-log.sh` (PostToolUse) and `session-end-flush.sh` (SessionEnd).
 This is the fuel; without it, nothing improves. The non-Markovian principle
-(full history retained) is the #1 lever — pruning drops performance to
+(full history retained) is the #1 lever, pruning drops performance to
 best-of-N levels.
 
 ### 2. Deterministic orchestration core
@@ -72,21 +72,21 @@ governance convergence from the Wave-5 safety/gov track.
 
 The flywheel's steps are bounded workers invoked by the substrate:
 
-- `distill.sh` — mines the trajectory for candidate learnings, stages to forge.
-- `diagnose.sh` — clusters failures in the trajectory.
-- `propose.sh` — assembles a non-Markovian proposal (reads WHY prior attempts
+- `distill.sh`, mines the trajectory for candidate learnings, stages to forge.
+- `diagnose.sh`, clusters failures in the trajectory.
+- `propose.sh`, assembles a non-Markovian proposal (reads WHY prior attempts
   failed). Worker at the `implement` state.
-- `gate.sh` — constraint gate + held-out eval. Worker at the `eval` state.
+- `gate.sh`, constraint gate + held-out eval. Worker at the `eval` state.
   The held-out set is one the proposer never saw (evaluator-not-agent). `gate.sh`
   auto-runs the held-out bench via `eval-run.sh --gate-authority` before reading
   the lift, so the gate is self-sufficient: it populates its own results, never
   trusting runs the proposer authored.
-- `eval-baseline.sh` — with-skill vs no-skill baseline recording + compare +
+- `eval-baseline.sh`, with-skill vs no-skill baseline recording + compare +
   gate. Worker at the `eval` state.
-- `eval-tasks.sh` — deterministic task catalog (20 tasks split into seen /
+- `eval-tasks.sh`, deterministic task catalog (20 tasks split into seen /
   heldout) backing the baseline. The held-out split is enforced: `eval-run.sh`
   refuses `--split heldout` unless `--gate-authority` is passed.
-- `eval-run.sh` — A/B task runner: feeds each task's synthetic tool-call event
+- `eval-run.sh`, A/B task runner: feeds each task's synthetic tool-call event
   to its target hook in the `with` variant, simulates harness-absent in the
   `without` variant, records pass/fail + latency to `eval-baseline.sh`.
 
@@ -112,17 +112,17 @@ transition and refuses to skip a gate.
 `hooks/cycle.sh` exercises the whole architecture as one command. It runs two
 tracks in sequence:
 
-- **TRACK A — MAINTAIN** (the P4 substrate, periodic hygiene):
-  1. `memory-consolidate.sh` — sleep-cycle: cluster/supersede/decay candidates.
-  2. `skill-index.sh` — metadata-only catalog index.
-  3. `skill-prune.sh` — never/low-hit archive candidates.
-- **TRACK B — IMPROVE** (the P0-P3 flywheel, routed via dispatch.sh):
-  4. `diagnose.sh` — cluster failures in the trajectory.
-  5. `distill.sh` — mine trajectory → staged candidates.
+- **TRACK A, MAINTAIN** (the P4 substrate, periodic hygiene):
+  1. `memory-consolidate.sh`, sleep-cycle: cluster/supersede/decay candidates.
+  2. `skill-index.sh`, metadata-only catalog index.
+  3. `skill-prune.sh`, never/low-hit archive candidates.
+- **TRACK B, IMPROVE** (the P0-P3 flywheel, routed via dispatch.sh):
+  4. `diagnose.sh`, cluster failures in the trajectory.
+  5. `distill.sh`, mine trajectory → staged candidates.
   6. `propose.sh` (at `implement`) → dispatch advances to `review_gate`.
   7. `gate.sh` (at `eval`, after `--allow-gate review_gate`) → on pass,
      dispatch advances to `merge_gate`; on regression, dispatch parks BLOCKED.
-  8. Report — the cycle summary the host agent reviews.
+  8. Report, the cycle summary the host agent reviews.
 
 The cycle NEVER commits (hermes-evolution guardrail #5). It produces a report;
 the host agent reviews, passes `merge_gate` via `dispatch.sh --allow-gate
@@ -133,7 +133,7 @@ proposer reads WHY next time.
 ## The load-bearing invariants
 
 These are the non-negotiable properties that make the architecture work. They
-are enforced by hooks, the review gate, and the substrate — not by trusting
+are enforced by hooks, the review gate, and the substrate, not by trusting
 the model.
 
 1. **Evaluator ≠ agent.** The judge never ships in the harness; the reviewer is
@@ -168,7 +168,7 @@ transfers without re-evolution to alternate base models is the empirical proof.
 The loop **shape** is adopted; the heavy runtimes are not:
 - `contextweaver`, `doneyli` template, `LangfuseMCP` (reference only).
 - `hermes-agent-self-evolution`, `polyharness`, `harness-evolver` runtimes
-  (LangSmith/DSPy/GEPA) — reference the loop contract, do not install.
+  (LangSmith/DSPy/GEPA), reference the loop contract, do not install.
 
 The harness stays local, zero-dep, file-first. Wire a local proposer only once
 telemetry + the eval gate exist (they do, as of P0-P2).

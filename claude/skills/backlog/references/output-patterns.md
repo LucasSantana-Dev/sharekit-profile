@@ -117,7 +117,7 @@ metadata:
 
 **Why:** snapshot of the repo's prioritized backlog at run time, for use by `/next-priority` and `/recall` to answer "what should I work on in <repo>".
 
-**How to apply:** when the user asks for status or priorities in <repo>, prefer this memory over re-running /audit-deep — it's the most recent ranked picture. Stale after 14 days (re-run /backlog).
+**How to apply:** when the user asks for status or priorities in <repo>, prefer this memory over re-running /audit-deep, it's the most recent ranked picture. Stale after 14 days (re-run /backlog).
 ```
 
 Append one-line pointer to `MEMORY.md` only on first run per repo; subsequent runs update existing pointer.
@@ -127,7 +127,7 @@ Append one-line pointer to `MEMORY.md` only on first run per repo; subsequent ru
 Printed at end of every run, verbatim shape:
 
 ```
-BACKLOG — <owner>/<repo>
+BACKLOG, <owner>/<repo>
   Discover:   <N findings> (skills: audit-deep, ecosystem-health, repo-state-snapshot)
   Rank:       <M ranked from N> (<K skipped: existing-issue dedup>)
   Propose:    <U approved by user, V rejected>
@@ -140,4 +140,4 @@ BACKLOG — <owner>/<repo>
   Open watch: <future-dated follow-up for any feature with ramp/cleanup date | (none)>
 ```
 
-Every declared phase has a line — never silently omit. Skipped phases marked `(skipped: <reason>)`. Failed phases marked `(failed: <reason>)` and chain continues per stop conditions.
+Every declared phase has a line, never silently omit. Skipped phases marked `(skipped: <reason>)`. Failed phases marked `(failed: <reason>)` and chain continues per stop conditions.

@@ -97,7 +97,7 @@ scope, coverage, sonar and sentry still run.
 
 ## Workflow
 
-### Phase 1 — Detect (always, composite logic only)
+### Phase 1, Detect (always, composite logic only)
 
 Detect which gates apply by reading the repo:
 
@@ -109,12 +109,12 @@ Detect which gates apply by reading the repo:
 | **sonar-check** | `sonar-project.properties` file present | Not present |
 | **gh-fix-ci** | `gh pr view --json state,headRefName` returns a PR for current branch | No PR open or no `gh` |
 | **sentry** | Env var `SENTRY_DSN` set OR `.sentryclirc` OR `sentry.properties` | Not configured |
-| **schema-drift** | Server ORM present: Prisma `schema.prisma`, Django `migrations/`, SQLAlchemy `alembic/` | No ORM, or client-only store (Dexie/IndexedDB — e.g. Figurinhas) |
+| **schema-drift** | Server ORM present: Prisma `schema.prisma`, Django `migrations/`, SQLAlchemy `alembic/` | No ORM, or client-only store (Dexie/IndexedDB, e.g. Figurinhas) |
 | **scope-consistency** | A plan under `.claude/plans/` matches this branch | No plan file for the branch |
 
 Print the detection result before running any gate.
 
-### Phase 2 — lint/type/build (always when applicable) — `n/a — composite logic only`
+### Phase 2, lint/type/build (always when applicable), `n/a, composite logic only`
 
 Run, in order, the detected commands:
 
@@ -126,18 +126,18 @@ Run, in order, the detected commands:
 Capture stdout/stderr per command. Emit `PASS` if exit 0, `FAIL` with first 5 error lines
 otherwise.
 
-### Phase 2b — schema drift (conditional) — composite logic only
+### Phase 2b, schema drift (conditional), composite logic only
 
 Only if a server ORM was detected. A model/schema change committed without its migration ships a broken release that no test or lint catches.
 - **Node/Prisma** (<project-a>): `npx prisma migrate status` → `FAIL` on "pending migrations" (list names); `PASS` on "up to date".
 - **Django**: `python manage.py makemigrations --check --dry-run` → `FAIL` if changes detected.
 - **SQLAlchemy/Alembic**: `alembic current` vs `alembic heads` → `FAIL` if they differ.
 
-Client-side stores are NOT migration targets — Dexie/IndexedDB (Figurinhas) `SKIP` here; its drift mode is the `update()`-no-op gotcha, caught by tests, not migrations.
+Client-side stores are NOT migration targets, Dexie/IndexedDB (Figurinhas) `SKIP` here; its drift mode is the `update()`-no-op gotcha, caught by tests, not migrations.
 
 Skip with `(skipped: no server ORM detected)`.
 
-### Phase 2c — scope consistency (conditional) — composite logic only
+### Phase 2c, scope consistency (conditional), composite logic only
 
 Only if a plan under `.claude/plans/` matches this branch. Catches silent scope creep AND silent scope reduction between plan and delivery.
 - Read the plan's `## Scope` / `## Phases`; diff `git diff origin/<base>...HEAD --name-only` against it.
@@ -172,7 +172,7 @@ follow-up for the user to run; never run it inside verify.
 
 Skip with `(skipped: no coverage threshold configured)` if not applicable.
 
-### Phase 5 — sonar-check (conditional) — invoke `sonar-check`
+### Phase 5, sonar-check (conditional), invoke `sonar-check`
 
 Only if `sonar-project.properties` exists. Invoke `sonar-check` skill (pre-push
 SonarCloud preflight: scans for S5852/S5144/coverage gaps).
@@ -188,7 +188,7 @@ is still running. Pending is not green.
 
 Skip with `(skipped: no open PR for this branch)` if not applicable.
 
-### Phase 7 — sentry quick-scan (conditional) — invoke `sentry`
+### Phase 7, sentry quick-scan (conditional), invoke `sentry`
 
 Only if Sentry configured. Query Sentry for new issues in the last 24h tagged with
 this branch's release (if `--release` known) or this repo's project. Emit `PASS` if
@@ -196,14 +196,14 @@ no new issues with `level: error` or higher, `WARN` with issue count otherwise.
 
 Skip with `(skipped: no Sentry DSN configured)` if not applicable.
 
-### Phase 8 — Reconciliation (always)
+### Phase 8, Reconciliation (always)
 
 Emit the gate matrix (see Reconciliation block below).
 
 ## Reconciliation block
 
 ```
-VERIFY BEFORE DONE — <repo> @ <branch> @ <short-sha>
+VERIFY BEFORE DONE, <repo> @ <branch> @ <short-sha>
 
 Gate matrix
 | Gate         | Verdict | Detail | Status |
@@ -223,19 +223,19 @@ Blockers (in priority order):
   1. <gate>: <what to do>
   2. ...
 Recommended next skill: <e.g., /gh-fix-ci or /merge-confidently or /ship-it>
-Snapshot:        (none — verify-before-done is a gate, not a write)
+Snapshot:        (none, verify-before-done is a gate, not a write)
 Open watch:      (none) | <future-dated obligation>
 ```
 
 Verdict rules:
-- **READY-TO-SHIP** — all applicable gates `PASS` (skips don't disqualify)
-- **NEEDS-ATTENTION** — at least one `WARN` (sentry), no `FAIL`
-- **NOT-READY** — any `FAIL`
+- **READY-TO-SHIP**, all applicable gates `PASS` (skips don't disqualify)
+- **NEEDS-ATTENTION**, at least one `WARN` (sentry), no `FAIL`
+- **NOT-READY**, any `FAIL`
 
 ## Stop conditions
 
 - **--strict mode** + any `SKIP` → emit `NEEDS-ATTENTION` and recommend resolving
-  the skip (e.g., "no test runner detected — add one or pass `--skip tests`")
+  the skip (e.g., "no test runner detected, add one or pass `--skip tests`")
 - **Build hangs >5 minutes** → emit `FAIL` with `(timeout)`
 - **Test hangs >10 minutes** → emit `FAIL` with `(timeout)`
 - **CI check pending >15 minutes** → emit `PENDING` (not FAIL); recommend re-running
@@ -243,15 +243,15 @@ Verdict rules:
 - **Non-trivial decision detected in changes** (>1 module touched, >150 LOC, or
   asserting compiler-unverifiable behavior) → before emitting `READY-TO-SHIP`,
   suggest the operator run the `decision-discipline.md` 5-step scaffold on the
-  leading uncertainty. Do not block on it — this is a prompt, not a gate.
+  leading uncertainty. Do not block on it, this is a prompt, not a gate.
 
 ## Negative rules
 
 - Do NOT auto-fix gate failures (both modes). This skill is read-only, it only reports.
-- Do NOT skip Phase 2 (lint/type/build) on the basis of "tests will catch it" — they
+- Do NOT skip Phase 2 (lint/type/build) on the basis of "tests will catch it", they
   often don't catch type errors or compile errors.
 - Do NOT trust a `SKIP` as `PASS`. A skipped gate means "not applicable" not "passing".
-- Do NOT emit `READY-TO-SHIP` with even one `FAIL` — verdict logic above is binding.
+- Do NOT emit `READY-TO-SHIP` with even one `FAIL`, verdict logic above is binding.
 - Do NOT run any gate that the user passed via `--skip`. Honor the override but mark
   it `SKIP (user-override)` so the trail is visible.
 
@@ -293,14 +293,14 @@ Optional repo-local `.claude/verify-before-done.json`:
 
 - **Quick mode** returns `PASS` / `FAIL` / `PARTIAL`; a caller proceeds only on `PASS` (or acknowledged `PARTIAL`).
   Use full mode (`READY-TO-SHIP` / `NOT-READY` / `NEEDS-ATTENTION`) for a stricter pre-release gate
-- **Pairs with `/merge-confidently`** — runs as a stricter pre-merge gate
-- **Pairs with release-please** — runs on `main` before the pending release PR is merged
+- **Pairs with `/merge-confidently`**, runs as a stricter pre-merge gate
+- **Pairs with release-please**, runs on `main` before the pending release PR is merged
 - **Inverse of `/gh-fix-ci`**: verify reports failures (and calls gh-fix-ci in report-only mode); gh-fix-ci in fix mode repairs them
 
 ## Related skills
 
-- `merge-confidently` / `ship-it` — actually perform the merge and the tag/release/deploy; this skill is the gate
-- `pr-merge-readiness` — broader PR-level readiness (CI + reviews + conflicts); this
+- `merge-confidently` / `ship-it`, actually perform the merge and the tag/release/deploy; this skill is the gate
+- `pr-merge-readiness`, broader PR-level readiness (CI + reviews + conflicts); this
   skill is narrower (local + remote quality gates only)
 - `gh-fix-ci`, `sonar-check`, `sentry`: atomic skills called per gate
 - `generate-tests --pr N`: suggested follow-up when the coverage gate fails (never run by verify)

@@ -8,7 +8,7 @@ Reference for frequent GitHub Actions and external check failures. Helps diagnos
 
 **Root cause**: Code doesn't match the repo's formatter config (`.prettierrc`, `.ruff.toml`, etc.).
 
-**Fix**: Run the formatter directly — do NOT manually reformat code:
+**Fix**: Run the formatter directly, do NOT manually reformat code:
 ```bash
 npx prettier --write <files>   # JS/TS projects
 ruff format <files>             # Python projects
@@ -71,7 +71,7 @@ result = subprocess.run(cmd, ...)  # noqa: S603  # trusted, not user-supplied
 - **Environment**: test depends on an env var not set in CI (check `.github/workflows/*.yml` for `env:` sections)
 
 **Fix strategies**:
-1. Run test in isolation locally: `npm test -- --testNamePattern="<name>"` — if it passes, it's a race.
+1. Run test in isolation locally: `npm test -- --testNamePattern="<name>"`, if it passes, it's a race.
 2. Use unique temp dirs per test: `path.join(os.tmpdir(), 'test-' + Math.random().toString(36))`
 3. Bind to port 0 for tests: `server.listen(0)` → fetch the assigned port from `server.address().port`
 4. Add env vars to CI workflow: `.github/workflows/test.yml` → `env: { NODE_ENV: test, DB_URL: ... }`

@@ -4,17 +4,17 @@ When to halt the skill and surface a blocker.
 
 ## Mandatory Halts
 
-### 1. External HD Unmounted (Pre-flight Mount Guard)
+### 1. External disk Unmounted (Pre-flight Mount Guard)
 
 **Condition:** `mount | grep -q "${DEV_ROOT:-$HOME/dev}"` returns false.
 
 **Action:** Surface immediately:
 ```
-BLOCKED: External HD not mounted — knowledge-brain vault unreachable.
+BLOCKED: External disk not mounted, knowledge-brain vault unreachable.
 Defer full sync or fall back to local .agents/memory/ capture only.
 ```
 
-**Why:** The vault + RAG embedder cache live on External HD. Writing blind during unmount corrupts state (stale checks read present files as "absent"). Never push, delete, or reconcile on unmount.
+**Why:** The vault + RAG embedder cache live on external disk. Writing blind during unmount corrupts state (stale checks read present files as "absent"). Never push, delete, or reconcile on unmount.
 
 **Escalation:** Ask user to remount; resume sync after mount confirmed.
 
@@ -46,7 +46,7 @@ Skipping test count sync. If this is a test-driven project, fix suite first.
 Continuing with version + commit metadata only.
 ```
 
-**Escalation:** None required — version alone is useful. Flag in memory as "test data incomplete."
+**Escalation:** None required, version alone is useful. Flag in memory as "test data incomplete."
 
 ---
 
@@ -60,7 +60,7 @@ INFO: Serena not configured for this project.
 Skipping Serena memory update. Proceeding to local .agents/memory/ capture only.
 ```
 
-**Escalation:** None — local memory still captures state.
+**Escalation:** None, local memory still captures state.
 
 ---
 

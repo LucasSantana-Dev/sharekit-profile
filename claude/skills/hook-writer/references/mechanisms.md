@@ -1,4 +1,4 @@
-# Hook Mechanisms — why hooks work
+# Hook Mechanisms, why hooks work
 
 This is the difference between this skill and a list of swipe-file templates. Templates ("The
 secret to ___ that nobody tells you") go stale because everyone uses them and they name a
@@ -11,12 +11,12 @@ failure mode that turns it into noise. Generate across several of these, not one
 
 > The master rule under all of them: the gap must be **real and resolved by the content.** A
 > mechanism used to bait a click the content doesn't pay off is the fastest way to train the
-> algorithm — and your audience — to scroll past you.
+> algorithm, and your audience, to scroll past you.
 
 ---
 
 ## 1. Curiosity gap
-**What:** open a loop — promise an answer you make them stay for.
+**What:** open a loop, promise an answer you make them stay for.
 **Why it works:** an information gap between what we know and want to know creates a genuine
 itch we're driven to scratch.
 **When:** you have a surprising answer or payoff worth withholding briefly.
@@ -44,8 +44,7 @@ aversion). Stakes make attention feel mandatory.
 
 ## 4. Specificity & numbers
 **What:** an exact, almost oddly specific number or detail.
-**Why it works:** specificity signals truth (vague = made up) and itself provokes curiosity —
-*why that number?*
+**Why it works:** specificity signals truth (vague = made up) and itself provokes curiosity, *why that number?*
 **When:** you have concrete data or a precise detail.
 **Example shape:** "We deleted 80% of our features and revenue went up 12%."
 **Failure mode:** round, generic numbers ("a lot of people"), or fake precision. The number
@@ -53,14 +52,14 @@ must be real.
 
 ## 5. Identity / callout
 **What:** name the exact person the content is for.
-**Why it works:** self-relevance — we instantly attend to things that are *about us*.
+**Why it works:** self-relevance, we instantly attend to things that are *about us*.
 **When:** you have a sharp audience segment (from brand-profile).
 **Example shape:** "If you're a founder doing your own payroll, stop."
-**Failure mode:** calling out "everyone" — the opposite of self-relevant. Be specific about who.
+**Failure mode:** calling out "everyone", the opposite of self-relevant. Be specific about who.
 
 ## 6. In-media-res story
 **What:** drop into a scene already in motion, no setup.
-**Why it works:** narrative transportation — an unfinished moment creates tension we want
+**Why it works:** narrative transportation, an unfinished moment creates tension we want
 closed, and stories pull us in faster than claims.
 **When:** you have a real moment, scene, or anecdote.
 **Example shape:** "It's 11pm and I'm refreshing Stripe for the fourth time tonight."
@@ -68,7 +67,7 @@ closed, and stories pull us in faster than claims.
 
 ## 7. Mistake / negativity
 **What:** lead with the error, the "don't," the failure.
-**Why it works:** negativity bias — we weight and attend to negative information more heavily
+**Why it works:** negativity bias, we weight and attend to negative information more heavily
 than positive.
 **When:** there's a real lesson from a real failure.
 **Example shape:** "I've been writing hooks wrong for three years. Here's the fix."
@@ -90,17 +89,17 @@ question.
 **When:** the goal is comments, or the topic invites opinion/identity.
 **Example shape:** "What's the one task you open 14 tabs to avoid?"
 **Failure mode:** generic or yes/no questions ("Want to grow your audience?"). Make it specific
-and easy — but interesting — to answer.
+and easy, but interesting, to answer.
 
 ## 10. Timeliness / FOMO
-**What:** tie the hook to right now — a trend, a deadline, a moment.
+**What:** tie the hook to right now, a trend, a deadline, a moment.
 **Why it works:** relevance plus mild scarcity/urgency raises the cost of scrolling past.
 **When:** there's a genuine timely moment to ride.
 **Example shape:** "Everyone's switching to ___ this week. Here's why it's mostly hype."
 **Failure mode:** manufactured urgency with no real time element. Don't fake the clock.
 
 ## 11. Authority / social proof
-**What:** lead with credible proof — a result, a name, a number.
+**What:** lead with credible proof, a result, a name, a number.
 **Why it works:** we defer to credibility and evidence; proof lowers skepticism before it
 starts.
 **When:** you have real, usable proof (per brand-profile's proof section).
@@ -112,15 +111,15 @@ verifiable.
 
 ## For video, the hook is three channels at once
 
-In the first 1–3 seconds, the hook is **visual + verbal + on-screen text** simultaneously, and
+In the first 1-3 seconds, the hook is **visual + verbal + on-screen text** simultaneously, and
 it must work **muted**:
 
 - **Visual hook:** motion, a pattern interrupt, a striking or mid-action frame. Often outweighs
-  the words — the first frame stops the thumb.
+  the words, the first frame stops the thumb.
 - **Verbal hook:** the first spoken words (one of the mechanisms above), no slow intro.
 - **On-screen text:** the written hook for sound-off viewers; carries the gap on its own.
 
-Never open a video with a logo, a slow build, or "Hey guys, in today's video…" — those are
+Never open a video with a logo, a slow build, or "Hey guys, in today's video…", those are
 attention donations to the scroll.
 
 ## Choosing a mechanism
@@ -130,5 +129,4 @@ attention donations to the scroll.
 - **Saves/authority** → specificity, authority, mistake-lesson.
 - **Conversion/trust** → transformation, authority (with real proof).
 
-When stuck, draft one hook each from curiosity, contrarian, specificity, story, and stakes —
-five different angles on the same content — and let the scoring rubric pick the winner.
+When stuck, draft one hook each from curiosity, contrarian, specificity, story, and stakes, five different angles on the same content, and let the scoring rubric pick the winner.

@@ -9,7 +9,7 @@ Common problems and their solutions for the 50-skill consolidated catalog.
 | Problem | Symptom | Diagnosis | Fix |
 |---------|---------|-----------|-----|
 | Hooks not firing | Commands complete but no context injected | Inspect `~/.claude/tool-failures.log` with `bat`/`jq` | Increase timeout, debug hook directly, check dependencies |
-| RAG recall not working | No `# Knowledge graph context` block | RAG chunks stale, sparse, or External HD unavailable | Run `/rag-curate` and verify mount guard first |
+| RAG recall not working | No `# Knowledge graph context` block | RAG chunks stale, sparse, or external disk unavailable | Run `/rag-curate` and verify mount guard first |
 | Composite not detected | Intent matches but no `🎯 Composite match` emitted | Keyword not registered or wrapper archived | Invoke the active equivalent from `docs/composites.md` |
 | Slow UserPromptSubmit | Hangs after prompt submit | RAG corpus too large or embedding slow | Run `/rag-curate` coverage/drift pass |
 | Model tier wrong | Sonnet suggested for apex-level reasoning | Complexity classifier miscalibrated | Follow model-tier policy in `AGENTS.md` |

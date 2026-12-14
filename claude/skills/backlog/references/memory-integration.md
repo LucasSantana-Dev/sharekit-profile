@@ -8,7 +8,7 @@ The RAG pre-flight is the first thing `/backlog` does. It checks for prior work 
 
 ```bash
 mount | grep -q "${DEV_ROOT:-$HOME/dev}" || {
-  echo "WARN: External HD unmounted — RAG/vault unreachable; falling back to local discovery only"
+  echo "WARN: External disk unmounted, RAG/vault unreachable; falling back to local discovery only"
   export RAG_AVAILABLE=false
 }
 ```
@@ -18,7 +18,7 @@ mount | grep -q "${DEV_ROOT:-$HOME/dev}" || {
 After loading the prior snapshot, if it is **< 14 days old**, surface a choice before running Phase 1:
 
 ```
-Phase 0 — Cache hit: prior snapshot from <date> (<N> days ago).
+Phase 0, Cache hit: prior snapshot from <date> (<N> days ago).
   Run fresh discovery, or reuse this snapshot?
   Reply "fresh" to re-run Phase 1, or "reuse" to skip to Phase 2.
 ```
@@ -93,7 +93,7 @@ penalty_per_run = 0.3 × rejection_rate  (applied as urgency penalty in Phase 2)
 
 Surface the result in Phase 0 output:
 ```
-Phase 0e — Approval history: 3 prior runs loaded
+Phase 0e, Approval history: 3 prior runs loaded
   docs:     3/3 rejected (100%) → −0.9 urgency penalty (capped)
   refactor: 2/6 rejected (33%) → no penalty (below 60% threshold)
   security: 0/2 rejected (0%)  → no penalty
@@ -154,7 +154,7 @@ description: /backlog run output for <repo> on <date>. <N> issues created, top f
 On first `/backlog` run per repo, append a one-line pointer to `~/.claude/projects/-Users-<github-user>/memory/MEMORY.md`:
 
 ```markdown
-- [Backlog: <repo>](memory/backlog_<repo-slug>_<date>.md) — created <date>
+- [Backlog: <repo>](memory/backlog_<repo-slug>_<date>.md), created <date>
 ```
 
 On subsequent runs for the same repo, **update the existing pointer** (don't add new lines).
@@ -174,7 +174,7 @@ See `~/.claude/standards/memory-system.md` for:
 Before any RAG query or memory write:
 
 ```bash
-mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External HD unmounted — RAG/vault unreachable"; exit 1; }
+mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External disk unmounted, RAG/vault unreachable"; exit 1; }
 ```
 
 If unmounted, backlog cannot save snapshots or query memory. Fall back to grep + local discovery only.

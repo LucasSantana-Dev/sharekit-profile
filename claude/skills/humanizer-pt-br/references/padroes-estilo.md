@@ -4,10 +4,10 @@
 
 ### 13. Uso excessivo de travessão
 
-**Problema:** IAs usam o travessão (—) com muito mais frequência do que humanos, imitando copy de vendas "impactante".
+**Problema:** IAs usam o travessão (, ) com muito mais frequência do que humanos, imitando copy de vendas "impactante".
 
 **Antes:**
-> O termo foi popularizado principalmente pelas instituições — não pelo próprio povo. Você não colocaria "Brasil, América do Sul" no endereço — mas essa rotulagem incorreta persiste — inclusive em documentos oficiais.
+> O termo foi popularizado principalmente pelas instituições, não pelo próprio povo. Você não colocaria "Brasil, América do Sul" no endereço, mas essa rotulagem incorreta persiste, inclusive em documentos oficiais.
 
 **Depois:**
 > O termo foi popularizado principalmente pelas instituições, não pelo próprio povo. Você não colocaria "Brasil, América do Sul" no endereço, mas essa rotulagem incorreta persiste em documentos oficiais.
@@ -86,13 +86,13 @@
 
 **Palavras e frases de alerta:** "Por que isso muda tudo?", "E isso muda tudo", "E é aqui que as coisas começam a fazer sentido", "É aqui que tudo muda", "Mas aqui está o que ninguém te conta", "E é exatamente aí que entra X", "É isso que separa X de Y", "E então tudo ficou claro", "Eis a virada", "Foi aí que percebi que", "E foi aí que tudo mudou"
 
-**Problema:** IAs usam ganchos dramáticos para simular tensão narrativa e ritmo de vídeo. O resultado é um texto inflado com momentos de "revelação" que não revelam nada — frases que existem para criar suspense onde não há nenhum.
+**Problema:** IAs usam ganchos dramáticos para simular tensão narrativa e ritmo de vídeo. O resultado é um texto inflado com momentos de "revelação" que não revelam nada, frases que existem para criar suspense onde não há nenhum.
 
 **Antes:**
 > O modelo foi treinado com dados de 2024. E é aqui que as coisas começam a fazer sentido: pela primeira vez, a IA conseguia prever o comportamento do mercado com acurácia real. Por que isso muda tudo? Porque agora empresas pequenas têm acesso ao mesmo nível de análise que antes era exclusivo de grandes bancos.
 
 **Depois:**
-> O modelo foi treinado com dados de 2024. Com isso, passou a prever movimentos de mercado com acurácia acima de 80% — algo que antes exigia equipes de análise de grandes bancos.
+> O modelo foi treinado com dados de 2024. Com isso, passou a prever movimentos de mercado com acurácia acima de 80%, algo que antes exigia equipes de análise de grandes bancos.
 
 ---
 

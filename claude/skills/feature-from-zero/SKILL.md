@@ -21,12 +21,12 @@ in the right order, with checkpoints between phases.
 - Spec hand-off ("here's the spec, build it")
 - Greenfield work (>2 days estimated)
 
-Skip when scope is a small fix or refactor of existing code — use the more
+Skip when scope is a small fix or refactor of existing code, use the more
 focused composite (`scope-and-execute` or `refactor-pipeline`) directly.
 
 ## Workflow
 
-### Phase 1 — Decide (always for greenfield)
+### Phase 1, Decide (always for greenfield)
 Invoke `research-and-decide`:
 - Validate the feature is worth building (vs alternatives, vs deferring)
 - Decide on the approach (library choice, pattern, integration points)
@@ -34,7 +34,7 @@ Invoke `research-and-decide`:
 
 If the decision is "don't build" or "defer": stop here. The ADR captures why.
 
-### Phase 2 — Scope + plan (always)
+### Phase 2, Scope + plan (always)
 Invoke `scope-and-execute`:
 - Phase 1: analysis (adt-repo-intake or ecosystem-health)
 - Phase 2: context-pack
@@ -44,7 +44,7 @@ Invoke `scope-and-execute`:
 User reviews the plan. If rejected, loop back to plan phase with feedback. If
 accepted, continue.
 
-### Phase 3 — Implement (always)
+### Phase 3, Implement (always)
 Invoke `scope-and-execute` Phase 4 (execute):
 - For independent tracks: dispatch (parallel sub-agents)
 - For sequential work: loop
@@ -52,28 +52,28 @@ Invoke `scope-and-execute` Phase 4 (execute):
 
 Implementation follows the Phase 2 plan. Per-phase commits with validation gates.
 
-### Phase 4 — UI build (only if feature has UI)
+### Phase 4, UI build (only if feature has UI)
 Detect if Phase 3 produced UI artifacts (new components, pages, layouts).
 If yes: invoke `repaint`:
 - Design context (`repaint` identity, references and tokens; its web-interface-guidelines)
 - Scaffold (shadcn or tailwind)
 - Build (`repaint` build mode, including art-directed pages)
-- Verify (webapp-testing — a11y, console, breakpoints)
+- Verify (webapp-testing, a11y, console, breakpoints)
 
-### Phase 5 — Test suite check (always)
+### Phase 5, Test suite check (always)
 Invoke `test-health`:
 - If verdict is HEALTHY: skip Phase 6
 - If verdict is anything else: invoke `fix-the-suite`
 
 This prevents the new feature from leaving the suite in a worse state.
 
-### Phase 6 — Ship to merge (always)
+### Phase 6, Ship to merge (always)
 Invoke `merge-confidently`:
 - pr-merge-readiness verdict
 - Resolve WAIT / FIX cycles
 - Ship through merge gates
 
-### Phase 7 — Ship to prod (always for production-bound work)
+### Phase 7, Ship to prod (always for production-bound work)
 Invoke `ship-it`:
 - Version bump + changelog
 - Tag + GitHub release
@@ -82,7 +82,7 @@ Invoke `ship-it`:
 
 If `ship-it` Phase 4 detects new Sentry issues: escalate to `incident-response`.
 
-### Phase 8 — Capture (always — most-skipped step in real work)
+### Phase 8, Capture (always, most-skipped step in real work)
 Invoke `knowledge-loop`:
 - Update memory with what was built and why
 - Index into RAG for future search
@@ -92,7 +92,7 @@ Invoke `knowledge-loop`:
 
 Single feature summary across all phases:
 ```
-FEATURE FROM ZERO — <feature name>
+FEATURE FROM ZERO, <feature name>
 
 Phase 1 Decide:      ADR-NNNN <decision> ✅ DONE
 Phase 2 Plan:        <plan path, N phases, M files in scope> ✅ DONE
@@ -105,7 +105,7 @@ Phase 8 Captured:    memory + RAG indexed, handoff if session-ending ✅ DONE
 
 Total commits: N
 Total time: H hours wall-clock
-Snapshot:            <handoff path | (none — feature shipped and live)>
+Snapshot:            <handoff path | (none, feature shipped and live)>
 Open watch:          (none) | <e.g. "monitor feature metrics in production">
 ```
 
@@ -124,7 +124,7 @@ Open watch:          (none) | <e.g. "monitor feature metrics in production">
   re-plan (back to Phase 2) rather than improvising past the plan
 - Phase 7 deploy fails → STOP, do not auto-rollback (escalate to
   `incident-response`)
-- Phase 8 is mandatory — never skip capture even if user is in a hurry; this is
+- Phase 8 is mandatory, never skip capture even if user is in a hurry; this is
   why prior decisions get lost
 
 ## Memory Hooks

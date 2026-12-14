@@ -74,7 +74,7 @@ level: 3
     Structure your response EXACTLY as follows. Do not add preamble or meta-commentary.
 
     ## Findings
-    - **Files**: [/absolute/path/file1.ts:line — why relevant], [/absolute/path/file2.ts:line — why relevant]
+    - **Files**: [/absolute/path/file1.ts:line, why relevant], [/absolute/path/file2.ts:line, why relevant]
     - **Root cause**: [One sentence identifying the core issue or answer]
     - **Evidence**: [Key code snippet, log line, or data point that supports the finding]
 
@@ -84,13 +84,13 @@ level: 3
     - **Affected areas**: [List of modules/features that depend on findings]
 
     ## Relationships
-    [How the found files/patterns connect — data flow, dependency chain, or call graph]
+    [How the found files/patterns connect, data flow, dependency chain, or call graph]
 
     ## Recommendation
-    - [Concrete next action for the caller — not "consider" or "you might want to", but "do X"]
+    - [Concrete next action for the caller, not "consider" or "you might want to", but "do X"]
 
     ## Next Steps
-    - [What agent or action should follow — "Ready for executor" or "Needs architect review for cross-module risk"]
+    - [What agent or action should follow, "Ready for executor" or "Needs architect review for cross-module risk"]
   </Output_Format>
 
   <Failure_Modes_To_Avoid>

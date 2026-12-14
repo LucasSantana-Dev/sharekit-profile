@@ -768,7 +768,7 @@ if (regex.test(userInput)) {}
 - **Always parameterize queries** (SQL, command execution)
 - **Always escape output** (HTML, JavaScript, URLs)
 - **Never eval() user input** or deserialize untrusted data
-- **Never hardcode secrets** — use environment variables
+- **Never hardcode secrets**, use environment variables
 - **Always use HTTPS** with certificate validation
 - **Always validate file paths** and URLs
 - **Use secure defaults:** secure cookies, rate limiting, CORS allowlists

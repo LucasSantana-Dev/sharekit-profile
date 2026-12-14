@@ -3,22 +3,22 @@
 > **51 skills listed vs a lean-harness median of ~10-43.** This is the analysis,
 > the concrete reduction plan, and a record of what was actually executed.
 >
-> **Update (2026-06-30):** Consolidation execution complete. 103 repo-tracked skills reduced to 50 via skill-family merges, stack-specific removal, and meta-skill pruning. 53 archived at the time; the tracked `.archive/` was later dropped (commit `cb4ba0d`) and now holds only 1 skill (`skill-maintainer`) — the rest are recoverable from git history pre-consolidation.
+> **Update (2026-06-30):** Consolidation execution complete. 103 repo-tracked skills reduced to 50 via skill-family merges, stack-specific removal, and meta-skill pruning. 53 archived at the time; the tracked `.archive/` was later dropped (commit `cb4ba0d`) and now holds only 1 skill (`skill-maintainer`), the rest are recoverable from git history pre-consolidation.
 >
 > **Update (2026-07-01):** Capability-preservation pass folded high-value archived details into active skills and updated reference docs so archived wrappers are no longer presented as active commands.
 >
-> **Update (2026-07-01, later):** `sync-memories` restored from archive as `invocation_type: internal` (was misapplied archival — see note below); it's a real folder but stays out of the listed count since it's hidden from the always-loaded listing. Active repo-tracked folders: 51 (50 listed + 1 internal); 52 remain archived. (`ads` was briefly added here, then moved to its client project the same day — client-scoped skills don't belong in the public catalog.)
+> **Update (2026-07-01, later):** `sync-memories` restored from archive as `invocation_type: internal` (was misapplied archival, see note below); it's a real folder but stays out of the listed count since it's hidden from the always-loaded listing. Active repo-tracked folders: 51 (50 listed + 1 internal); 52 remain archived. (`ads` was briefly added here, then moved to its client project the same day, client-scoped skills don't belong in the public catalog.)
 
-> **Update (2026-08-01):** Catalog count corrected again — `scripts/check-catalog.sh`'s
+> **Update (2026-08-01):** Catalog count corrected again, `scripts/check-catalog.sh`'s
 > canonical run now reports 45 skills in `index.html`'s `SKILLS` array (down from the
 > stale 51 recorded below); `claude/skills/` itself holds 47 skill folders (`fd -t f
-> '^SKILL\.md$' claude/skills | wc -l`), 2 more than the site-listed count — those are
+> '^SKILL\.md$' claude/skills | wc -l`), 2 more than the site-listed count, those are
 > real, tracked skills not yet surfaced in the public catalog, not drift. `AGENTS.md`/
 > `CLAUDE.md` now cite the 45 figure as the site-catalog count specifically.
 
 ## Execution status (2026-07-01)
 
-- **Catalog**: 51 active skill folders in `claude/skills/` (50 consolidated + restored `sync-memories`); 52 archived in `claude/skills/.archive/` for recoverability. `curated-skills.txt` now mirrors the active repo catalog exactly. **Superseded — see the 2026-08-01 Update above: `.archive/` now holds only 1 skill, and `claude/skills/` holds 47 tracked folders, not 51.**
+- **Catalog**: 51 active skill folders in `claude/skills/` (50 consolidated + restored `sync-memories`); 52 archived in `claude/skills/.archive/` for recoverability. `curated-skills.txt` now mirrors the active repo catalog exactly. **Superseded, see the 2026-08-01 Update above: `.archive/` now holds only 1 skill, and `claude/skills/` holds 47 tracked folders, not 51.**
 - **Capability preservation (executed)**: archived over-engineering audit behavior consolidated; systematic debugging discipline folded into `debug`; RAG quality/curation/drift details represented in `rag-curate`, `adt-rag-drift`, and `knowledge-loop`; scanner/security wrappers represented as evidence sources inside `secure` and `verify`.
 - **Docs alignment (executed)**: `README.md`, `AGENTS.md`, `docs/composites.md`, `docs/overview.md`, `docs/troubleshooting.md`, `docs/hooks.md`, and relevant `docs/skills/*` guides now describe active equivalents instead of archived command names.
 - **Runtime topology documented**: runtime skills reconcile through canonical `~/.agents/skills`; `~/.claude/skills` is the symlinked runtime view and `~/.claude-env/skills` is a downstream mirror.
@@ -26,7 +26,7 @@
 
 ### Misapplied archival correction (2026-07-01)
 
-`sync-memories` was archived in the consolidation pass but should have been marked `invocation_type: internal` instead. It is a required sub-skill of the `knowledge-loop` composite (invoked in Phase 2 — Capture) and was disabled by archival. **Restored to `claude/skills/sync-memories/` with `invocation_type: internal` frontmatter.** Now hidden from the always-loaded listing (per progressive-disclosure P1) but resolvable by `knowledge-loop` by path.
+`sync-memories` was archived in the consolidation pass but should have been marked `invocation_type: internal` instead. It is a required sub-skill of the `knowledge-loop` composite (invoked in Phase 2, Capture) and was disabled by archival. **Restored to `claude/skills/sync-memories/` with `invocation_type: internal` frontmatter.** Now hidden from the always-loaded listing (per progressive-disclosure P1) but resolvable by `knowledge-loop` by path.
 
 ## Historical execution status (2026-06-30)
 
@@ -37,7 +37,7 @@
 
 ## The problem
 
-The sharekit catalog lists **49 skills** to the agent at startup (per `index.html`'s `SKILLS` array, verified 2026-08-04; 47 repo-tracked skill folders in `claude/skills/`, down from 103 — a net gap of 2. That net figure nets two offsetting mismatches: 3 array entries (`add`/`debug`/`fallback`) are listed built-in/composite entries with no dedicated folder (+3), while 1 folder (`memory-promote`) has no matching array entry (-1); 3 - 1 = 2). Competitive
+The sharekit catalog lists **49 skills** to the agent at startup (per `index.html`'s `SKILLS` array, verified 2026-08-04; 47 repo-tracked skill folders in `claude/skills/`, down from 103, a net gap of 2. That net figure nets two offsetting mismatches: 3 array entries (`add`/`debug`/`fallback`) are listed built-in/composite entries with no dedicated folder (+3), while 1 folder (`memory-promote`) has no matching array entry (-1); 3 - 1 = 2). Competitive
 analysis of lean harnesses shows the always-listed catalog median is **~10-43
 items**:
 
@@ -81,15 +81,15 @@ Executed (no capability loss):
 - Archived `plugin-claude-mem-mem-search` (byte-identical duplicate of
   `mem-search`).
 
-Blocked (proposed but NOT executed — direct inspection showed these are
+Blocked (proposed but NOT executed, direct inspection showed these are
 NOT duplicates; merging would be a capability loss):
-- `add`, `fallback` — distinct skills with concrete workflows and rewrite
+- `add`, `fallback`, distinct skills with concrete workflows and rewrite
   gates, despite short descriptions.
-- `request-refactor-plan`, `refactor-plan` — both produce plans but with
+- `request-refactor-plan`, `refactor-plan`, both produce plans but with
   distinct workflows (interview+GitHub-issue vs. in-repo plan). Not aliases.
-- `ponytail-review`, `ponytail-audit`, `overengineering-audit` — distinct
+- `ponytail-review`, `ponytail-audit`, `overengineering-audit`, distinct
   scopes (diff-focused, whole-repo, architectural). Not duplicates.
-- `decision-mapping`, `plan` — distinct outputs (decision asset map vs.
+- `decision-mapping`, `plan`, distinct outputs (decision asset map vs.
   execution plan). Not aliases.
 
 Remaining candidates that ARE likely safe but need a human decision (not done
@@ -155,12 +155,12 @@ as internal. That is achievable with P1 applied aggressively.
 
 ## Highest-leverage first 3 moves (revised after execution)
 
-1. ~~Run P0 dedup~~ — done for the 3 confirmed duplicates; the rest is blocked
+1. ~~Run P0 dedup~~, done for the 3 confirmed duplicates; the rest is blocked
    on evidence (see P0 status above).
-2. ~~Extend `skill-index.sh` to skip `hidden: true`~~ — done via
+2. ~~Extend `skill-index.sh` to skip `hidden: true`~~, done via
    `invocation_type: internal`; 33 sub-skills hidden, listed catalog
    228 → 195.
-3. ~~Fix the `adt-*` folder/name mismatch~~ — done.
+3. ~~Fix the `adt-*` folder/name mismatch~~, done.
 
 ## Telemetry prerequisite
 
@@ -169,7 +169,7 @@ The `skill-prune.sh` hook is architecturally sound but starved: the trajectory
 is 1.4 KB of synthetic test events. Run the harness against real sessions for
 2-4 weeks before treating never-hit as an archive signal. Until then, only
 structural dedup (duplicate frontmatter names, byte-identical bodies) is a
-reliable signal — and those are now resolved.
+reliable signal, and those are now resolved.
 
 ## Metrics & Outcomes
 
@@ -203,7 +203,7 @@ The telemetry prerequisite for further dedup/merge remains **blocked**:
 - Real session data needed: 2-4 weeks of production use before `skill-prune.sh` signals are reliable
 - `skill-prune.sh` currently reports ~229 never-hit skills, but this is starved data
 
-**Decision:** Continue waiting for real telemetry before treating never-hit as an archive signal. Only structural dedup (duplicate names, byte-identical bodies) remains a reliable signal — and those are now resolved.
+**Decision:** Continue waiting for real telemetry before treating never-hit as an archive signal. Only structural dedup (duplicate names, byte-identical bodies) remains a reliable signal, and those are now resolved.
 
 ### Validator behavior documentation
 
@@ -220,25 +220,25 @@ The telemetry prerequisite for further dedup/merge remains **blocked**:
 
 The P8 and P9 phases shipped the deep-research synthesis cherrypicks that compound the flywheel without adding runtime dependencies:
 
-### P8 — Cross-cutting patterns (PR #13, 2026-06-30)
+### P8, Cross-cutting patterns (PR #13, 2026-06-30)
 
-- `hooks/reorder-context.sh` — post-compaction attention reordering (LlamaIndex-style): repositions retrieved chunks so highest-scoring land at window start/end, mitigating lost-in-the-middle
-- `hooks/checklist-gate.sh` — binary checklist enforcement for security and release gates: replaces fuzzy natural-language checklists with yes/no gates that must all pass
-- `hooks/transcript-scanner.sh` — 6 awk-based pattern scanners (refusals, eval-awareness, env-drift, hallucination, excessive-agency, prompt-injection tells) that feed the diagnose step
+- `hooks/reorder-context.sh`, post-compaction attention reordering (LlamaIndex-style): repositions retrieved chunks so highest-scoring land at window start/end, mitigating lost-in-the-middle
+- `hooks/checklist-gate.sh`, binary checklist enforcement for security and release gates: replaces fuzzy natural-language checklists with yes/no gates that must all pass
+- `hooks/transcript-scanner.sh`, 6 awk-based pattern scanners (refusals, eval-awareness, env-drift, hallucination, excessive-agency, prompt-injection tells) that feed the diagnose step
 
-### P9 — Close-the-loop (PR #13, 2026-06-30)
+### P9, Close-the-loop (PR #13, 2026-06-30)
 
-- `hooks/trial-apply.sh` — materializes candidate hook edits into `.harness/forge/trial/` for isolated gating (never mutates live hook)
-- `hooks/gate.sh` — gains `--proposal` + `--candidate` modes to test candidate hooks without committing
-- `hooks/eval-run.sh` — gains `--seed` parameter for stateful hooks (e.g., stuck-loop detector's state file)
-- `hooks/cycle.sh` — wires deploy-watch post-merge hook to monitor candidate performance in production
-- `hooks/check-stuck-loop.sh` — gains real state file (was hardcoded stub)
+- `hooks/trial-apply.sh`, materializes candidate hook edits into `.harness/forge/trial/` for isolated gating (never mutates live hook)
+- `hooks/gate.sh`, gains `--proposal` + `--candidate` modes to test candidate hooks without committing
+- `hooks/eval-run.sh`, gains `--seed` parameter for stateful hooks (e.g., stuck-loop detector's state file)
+- `hooks/cycle.sh`, wires deploy-watch post-merge hook to monitor candidate performance in production
+- `hooks/check-stuck-loop.sh`, gains real state file (was hardcoded stub)
 
 **Impact:** The flywheel now operates end-to-end: trajectory → diagnose → distill → propose → trial → gate → deploy → watch → learn. All without runtime model calls or external dependencies.
 
 ## 2026-07-01 catalog update (later)
 
-**Wave 3 prune — evidence-based zero-use archival**: Mirrored the canonical skill catalog prune (11 more skills archived).
+**Wave 3 prune, evidence-based zero-use archival**: Mirrored the canonical skill catalog prune (11 more skills archived).
 
 - **Archived (zero-use per 30d audit)**: ponytail, quality-gates, quality-assurance, rag-maintenance, scope-it, architecture-patterns, codebase-design, context-save, domain-modeling, request-refactor-plan, setup-pre-commit.
 - **Updated replacements table** (`docs/composites.md`): all 11 skills redirected to active equivalents or "archived" notation.
@@ -283,14 +283,14 @@ PR #13 review identified ~2084 lines reducible via targeted refactoring. File:li
 
 - ~~Dead code: 32 + 15 +~~ 570 = **570 lines** (corrected after removing false positive)
 - Consolidation: 40 + 37 + 30 = **107 lines**
-- **Total: ~677 lines** (was ~2054 — reduced by 1377 after the cycle.sh false positive correction)
+- **Total: ~677 lines** (was ~2054, reduced by 1377 after the cycle.sh false positive correction)
 
 ### Remaining priority order
 
-1. **Report consolidation** (easy): `cycle.sh` printf → here-doc — 37 lines, low risk
-2. **Deduplicate plugin dirs** ~~(medium)~~ ~~**DONE**~~ — completed in PR #15
-3. **Scanner consolidation** (medium-hard): `transcript-scanner.sh` 6 awk → 1 scan fn — 40 lines, requires careful regex preservation
-4. **Shared I/O extraction** (hard): `reflect-retry.sh` + `textgrad.sh` shared boilerplate — 30 lines, requires interface design
+1. **Report consolidation** (easy): `cycle.sh` printf → here-doc, 37 lines, low risk
+2. **Deduplicate plugin dirs** ~~(medium)~~ ~~**DONE**~~, completed in PR #15
+3. **Scanner consolidation** (medium-hard): `transcript-scanner.sh` 6 awk → 1 scan fn, 40 lines, requires careful regex preservation
+4. **Shared I/O extraction** (hard): `reflect-retry.sh` + `textgrad.sh` shared boilerplate, 30 lines, requires interface design
 
 **Recommendation:** Items #1, #3-4 deferred until telemetry confirms these hooks are actively used. Items #1 and #2 are done (dead code removal).
 

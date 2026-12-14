@@ -26,18 +26,18 @@ Everything printed to the terminal is broadcast. Rule of thumb: if a command's o
 | `printenv \| grep …`, `env \| grep …` | Still prints matched values | `env \| grep -c PATTERN` (count) or check specific var with `test -n` |
 | `set` (bash builtin, no args) | Dumps vars + functions | Never on stream |
 
-## Sensitive File Patterns — never open on screen
+## Sensitive File Patterns, never open on screen
 
 `.env*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `id_rsa*`, `id_ed25519*`, `.pgpass`, `.netrc`, `.npmrc`, `.pypirc`, `.aws/credentials`, `.aws/config`, `kubeconfig`, `.kube/config`, `.docker/config.json`, `secrets.*`, `credential*`, `token*`, `.git-credentials`, `wrangler.toml` (can hold secrets inline), `serviceAccount*.json`, `*.tfvars`, `.terraform/`.
 
 Existence/permission checks OK: `test -f`, `ls -l <file>`, `stat -f '%Sp' <file>`.
 
-## Sensitive Data Categories — mask if unavoidable
+## Sensitive Data Categories, mask if unavoidable
 
 | Category | Mask as |
 |---|---|
 | API keys / tokens | first 4 chars + `***` (e.g. `sk-ab***`) |
-| IPs — public AND private (10.*, 172.16-31.*, 192.168.*) | `<server-ip>`, `<lan-ip>` |
+| IPs, public AND private (10.*, 172.16-31.*, 192.168.*) | `<server-ip>`, `<lan-ip>` |
 | Hostnames / internal DNS | `<host>`, `<internal-host>` |
 | MAC addresses | `<mac>` |
 | Email addresses | `<email>` |
@@ -52,8 +52,8 @@ Existence/permission checks OK: `test -f`, `ls -l <file>`, `stat -f '%Sp' <file>
 - **Error traces**: stack traces print absolute paths (`/Users/<name>/clients/<client>/…`), internal hosts, sometimes tokens in URLs. Summarize errors; never paste raw.
 - **Package files**: `package.json` `publishConfig`, lockfile registry URLs can embed tokens.
 - **Git**: `git log` author emails; `git show` of a commit that touched a secrets file; `git stash show -p`.
-- **Clipboard/paste**: user-pasted logs may carry secrets — if pasted content contains one, trigger the active-exposure interrupt (see SKILL.md), never quote it back.
-- **CI logs fetched locally** (`gh run view --log`): may echo unmasked secrets from misconfigured workflows — redirect to file.
+- **Clipboard/paste**: user-pasted logs may carry secrets, if pasted content contains one, trigger the active-exposure interrupt (see SKILL.md), never quote it back.
+- **CI logs fetched locally** (`gh run view --log`): may echo unmasked secrets from misconfigured workflows, redirect to file.
 
 ## Real-World Stakes (why this matters)
 

@@ -26,7 +26,7 @@ fails for screen readers usually also fails for search bots, and vice versa.
 
 ## Workflow
 
-### Phase 1 — Broad scan (always, in parallel)
+### Phase 1, Broad scan (always, in parallel)
 
 Dispatch in parallel:
 
@@ -42,7 +42,7 @@ Dispatch in parallel:
 - Content: thin content, duplicate content, content-to-code ratio
 - Returns: SEO backlog with remediation order
 
-### Phase 2 — Deep accessibility (always, requires running site)
+### Phase 2, Deep accessibility (always, requires running site)
 
 **`playwright-best-practices` axe-core scan:**
 - Run axe-core against each top-level route
@@ -52,7 +52,7 @@ Dispatch in parallel:
 If the site isn't accessible from the dev machine: skip Phase 2, mark as PARTIAL,
 recommend running locally with the site up.
 
-### Phase 3 — Design-system pattern review (always)
+### Phase 3, Design-system pattern review (always)
 
 **`repaint` review mode, accessibility-focused:**
 - Color palette: contrast ratios across actual UI states
@@ -61,23 +61,23 @@ recommend running locally with the site up.
 - Component patterns: form labels, error messaging, ARIA usage
 - Returns: pattern-level recommendations distinct from per-page violations
 
-### Phase 4 — Reconcile findings
+### Phase 4, Reconcile findings
 
 Combine all four sources into one severity-ranked list, organized into 3 buckets:
 
-**Bucket A — SEO only** (search-discoverability issues)
+**Bucket A, SEO only** (search-discoverability issues)
 - Missing meta descriptions
 - No canonical tags
 - Missing schema markup
 - Slow page load (Core Web Vitals)
 
-**Bucket B — Accessibility only** (assistive-tech issues)
+**Bucket B, Accessibility only** (assistive-tech issues)
 - Color contrast failures
 - Missing alt text on decorative images
 - Keyboard traps
 - ARIA misuse
 
-**Bucket C — Both** (highest priority — impacts both audiences)
+**Bucket C, Both** (highest priority, impacts both audiences)
 - Missing/empty `<title>` tags (SEO + screen readers)
 - No heading hierarchy (SEO + navigation)
 - Images without alt text (SEO + screen readers)
@@ -85,10 +85,10 @@ Combine all four sources into one severity-ranked list, organized into 3 buckets
 - Inaccessible forms (SEO can't index, users can't submit)
 - JS-only content (search bots and screen readers both miss it)
 
-Bucket C findings are **always CRITICAL** — they fail for both audiences with one
+Bucket C findings are **always CRITICAL**, they fail for both audiences with one
 root cause. Fix these first; ROI is doubled.
 
-### Phase 5 — Severity ranking + remediation plan
+### Phase 5, Severity ranking + remediation plan
 
 For each finding:
 - **Severity**: CRITICAL (blocks audience) / HIGH (degrades experience) / MEDIUM (best practice) / LOW (polish)
@@ -97,7 +97,7 @@ For each finding:
 
 Sort by **(impact × audiences) ÷ effort** for the action plan.
 
-### Phase 6 — Capture
+### Phase 6, Capture
 
 Write report to `~/.claude/projects/<slug>/memory/seo_a11y_audit_<domain>_<date>.md`.
 Trend visible across periodic runs.
@@ -107,19 +107,19 @@ If pre-launch and any CRITICAL/HIGH found: surface as a launch blocker.
 ## Reconciliation
 
 ```
-SEO + ACCESSIBILITY AUDIT — <domain> — <date>
+SEO + ACCESSIBILITY AUDIT, <domain>, <date>
 
 Tools run:  audit-website ✓, seo-audit ✓, axe-core ✓ (N routes), repaint review ✓
 Pages scanned: N
 
-CRITICAL — Bucket C (both audiences):
+CRITICAL, Bucket C (both audiences):
   ✗ <finding>     (5min, sitewide)    Fix: <action>
   ✗ <finding>     (30min, single page) Fix: <action>
 
-CRITICAL — Bucket A (SEO):
+CRITICAL, Bucket A (SEO):
   ✗ <finding>
 
-CRITICAL — Bucket B (A11y):
+CRITICAL, Bucket B (A11y):
   ✗ <finding>
 
 HIGH (X), MEDIUM (Y), LOW (Z): see report.
@@ -152,7 +152,7 @@ Launch blocker: YES / NO
 ## Memory Hooks
 
 - Read prior reports for trend (e.g., "color contrast HIGH flagged 4 quarters
-  running — push design system fix")
+  running, push design system fix")
 - Read documented false-positive list (e.g., "decorative SVG with empty alt is
   intentional, suppress")
 - Write report as primary output

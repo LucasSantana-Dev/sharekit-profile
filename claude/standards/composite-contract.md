@@ -22,32 +22,31 @@ metadata:
 
 The `description` must name at least one composite this composite *replaces*
 when the trigger fires (e.g. "use instead of running test-cleanup + mutation-test
-separately"). This is what makes the composite-first principle enforceable —
-without it, sub-skills get invoked anyway.
+separately"). This is what makes the composite-first principle enforceable, without it, sub-skills get invoked anyway.
 
 ## Required sections
 
 Every composite SKILL.md must have, in this order:
 
 1. **Title (`# Name`)** + one-paragraph purpose
-2. **When this fires** — explicit trigger list (user phrases, auto-queue
+2. **When this fires**, explicit trigger list (user phrases, auto-queue
    conditions, other composites that chain in). Mirrors the
    `auto-invoke` frontmatter row but with full context.
-3. **Workflow** — numbered phases. Each phase:
-   - One verb in the heading (`### Phase N — <verb> (<sub-skill> | conditional)`)
-   - Exact sub-skill invoked (or "n/a — composite logic only")
+3. **Workflow**, numbered phases. Each phase:
+   - One verb in the heading (`### Phase N, <verb> (<sub-skill> | conditional)`)
+   - Exact sub-skill invoked (or "n/a, composite logic only")
    - What feeds in from the previous phase
    - What feeds the next phase
    - Skip condition if conditional
-4. **Reconciliation block** — the literal template for the mandatory output
+4. **Reconciliation block**, the literal template for the mandatory output
    (see below)
-5. **Stop conditions** — what aborts the chain vs. what is surfaced and continued
-6. **Negative rules** — explicit "do NOT do X" list to prevent drift
+5. **Stop conditions**, what aborts the chain vs. what is surfaced and continued
+6. **Negative rules**, explicit "do NOT do X" list to prevent drift
 
 Optional but recommended: **Configuration** section if the composite reads a
 `.claude/<name>-config.json` (e.g., `dep-sweep`).
 
-## Reconciliation block — canonical format
+## Reconciliation block, canonical format
 
 Every composite must emit a reconciliation block at the end of execution to
 report the outcome of every phase. This block must follow a strict format to
@@ -58,8 +57,8 @@ enable downstream parsing by `/skill-effectiveness-audit` and handoff automation
 The reconciliation block lives in a markdown code fence and has three parts:
 
 1. **Header line** (mandatory)
-   - Format: `<COMPOSITE-NAME-UPPERCASE> — <subject>`
-   - Example: `HOTFIX — <project-a> v2.10.0 → v2.10.1`
+   - Format: `<COMPOSITE-NAME-UPPERCASE>, <subject>`
+   - Example: `HOTFIX, <project-a> v2.10.0 → v2.10.1`
    - Subject must uniquely identify what was operated on (repo, feature, bug,
      etc.). No empty subjects.
 
@@ -78,26 +77,26 @@ The reconciliation block lives in a markdown code fence and has three parts:
        ```
    - Every declared phase from the Workflow section must appear in results.
      No silent omission.
-   - **Skipped phase**: `Phase name: (skipped: <reason>)` — e.g.
+   - **Skipped phase**: `Phase name: (skipped: <reason>)`, e.g.
      `(skipped: precondition not met)`
-   - **Failed phase**: `Phase name: (failed: <reason>)` — e.g.
+   - **Failed phase**: `Phase name: (failed: <reason>)`, e.g.
      `(failed: out of quota)`. Chain halts per Stop conditions section.
    - **Successful phase**: `Phase name: <one-line summary>`
 
 3. **Status tokens** (mandatory, appended to each phase result)
-   - `✅ DONE` — phase completed successfully
-   - `🚧 BLOCKED` — phase hit a blocker; composite may continue or halt per
+   - `✅ DONE`, phase completed successfully
+   - `🚧 BLOCKED`, phase hit a blocker; composite may continue or halt per
      Stop conditions
-   - `🚫 DECLINED` — precondition unmet; phase skipped intentionally
-   - `⚠️ DONE_WITH_CONCERNS` — phase completed but produced warnings / partial
+   - `🚫 DECLINED`, precondition unmet; phase skipped intentionally
+   - `⚠️ DONE_WITH_CONCERNS`, phase completed but produced warnings / partial
      outcomes
    - Token placement: END of the line (after the summary), never at start of
      prose paragraph
 
 4. **Metadata lines** (mandatory when applicable)
-   - `Snapshot:` — path to handoff, memory file, or state snapshot; or
-     `(none — task ongoing)` if async work continues
-   - `Open watch:` — future obligation (e.g., "check deploy health in 24h",
+   - `Snapshot:`, path to handoff, memory file, or state snapshot; or
+     `(none, task ongoing)` if async work continues
+   - `Open watch:`, future obligation (e.g., "check deploy health in 24h",
      "re-run tests on v2.0 release"); or `(none)` if this session closes the
      story
    - Any other metadata required by the composite spec (e.g., `Severity:`,
@@ -106,7 +105,7 @@ The reconciliation block lives in a markdown code fence and has three parts:
 ### Canonical template (key:value format)
 
 ```
-COMPOSITE NAME — <subject>
+COMPOSITE NAME, <subject>
   Phase 1:         <result summary> ✅ DONE
   Phase 2:         <result summary> ✅ DONE
   Phase N:         (skipped: <reason>) 🚫 DECLINED
@@ -117,7 +116,7 @@ COMPOSITE NAME — <subject>
 ### Canonical template (table format)
 
 ```
-COMPOSITE NAME — <subject>
+COMPOSITE NAME, <subject>
 
 | Phase | Summary | Status |
 | ----- | ------- | ------ |
@@ -131,7 +130,7 @@ COMPOSITE NAME — <subject>
 ### Parsing guarantees
 
 A properly formatted reconciliation block enables these operations:
-- Extract composite name from header via regex `^([A-Z][A-Z\s]+) — `
+- Extract composite name from header via regex `^([A-Z][A-Z\s]+), `
 - Parse phase results via `^\s*[\w\s]+:\s` for key:value or `^|` for table
 - Extract status tokens via regex `(✅|🚧|🚫|⚠️)\s*[A-Z_]+` at end of line
 - Locate snapshot path via grep `^Snapshot:`, extract path or parse "(none)"
@@ -144,7 +143,7 @@ just stopped." This produces invisible incomplete chains.
 
 Rules:
 - If a phase has nothing to do because its precondition isn't met, mark it
-  `(skipped: precondition <X> not met)` — do not omit
+  `(skipped: precondition <X> not met)`, do not omit
 - If a phase fails partway through, the composite continues to the
   reconciliation block and reports the failure there. Only abort the rest of
   the chain if Stop conditions explicitly allow it.
@@ -156,7 +155,7 @@ Rules:
 - Sub-skills inside a composite MUST be invoked via the Skill tool (not
   emulated inline) so their guidelines run. Exception: pure shell phases
   (e.g., `git switch` in `/merge-confidently --open` Phase 0) which are too thin to wrap.
-- Output of phase N feeds phase N+1 explicitly — name what passes through (PR
+- Output of phase N feeds phase N+1 explicitly, name what passes through (PR
   URL, ADR path, test path, memory file, etc.). "Implicit context" doesn't
   count.
 - If two composites overlap on intent, the precedence rules in
@@ -172,13 +171,13 @@ If composite A auto-queues skill/composite B at the end (e.g., `/hotfix` →
 - Declared in A's reconciliation block as `Queued: /<B>`
 - Listed in `skill-authoring.md`'s "Auto-chain pairs" section
 
-Implicit auto-queues are forbidden — they make the chain unobservable.
+Implicit auto-queues are forbidden, they make the chain unobservable.
 
 ## Configuration files
 
 When a composite reads a config file (e.g., `dep-sweep-config.json`), it must:
 - Document every field in its Configuration section
-- Provide a defaulted fallback when the file is absent — never refuse silently
+- Provide a defaulted fallback when the file is absent, never refuse silently
 - Live under the consuming repo's `.claude/` directory (never `~/.claude/`),
   because configuration is per-repo
 
@@ -200,7 +199,7 @@ When a composite reads a config file (e.g., `dep-sweep-config.json`), it must:
 ## Versioning + deprecation
 
 When a composite is replaced by a more specific one (e.g., a repo-specific
-variant for a monorepo), the older composite is NOT deleted — it keeps its
+variant for a monorepo), the older composite is NOT deleted, it keeps its
 trigger for repos where the new one doesn't apply. The router must branch on
 environment (monorepo flag, etc.) to pick.
 
@@ -222,5 +221,4 @@ Deletion otherwise only happens when:
 ## Migration tracking
 
 The audit list of existing composites and their WAVE2 migration status lives in
-[archive/composite-contract-migration-wave2.md](archive/composite-contract-migration-wave2.md)
-— transitional tracking, not canonical contract material.
+[archive/composite-contract-migration-wave2.md](archive/composite-contract-migration-wave2.md), transitional tracking, not canonical contract material.

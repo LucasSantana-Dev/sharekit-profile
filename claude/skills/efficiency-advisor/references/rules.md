@@ -2,7 +2,7 @@
 
 ## Critical Rules
 
-**Mode routing — enforce strictly:**
+**Mode routing, enforce strictly:**
 - **Quick Decision**: one-word verdict + ~25-word reason + ~20-word tradeoff. STRICTLY <50 WORDS TOTAL.
 - **Full Analysis**: one-line summary + JSON (no markdown headers, no code fences around JSON, JSON is the output).
 
@@ -20,7 +20,7 @@ Better: agent(type='Explore', task='audit_1'), agent(type='Explore', task='audit
 
 **No markdown inside JSON.** JSON output is plain structured text, not wrapped in code fences or headers.
 
-**Estimate savings concretely.** Avoid vague "significant" or "major" — give numbers: "75% token savings," "3.2× faster," not "much faster."
+**Estimate savings concretely.** Avoid vague "significant" or "major", give numbers: "75% token savings," "3.2× faster," not "much faster."
 
 ## Mode Disambiguation
 

@@ -1,4 +1,4 @@
-# Temporal knowledge graph — bi-temporal memory for the harness
+# Temporal knowledge graph, bi-temporal memory for the harness
 
 This extends the existing promotion ladder (see [README.md](README.md) and
 [SELF_IMPROVEMENT.md](SELF_IMPROVEMENT.md)) with a **bi-temporal** backbone. It
@@ -9,17 +9,17 @@ being true.
 The Wave-5 memory/KG research track converged on three patterns that this doc
 codifies:
 
-1. **Supersede, never overwrite** — when a fact is corrected, write a new
+1. **Supersede, never overwrite**, when a fact is corrected, write a new
    version and *link* the old one to it. The old fact stays (its body unchanged,
    its status flipped to `superseded`). (graphiti `add_episode` supersession;
    agmem versioned memory.)
-2. **Bi-temporal validity windows** — every fact records *when it became true*
+2. **Bi-temporal validity windows**, every fact records *when it became true*
    (`valid_from`) and *when it stopped being true* (`valid_to`), as distinct from
    *when it was recorded* (`created_at`) and *last verified* (`last_verified`).
    A fact that is no longer true is not deleted; its `valid_to` is set. This
    preserves non-Markovian search: "what did we believe on date X?" stays
    answerable. (graphiti bi-temporal model.)
-3. **Decay, never delete** — a fact that is stale (long unverified) and
+3. **Decay, never delete**, a fact that is stale (long unverified) and
    low-confidence is *archived* (`status: archived`), never removed. Forgetting
    is a visibility/retrieval concern, not a data-elimination concern.
 
@@ -101,10 +101,10 @@ gone quiet is a stronger forget candidate than a stable one.
 `hooks/memory-consolidate.sh` runs periodically (not per-turn) and performs a
 **read-only** scan of `memory/`, staging a report to `.harness/forge/`:
 
-- **Forget candidates** — stale + low-confidence facts to archive.
-- **Supersede candidates** — facts sharing a title stem that may be versions of
+- **Forget candidates**, stale + low-confidence facts to archive.
+- **Supersede candidates**, facts sharing a title stem that may be versions of
   the same thing; recommend a supersession link, not an overwrite.
-- **Compression clusters** — facts sharing tags that could compress into one
+- **Compression clusters**, facts sharing tags that could compress into one
   higher-order note (promote toward T5 domain KB).
 
 The report is never auto-applied. The host agent reviews it and graduates
@@ -117,11 +117,11 @@ mutation.
 
 Recall is hybrid, not pure semantic:
 
-- **Recency** — `last_verified` and `valid_to` gate which facts are currently
+- **Recency**, `last_verified` and `valid_to` gate which facts are currently
   believed. Archived/superseded facts rank lower by default.
-- **Relevance** — `MEMORY.md` descriptions (and the optional
+- **Relevance**, `MEMORY.md` descriptions (and the optional
   `MEMORY_RETRIEVER` from the base README) provide semantic recall.
-- **Temporal query** — "what was believed on date X?" filters by
+- **Temporal query**, "what was believed on date X?" filters by
   `valid_from`/`valid_to` windows, surfacing superseded facts when the question
   is historical.
 

@@ -1,6 +1,6 @@
-# Phase 4 — 6 Building Blocks
+# Phase 4, 6 Building Blocks
 
-Specify each building block for THIS loop. Use the table format below. For blocks that don't apply, state why (e.g., "Worktrees: N/A — single-agent, no parallel file writes").
+Specify each building block for THIS loop. Use the table format below. For blocks that don't apply, state why (e.g., "Worktrees: N/A, single-agent, no parallel file writes").
 
 See [building-blocks.md](building-blocks.md) for detailed examples of each block.
 
@@ -17,7 +17,7 @@ See [building-blocks.md](building-blocks.md) for detailed examples of each block
 
 ## Block definitions
 
-**Automations**: what starts the loop without manual action? (cron, GitHub webhook, launchd, CI hook — include the specific event, not just the tool)
+**Automations**: what starts the loop without manual action? (cron, GitHub webhook, launchd, CI hook, include the specific event, not just the tool)
 
 **Worktrees**: only when ≥2 agents write code in parallel. Path: `${DEV_ROOT}/.worktrees/<loop-name>-<n>/`
 

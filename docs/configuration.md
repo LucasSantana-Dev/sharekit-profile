@@ -76,11 +76,11 @@ These rules are enforced by the CLAUDE.md global config and cannot be overridden
 
 **Who authors commits:** the operator. The assistant is a tool, not a contributor of record.
 
-### 9. Storage on External HD
+### 9. Storage on external disk
 
 **Rule:** All new development, clones, worktrees, datasets, and AI artifacts live on `${DEV_ROOT}/`. Never use `~/` or `Macintosh HD` for development work.
 
-**If External HD not mounted:** Surface that to the user before creating dev artifacts on internal disk.
+**If external disk not mounted:** Surface that to the user before creating dev artifacts on internal disk.
 
 ### 10. Stuck Protocol
 

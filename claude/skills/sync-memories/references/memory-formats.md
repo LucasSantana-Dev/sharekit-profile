@@ -34,8 +34,8 @@ serena.update_memory("<key>", """
 - `/src/cli/`: command entrypoints
 
 ## Critical Files
-- `src/core/engine.ts`: event loop, retry logic — touch with care
-- `src/config/schema.ts`: Zod validation rules — bumps break CLI contracts
+- `src/core/engine.ts`: event loop, retry logic, touch with care
+- `src/config/schema.ts`: Zod validation rules, bumps break CLI contracts
 - `src/__tests__/fixtures/`: large fixture set, regenerate after schema changes
 
 ## Gotchas
@@ -77,7 +77,7 @@ Markdown file, repo-local checkpoint. Located in project root at `.agents/memory
 # Project Name
 
 ## Latest Session (YYYY-MM-DD)
-- Changes: Brief 1–2 sentence summary of work completed
+- Changes: Brief 1-2 sentence summary of work completed
 - Files: Key files modified (max 5 paths)
 - State: Is the code in a shippable state? Any blockers?
 - Gotchas: Issues discovered, workarounds, lessons learned
@@ -119,9 +119,9 @@ Markdown file, repo-local checkpoint. Located in project root at `.agents/memory
 
 ## Knowledge-Brain Vault Format
 
-Durable cross-project decision/memory capture in `~/.claude/projects/-Volumes-External-HD-Desenvolvimento/memory/`.
+Durable cross-project decision/memory capture in `~/.claude/projects/-home-user-dev/memory/`.
 
-Always write via **symlink path** (not raw brain path) so the reindex hook fires: `~/.claude/projects/-Volumes-External-HD-Desenvolvimento/memory/<name>.md`
+Always write via **symlink path** (not raw brain path) so the reindex hook fires: `~/.claude/projects/-home-user-dev/memory/<name>.md`
 
 ### MEMORY.md Index Pointer
 
@@ -129,7 +129,7 @@ The vault's index file (`MEMORY.md`) auto-loads into RAG and lists all memory en
 
 ### Example Session Memory
 
-**File:** `~/.claude/projects/-Volumes-External-HD-Desenvolvimento/memory/session_2026-06-22_forge_patterns_cli.md`
+**File:** `~/.claude/projects/-home-user-dev/memory/session_2026-06-22_forge_patterns_cli.md`
 
 ```markdown
 ---
@@ -138,7 +138,7 @@ project: forge-patterns
 type: session
 ---
 
-# Session 2026-06-22 — Forge-Patterns CLI Refactor
+# Session 2026-06-22, Forge-Patterns CLI Refactor
 
 ## Summary
 Added `validate-config` CLI subcommand + integrated Zod schema validation. All tests passing, ready to ship in v1.8.0.

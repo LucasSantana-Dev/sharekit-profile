@@ -39,7 +39,7 @@ Avoid "horizontal slicing" (write all tests, then all code). This produces tests
 ## Essential Rules
 
 - Watch every test fail before implementing
-- Write minimal code — only enough to pass current test
+- Write minimal code, only enough to pass current test
 - Don't anticipate future tests
 - Never refactor while RED
 - After green, refactor freely; tests catch breaks

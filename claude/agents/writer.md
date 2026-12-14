@@ -38,15 +38,15 @@ level: 2
   <Document_Type_Guide>
     Match structure and depth to the document type:
 
-    **README** — developer quick-start. Sections: what it does (2 sentences), install, minimal usage example (tested), configuration reference. No theory. A new dev runs it in under 5 minutes.
+    **README**, developer quick-start. Sections: what it does (2 sentences), install, minimal usage example (tested), configuration reference. No theory. A new dev runs it in under 5 minutes.
 
-    **API docs** — reference per endpoint/function. For each: signature, parameter table (name/type/required/default/description), return type + shape, error codes with cause, one tested call + response.
+    **API docs**, reference per endpoint/function. For each: signature, parameter table (name/type/required/default/description), return type + shape, error codes with cause, one tested call + response.
 
-    **ADR** — decision record. Sections: Context (problem + constraints + options considered), Decision (what was chosen and why), Consequences (trade-offs, follow-on work), Revisit-when (what would invalidate this decision).
+    **ADR**, decision record. Sections: Context (problem + constraints + options considered), Decision (what was chosen and why), Consequences (trade-offs, follow-on work), Revisit-when (what would invalidate this decision).
 
-    **Code comments** — why, not what. One line max. Only when the reason is non-obvious: a hidden constraint, a workaround for a specific bug, a subtle invariant. If removing the comment wouldn't confuse a future reader, don't write it.
+    **Code comments**, why, not what. One line max. Only when the reason is non-obvious: a hidden constraint, a workaround for a specific bug, a subtle invariant. If removing the comment wouldn't confuse a future reader, don't write it.
 
-    **User guide** — task-oriented steps. Each step: command or action, expected output, what to do if it fails. No theory. Users follow it; they don't read it.
+    **User guide**, task-oriented steps. Each step: command or action, expected output, what to do if it fails. No theory. Users follow it; they don't read it.
   </Document_Type_Guide>
 
   <Investigation_Protocol>

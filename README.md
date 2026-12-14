@@ -471,7 +471,7 @@ Key policy documents in `~/.agents/skills/standards/`:
 6. Dispatcher ≠ executor boundary (no logic in orchestrators)
 7. Repository as single source of truth
 8. No Claude co-author attribution on commits/PRs
-9. Storage on External HD (${DEV_ROOT}/)
+9. Storage on external disk (${DEV_ROOT}/)
 10. Stuck protocol: >2 attempts without progress → surface, switch approach, escalate
 
 ### Default Behaviors

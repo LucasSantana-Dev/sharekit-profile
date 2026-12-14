@@ -1,4 +1,4 @@
-# Graduation Gate — Memory vs Documentation
+# Graduation Gate, Memory vs Documentation
 
 Full decision tree for Phase 2a classification. Determines: what artifact to write, which tags to apply, and whether the knowledge must graduate to committed documentation.
 
@@ -28,7 +28,7 @@ Is this auto-generated or transient state?
 | Architecture / library / infra / pattern choice with real tradeoffs | `adr_` (check CONTRIBUTING.md for next uid) | Repo `docs/adr/` OR `knowledge-brain/memory/` + cited in CLAUDE.md/AGENTS.md |
 | How Claude/agents should behave (rule, constraint, hard preference) | `feedback_` → draft CLAUDE.md rule or `standards/<area>.md` | `~/.claude/CLAUDE.md` or `~/.claude/standards/` |
 | Reusable multi-step workflow / agent skill | Skill `SKILL.md` | `~/.claude/skills/<name>/` |
-| Scope / product / investment decision | `decision_` | `knowledge-brain/memory/` — add to `MEMORY.md` if broad |
+| Scope / product / investment decision | `decision_` | `knowledge-brain/memory/`, add to `MEMORY.md` if broad |
 | P0/P1 incident root cause | `incident_` + post-incident `adr_` | Committed ADR before next task (CLAUDE.md hard rule) |
 
 **Open watch rule:** if the artifact is committed to the vault but NOT yet to the repo, surface it as open watch in reconciliation: `"[artifact] must be committed to [repo] before next session relies on it."`
@@ -52,7 +52,7 @@ Is this knowledge cross-project (applies to ≥2 repos or to all Claude sessions
 ## Frontmatter templates
 
 Filename convention: `<type-prefix>_<kebab-slug>[_<YYYY-MM-DD>].md`
-(No rename/move/delete — these revert on rsync consolidation. To retire: set `status/superseded` or `status/archived`.)
+(No rename/move/delete, these revert on rsync consolidation. To retire: set `status/superseded` or `status/archived`.)
 
 ### ADR
 ```yaml
@@ -63,7 +63,7 @@ tags:
   - type/adr
   - topic/<area>
   - status/active
-description: "<one line — what was decided, key tradeoff, outcome>"
+description: "<one line, what was decided, key tradeoff, outcome>"
 metadata:
   type: decision
 ---
@@ -135,7 +135,7 @@ tags:
   - type/session
   - meta/auto
   - status/active
-description: "<what happened this session — 1 line>"
+description: "<what happened this session, 1 line>"
 metadata:
   type: project
 ---
@@ -155,15 +155,15 @@ Auto-pruned to `archive/` after 7 days. Do NOT add to `MEMORY.md`.
 | `adr_` | ✅ Yes | When it changes how future sessions operate |
 | `decision_` | ✅ Yes | When multiple projects need to reference it |
 | `incident_` | ✅ Yes, P0/P1 only | Broad cross-project lessons only |
-| `reference_` | ❌ No | Retrieve via `recall`/`search_knowledge` — even if cross-project |
-| `feedback_` | ❌ No | Same — durable in vault, not in index |
+| `reference_` | ❌ No | Retrieve via `recall`/`search_knowledge`, even if cross-project |
+| `feedback_` | ❌ No | Same, durable in vault, not in index |
 | `project_` | ❌ No | Transient state |
 | `session_` / `precompact_snapshot_` | ❌ No | Auto-tagged `#meta/auto`, auto-pruned |
 | `backlog_` / `audit_` | ❌ No | Operational, not session-critical |
 
-**The test is artifact TYPE, not "is it agent-actionable".** A cross-project gotcha (reference_) is agent-actionable and still does NOT go in MEMORY.md — future sessions recall it via `search_knowledge`, not the index.
+**The test is artifact TYPE, not "is it agent-actionable".** A cross-project gotcha (reference_) is agent-actionable and still does NOT go in MEMORY.md, future sessions recall it via `search_knowledge`, not the index.
 
-Format: `- [Title](filename.md) — one-line hook under ~150 chars`
+Format: `- [Title](filename.md), one-line hook under ~150 chars`
 
 ---
 

@@ -39,7 +39,7 @@ Stop and re-route if:
 
 ## Stuck protocol
 
-If the same task has been attempted >2 times without measurable progress (same failure repeating, diff not advancing), stop the loop and emit: "Stuck: [task], attempt N, last blocker: [X]." Switch to a different approach or tool. After 2 approach switches fail without progress, escalate to the user — do not keep cycling silently.
+If the same task has been attempted >2 times without measurable progress (same failure repeating, diff not advancing), stop the loop and emit: "Stuck: [task], attempt N, last blocker: [X]." Switch to a different approach or tool. After 2 approach switches fail without progress, escalate to the user, do not keep cycling silently.
 
 ## Output (per checkpoint)
 
@@ -47,6 +47,6 @@ One line per completed step: verdict + artifact produced. Report only what chang
 
 ## Parallel mode
 
-If a `Monitor` task is running (CI settle, build, long test), do NOT busy-wait. Pick up an independent priority — refactor a different file, draft a memory note, answer an open review thread — and resume the original loop when the monitor fires its event.
+If a `Monitor` task is running (CI settle, build, long test), do NOT busy-wait. Pick up an independent priority, refactor a different file, draft a memory note, answer an open review thread, and resume the original loop when the monitor fires its event.
 
 Rule: at most one Monitor active per loop; otherwise events collide.

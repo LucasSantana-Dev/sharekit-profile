@@ -3,7 +3,7 @@
 How repos under this account ship. Default since 2026-07-23: trunk-based
 development on `main`, with release-please owning versioning. The long-lived
 `release`-branch release-train is RETIRED (1-of-12 adoption falsified the
-model) — it survives only as an explicitly opted-in per-repo exception, and
+model), it survives only as an explicitly opted-in per-repo exception, and
 no repo currently opts in.
 
 ## Model
@@ -67,14 +67,14 @@ release-please derives patch/minor/major from conventional commits on `main`:
 | Pre-1.0 anything              | minor        |
 
 If commits don't follow conventional format, release-please can't infer the
-bump — keep commits conventional. That is the whole game.
+bump, keep commits conventional. That is the whole game.
 
 ## Hotfix policy
 
 `/hotfix` branches from `main` and merges back to `main` with a `fix:`
 commit; release-please folds it into the pending release PR. If the fix
 cannot wait for the next release, merge the release PR immediately after the
-hotfix — it becomes a patch release. Required:
+hotfix, it becomes a patch release. Required:
 
 - Production-degraded OR actively-exploited vuln OR customer-blocking with
   no workaround
@@ -93,11 +93,11 @@ PRs (release-please) are merged via `/ship-it`; other bot PRs may also go throug
 branch (`main` by default; a repo's opted-in `release_branch` under the
 Exception below, otherwise). Bucket definitions (AUTO-MERGE / REVIEW / HOLD,
 including the security-advisories-always-HOLD precedence rule) live in
-`/dep-sweep`'s own risk-classification table — not restated here, to avoid
+`/dep-sweep`'s own risk-classification table, not restated here, to avoid
 the two drifting out of sync with each other.
 
 In release-please repos, bot commits land as `chore(deps):` lines in the
-generated release PR — no manual `[Unreleased]` bookkeeping. `/dep-sweep`
+generated release PR, no manual `[Unreleased]` bookkeeping. `/dep-sweep`
 detects this and skips its own changelog-append phase accordingly.
 
 ## Cleanup expectations

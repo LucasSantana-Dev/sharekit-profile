@@ -1,4 +1,4 @@
-# Critic Prompt Template — Phase 2.5
+# Critic Prompt Template, Phase 2.5
 
 ## Context for subagent invocation
 

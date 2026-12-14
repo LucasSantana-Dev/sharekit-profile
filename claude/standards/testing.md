@@ -13,15 +13,15 @@ Keep test count proportional to the feature's real complexity. A bloated suite c
 
 | App type | Source LOC | Reasonable test count |
 |---|---|---|
-| Discord bot (≤30 commands) | ~5k | 50–200 |
-| Browser extension | ~3k | 40–150 |
-| REST API (≤20 routes) | ~4k | 80–250 |
-| CLI tool | ~2k | 30–120 |
-| Full-stack app | ~15k | 200–600 |
+| Discord bot (≤30 commands) | ~5k | 50-200 |
+| Browser extension | ~3k | 40-150 |
+| REST API (≤20 routes) | ~4k | 80-250 |
+| CLI tool | ~2k | 30-120 |
+| Full-stack app | ~15k | 200-600 |
 
 When a project exceeds these ranges, run `/test-cleanup` before adding more tests.
 
-## Anti-patterns — do not write these
+## Anti-patterns, do not write these
 
 - **Mock the thing under test**: `jest.mock('../myService')` where `myService` is the file being tested
 - **Assertion-free mocks**: tests whose only assertion is `expect(mock).toHaveBeenCalled()` with mocked input

@@ -17,9 +17,9 @@ triggers:
 Use for any work touching secrets, auth, config, deployment, MCP definitions, memory stores, risky dependencies, user input handling, database queries, file operations, cryptography, or infrastructure code.
 
 **Integrated guidance:** This skill now consolidates three security skill areas:
-- **Operational security** (secrets, credentials, configs, deployment) — check list below
-- **Web application & infrastructure best practices** (HTTPS, CORS, CSRF, rate limiting, auth) — see `references/best-practices.md`
-- **Secure coding** (SQL injection, XSS, command injection, code patterns across 10+ languages) — see `references/secure-coding.md`
+- **Operational security** (secrets, credentials, configs, deployment), check list below
+- **Web application & infrastructure best practices** (HTTPS, CORS, CSRF, rate limiting, auth), see `references/best-practices.md`
+- **Secure coding** (SQL injection, XSS, command injection, code patterns across 10+ languages), see `references/secure-coding.md`
 
 ## Check list
 
@@ -69,7 +69,7 @@ Use for any work touching secrets, auth, config, deployment, MCP definitions, me
 Signal-first: verdict on the first line, then findings by severity.
 
 ```
-CLEAR — no risks found
+CLEAR, no risks found
 
 RISK FOUND:
   P0 (blocks merge): [what, where, why it blocks]

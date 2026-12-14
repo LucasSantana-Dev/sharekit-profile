@@ -1,4 +1,4 @@
-# Configuration Schema — audit-deep
+# Configuration Schema, audit-deep
 
 Optional per-repo configuration: `.claude/audit-config.json`
 
@@ -32,4 +32,4 @@ If `.claude/audit-config.json` is absent or a field is missing, apply documented
 
 Place the file at the repo root: `<repo>/.claude/audit-config.json`
 
-Not a git-tracked artifact — local to each developer's environment. For shared overrides, commit a canonical version to the repo and reference it in CLAUDE.md or .agents/memory.
+Not a git-tracked artifact, local to each developer's environment. For shared overrides, commit a canonical version to the repo and reference it in CLAUDE.md or .agents/memory.

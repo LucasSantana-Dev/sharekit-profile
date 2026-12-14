@@ -1,4 +1,4 @@
-# graphify — Operational Reference
+# graphify, Operational Reference
 
 Complete step-by-step pipeline, Python blocks, subagent logic, and configuration details for the /graphify skill.
 
@@ -354,7 +354,7 @@ When the user provides multiple repos or a large corpus, dispatch subagents in p
 
 **Dispatch strategy:**
 1. Clone all repos to `~/.graphify/repos/` in Step 0
-2. For each cloned repo, dispatch a subagent to run Steps 1–5 independently
+2. For each cloned repo, dispatch a subagent to run Steps 1-5 independently
 3. Each subagent writes its own `graphify-out/graph.json` inside the cloned repo
 4. Parent agent merges all graph.json files using Part B logic
 5. Final merged graph is written to the working directory's `graphify-out/graph.json`
@@ -409,8 +409,8 @@ graphify query "<user-question>"
 **Output:** Multi-hop traversal from concept to concept. Broad context, good for "How does X work?" questions.
 
 **Flags:**
-- `--dfs` — Use depth-first search instead. Good for "Trace the data flow through Z"
-- `--budget N` — Cap answer at N tokens
+- `--dfs`, Use depth-first search instead. Good for "Trace the data flow through Z"
+- `--budget N`, Cap answer at N tokens
 
 **Explanation (Plain-Language Node Summary)**
 
@@ -434,11 +434,11 @@ graphify path "AuthModule" "Database"
 
 Audio/video transcription uses OpenAI's Whisper. Model size is configurable via `--whisper-model`:
 
-- `tiny` — Fastest, lowest accuracy (~39M params)
-- `small` — Balanced (~140M params)
-- `base` — Default, good quality (~140M params)
-- `medium` — Better accuracy (~769M params)
-- `large` — Best accuracy (~1550M params, requires more VRAM)
+- `tiny`, Fastest, lowest accuracy (~39M params)
+- `small`, Balanced (~140M params)
+- `base`, Default, good quality (~140M params)
+- `medium`, Better accuracy (~769M params)
+- `large`, Best accuracy (~1550M params, requires more VRAM)
 
 **Set via CLI:**
 ```
@@ -472,7 +472,7 @@ Useful for integrating the graph into agentic workflows.
 
 ## Watch Mode
 
-Automatically rebuild the graph when files change. No LLM needed — purely file-system-triggered extraction and clustering.
+Automatically rebuild the graph when files change. No LLM needed, purely file-system-triggered extraction and clustering.
 
 ```bash
 graphify <path> --watch

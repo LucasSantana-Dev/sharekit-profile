@@ -1,4 +1,4 @@
-# 2026-05-13 — auto-context-pack: bump timeout, monitor for 1 week, then kill if unused
+# 2026-05-13, auto-context-pack: bump timeout, monitor for 1 week, then kill if unused
 
 ## Status
 
@@ -30,8 +30,8 @@ actually adding value, or was it a placebo?**
 4. Returns the top hits as a "code + standards + ADR" pack within a
    token budget
 
-This is real work — for a 45MB index, the embedding + search + rerank
-takes typically 8–20s on local CPU (no GPU). 12s is too tight.
+This is real work, for a 45MB index, the embedding + search + rerank
+takes typically 8-20s on local CPU (no GPU). 12s is too tight.
 
 ### Why might it be obsolete
 
@@ -41,14 +41,14 @@ takes typically 8–20s on local CPU (no GPU). 12s is too tight.
   designed to deliver is **already shipping via autorecall**.
 - **`composite-router.sh`** intercepts intent and triggers composites that
   themselves load relevant context (e.g., `/context-pack`, `/route`).
-- **Long sessions accumulate context anyway** — at 90%+ cache hit, most
+- **Long sessions accumulate context anyway**, at 90%+ cache hit, most
   references are already warm in the prompt.
 
 ### Options
 
 | Option | Cost | Risk | When it pays |
 |---|---|---|---|
-| **Bump timeout to 25s + monitor for 1 week** | trivial | hook eats 15–25s on every implementation prompt | if it materially improves task starts (subjective) |
+| **Bump timeout to 25s + monitor for 1 week** | trivial | hook eats 15-25s on every implementation prompt | if it materially improves task starts (subjective) |
 | Rewrite `pack.py` to incremental (precomputed nightly cache) | medium (a few hours) | breaks if index schema changes | high-volume usage |
 | Replace with `/context-pack` slash skill (user-invoked) | trivial | loses the auto- benefit | if users actually invoke it |
 | Kill the hook entirely | trivial | lose unused capability | if 1-week experiment shows no value |
@@ -88,7 +88,7 @@ is the right shape.
    `UserPromptSubmit` handler chain. `autorecall-hook.sh` carries the
    load.
 
-The kill-gate is non-negotiable — that's what prevents this from
+The kill-gate is non-negotiable, that's what prevents this from
 joining the silently-dead-hook category permanently.
 
 ## Consequences
@@ -108,25 +108,24 @@ joining the silently-dead-hook category permanently.
 
 ## Revisit when
 
-- **2026-05-20** (1-week experiment ends — mandatory revisit)
-- If the user explicitly notices missing context (positive signal — keep)
-- If the 20s wait is itself flagged as friction (negative signal — kill
+- **2026-05-20** (1-week experiment ends, mandatory revisit)
+- If the user explicitly notices missing context (positive signal, keep)
+- If the 20s wait is itself flagged as friction (negative signal, kill
   early)
 
 ## Pairs with
 
 - ADR `2026-05-13-model-tier-strategy.md` (Sonnet's faster output makes
-  the 20s wait proportionally larger — accelerates the kill decision if
+  the 20s wait proportionally larger, accelerates the kill decision if
   hook value is marginal)
 - ADR `2026-05-13-session-handoff-cadence.md` (fresh sessions are where
-  this hook would have the most value — cold prompts on warm RAG)
+  this hook would have the most value, cold prompts on warm RAG)
 
-## Implementation update — 2026-05-13T23:00Z
+## Implementation update, 2026-05-13T23:00Z
 
 **Measurement fix:** original log only distinguished `green` vs `timeout-or-empty`,
 so prompts that fell out at the short-prompt or regex-miss guards were invisible.
-The kill-gate criteria "≥5 green fires by 2026-05-20" was therefore unmeasurable —
-a "0 greens" reading couldn't distinguish "hook is broken" from "user wrote no
+The kill-gate criteria "≥5 green fires by 2026-05-20" was therefore unmeasurable, a "0 greens" reading couldn't distinguish "hook is broken" from "user wrote no
 coding-intent prompts that week."
 
 Rewrote `auto-context-pack.sh` to log five distinct exit paths:

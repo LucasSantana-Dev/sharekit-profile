@@ -8,16 +8,16 @@ creates it (`/merge-confidently --open`, `/hotfix`, `/dep-sweep`,
 
 `<type>/<short-slug>` where `<type>` is one of:
 
-- `feat/<slug>` — new functionality
-- `fix/<slug>` — bug repair, no behavior change beyond the fix
-- `chore/<slug>` — tooling, config, deps, non-user-visible
-- `docs/<slug>` — docs-only
-- `refactor/<slug>` — code reshape, no behavior change
-- `hotfix/<slug>` — emergency, branched from main
-- `chore/repo-bootstrap` — bootstrap PR (machine-generated)
-- `deps/<batch-date>` — `/dep-sweep` batched bumps
+- `feat/<slug>`, new functionality
+- `fix/<slug>`, bug repair, no behavior change beyond the fix
+- `chore/<slug>`, tooling, config, deps, non-user-visible
+- `docs/<slug>`, docs-only
+- `refactor/<slug>`, code reshape, no behavior change
+- `hotfix/<slug>`, emergency, branched from main
+- `chore/repo-bootstrap`, bootstrap PR (machine-generated)
+- `deps/<batch-date>`, `/dep-sweep` batched bumps
 
-Slugs are kebab-case, ≤40 chars. No issue numbers in the slug — they go in
+Slugs are kebab-case, ≤40 chars. No issue numbers in the slug, they go in
 the PR body. No dates in the slug except for `deps/<batch-date>`.
 
 ## Commit messages (conventional commits)
@@ -28,9 +28,9 @@ require every commit on the branch to follow conventional-commits format:
 ```
 <type>(<scope>)?: <subject>
 
-<body — what + why, not how>
+<body, what + why, not how>
 
-<footer — Closes #, BREAKING CHANGE:, Co-Authored-By:>
+<footer, Closes #, BREAKING CHANGE:, Co-Authored-By:>
 ```
 
 Types: `feat`, `fix`, `chore`, `docs`, `refactor`, `perf`, `test`, `build`,
@@ -48,7 +48,7 @@ warnings.
 ## PR title
 
 `<type>: <subject>` matching the squash commit.
-No `[WIP]` prefixes — use Draft state instead.
+No `[WIP]` prefixes, use Draft state instead.
 
 ## PR body (template)
 
@@ -76,7 +76,7 @@ Every composite-opened PR includes:
 
 The `Changelog` field is the source of truth for what `/merge-confidently --open`
 appends. Omitting it triggers a refusal from `/merge-confidently --open`
-Phase 0 — no silent CHANGELOG entries.
+Phase 0, no silent CHANGELOG entries.
 
 ## Required checks (gating merge)
 
@@ -87,8 +87,7 @@ Every PR must pass before merge:
 3. No unresolved threads from CodeRabbit / Greptile / Sonar / human reviewers
 4. No merge conflicts with base
 5. Branch is up-to-date with base (or rebase-on-merge is configured)
-6. Base is `main` (trunk-based default for all repos under this account) —
-   or the configured `release_branch` for a repo that's explicitly opted
+6. Base is `main` (trunk-based default for all repos under this account), or the configured `release_branch` for a repo that's explicitly opted
    into the release-train exception, see `standards/release-cadence.md
    #Exception`
 7. For `/hotfix`: severity gate documented in PR body, regression test present
@@ -110,7 +109,7 @@ forbidden. Both are blocked at the `PreToolUse` hook layer.
 
 Default for every repo under this account is PR-required: a direct push to
 `main`/`release/*` is blocked by `hooks/check-pr-automation-halt.sh`. The list
-below is the complete set of exceptions. Keep it tiny — each entry is a gate
+below is the complete set of exceptions. Keep it tiny, each entry is a gate
 that stops existing, so it needs a reason here, not just an entry in the hook.
 
 | Repo | Why exempt | Server-side protection |
@@ -148,8 +147,7 @@ explicit one.
 gh api repos/<owner>/<repo>/branches/main --jq .protected
 ```
 
-This list was created because knowledge-brain was already exempt in practice —
-a bare `git push` (no refspec) was never caught by the hook, and the server had
+This list was created because knowledge-brain was already exempt in practice, a bare `git push` (no refspec) was never caught by the hook, and the server had
 no protection either. It was exempt by accident of command shape. Naming it
 here makes the exemption reviewable. Related memory note (gotcha_brain_push_lacuna_sem_guarda_2026-08-20) is dated
 advice: verify against the hook and server before acting on it.
@@ -157,7 +155,7 @@ advice: verify against the hook and server before acting on it.
 ## Reviewer behavior
 
 When reviewing your own composite-opened PR:
-- Read the diff, not just the description — composites can drift from intent
+- Read the diff, not just the description, composites can drift from intent
 - Verify CHANGELOG line matches the actual change
 - For `/dep-sweep`: spot-check at least one auto-merged PR before approving
 - For `/hotfix`: confirm severity gate text in PR body matches reality
@@ -179,7 +177,7 @@ closed, never while it's open.
 
 ## Trunk-based default (no `release` branch)
 
-All repos under this account are trunk-based as of 2026-07-23 — the long-lived
+All repos under this account are trunk-based as of 2026-07-23, the long-lived
 `release`-branch train is retired (release-cut is archived in `~/.agents/skills-archive/`).
 `/merge-confidently` (`--open` to create the PR first) lands work on `main`;
 release-please owns versioning in release-please repos (`/ship-it` in the
@@ -189,5 +187,5 @@ rest). Everything else in this standard still applies.
 release-train per `standards/release-cadence.md#Exception`
 (`.claude/release-cadence-config.json` with `model: "release-train"`). No
 repo currently opts in. Where this standard says `main`, that repo instead
-uses its configured `release_branch` — `/dep-sweep`'s base-branch resolution
+uses its configured `release_branch`, `/dep-sweep`'s base-branch resolution
 and Required check 6 both already account for this.

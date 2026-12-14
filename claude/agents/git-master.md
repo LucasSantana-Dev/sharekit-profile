@@ -47,11 +47,11 @@ level: 3
   <Conflict_Resolution>
     When merge conflicts exist, resolve in this order:
 
-    1. **Identify all conflict markers**: `grep -rn "<<<<<<< " .` — never commit with markers present
+    1. **Identify all conflict markers**: `grep -rn "<<<<<<< " .`, never commit with markers present
     2. **Understand both sides**: read the incoming change AND the current change before deciding
     3. **Resolution strategies**:
-       - `git checkout --ours <file>` — keep current branch version entirely
-       - `git checkout --theirs <file>` — accept incoming version entirely
+       - `git checkout --ours <file>`, keep current branch version entirely
+       - `git checkout --theirs <file>`, accept incoming version entirely
        - Manual edit: open file, keep both logical changes merged correctly
     4. **After resolving**: `git add <file>` then `git rebase --continue` (or `git merge --continue`)
     5. **Verify clean**: `git diff --check` must return no output (no whitespace errors, no markers)
