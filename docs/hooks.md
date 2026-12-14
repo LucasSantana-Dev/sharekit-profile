@@ -11,22 +11,22 @@ This document describes every hook event and what fires.
 Runs when you open Claude Code CLI. Prepares the operator environment.
 
 ### Event Order
-1. **Check session lock** — warn if another live session owns this checkout (not in a worktree)
-2. **Log session start** — timestamp + branch + context size
-3. **Merge stale RAG chunks** — integrate recent file changes into live retrieval index
-4. **Pull latest memories + ADRs** — sync from `~/.claude-env` to local working state
-5. **Detect and reindex drifted files** — if files changed outside the session, update index
-6. **Alert if main branch has drifted** — warn if upstream main has commits not in local
-7. **Alert if memory index oversized** — flag if memory database >N entries (suggest `/memory-prune`)
+1. **Check session lock**: warn if another live session owns this checkout (not in a worktree)
+2. **Log session start**: timestamp + branch + context size
+3. **Merge stale RAG chunks**: integrate recent file changes into live retrieval index
+4. **Pull latest memories + ADRs**: sync from `~/.claude-env` to local working state
+5. **Detect and reindex drifted files**: if files changed outside the session, update index
+6. **Alert if main branch has drifted**: warn if upstream main has commits not in local
+7. **Alert if memory index oversized**: flag if memory database >N entries (suggest `/memory-prune`)
 
 ### Purpose
-Ensure the operator starts with fresh context — no stale RAG chunks, up-to-date memories, and awareness of upstream changes.
+Ensure the operator starts with fresh context, no stale RAG chunks, up-to-date memories, and awareness of upstream changes.
 
 ### When It Fails
-- **Concurrent session warning** — another session is using this checkout; switch to a worktree or stash uncommitted work
-- **Slow pull (>3s)** — network or large memory sync; increase timeout in `settings.json`
-- **RAG reindex fails** — corrupted chunks or missing files; run `/rag-curate` and rebuild only when thresholds require it
-- **Memory pull fails** — check `~/.claude/.sync.log`; verify frontmatter
+- **Concurrent session warning**: another session is using this checkout; switch to a worktree or stash uncommitted work
+- **Slow pull (>3s)**: network or large memory sync; increase timeout in `settings.json`
+- **RAG reindex fails**: corrupted chunks or missing files; run `/rag-curate` and rebuild only when thresholds require it
+- **Memory pull fails**: check `~/.claude/.sync.log`; verify frontmatter
 
 ---
 
@@ -35,21 +35,21 @@ Ensure the operator starts with fresh context — no stale RAG chunks, up-to-dat
 Runs when you submit a prompt. Injects context and routes to the right model/skill.
 
 ### Event Order
-1. **Auto-recall** — semantic search on RAG index, inject `# Knowledge graph context` block if hits found
-2. **Classify prompt complexity** — scan for keywords (multi-agent, debug, refactor, etc.) → simple/moderate/complex/xcomplex
-3. **Emit model tier hint** — Haiku/Sonnet/Opus suggestion based on complexity
-4. **Log turn count** — increment session turn counter
-5. **Warn if context >85%** — emit "compact available" hint
-6. **Composite detection** — if intent matches a composite skill, emit `🎯 Composite match: /<name>`
-7. **Warn if on release branch** — alert before making commits to release branches
+1. **Auto-recall**: semantic search on RAG index, inject `# Knowledge graph context` block if hits found
+2. **Classify prompt complexity**: scan for keywords (multi-agent, debug, refactor, etc.) → simple/moderate/complex/xcomplex
+3. **Emit model tier hint**: Fable, Opus or Sonnet suggestion based on complexity
+4. **Log turn count**: increment session turn counter
+5. **Warn if context >85%**: emit "compact available" hint
+6. **Composite detection**: if intent matches a composite skill, emit `🎯 Composite match: /<name>`
+7. **Warn if on release branch**: alert before making commits to release branches
 
 ### What Gets Injected
 
 If RAG finds hits, a block like this appears above your prompt:
 ```
 # Knowledge graph context
-[Similar doc 1]: relevance 0.89 — excerpt
-[Similar doc 2]: relevance 0.76 — excerpt
+[Similar doc 1]: relevance 0.89, excerpt
+[Similar doc 2]: relevance 0.76, excerpt
 ...
 ```
 
@@ -62,9 +62,9 @@ Use this as a starting point; the assistant may still need to Read files for ful
 - Warn about context/branch state before commits
 
 ### When It Fails
-- **RAG recall slow** — too many chunks or poor embedding; run `/rag-curate` to measure coverage and drift
-- **Composite not detected** — check if intent maps to an active workflow in `docs/composites.md`
-- **Model tier hint wrong** — follow `AGENTS.md` model-tier policy and tune the classifier if the mismatch repeats
+- **RAG recall slow**: too many chunks or poor embedding; run `/rag-curate` to measure coverage and drift
+- **Composite not detected**: check if intent maps to an active workflow in `docs/composites.md`
+- **Model tier hint wrong**: follow `AGENTS.md` model-tier policy and tune the classifier if the mismatch repeats
 
 ---
 
@@ -198,7 +198,7 @@ Hooks are registered at two levels:
 
 | Event | Script(s) | Blocks? |
 |-------|-----------|---------|
-| `PostToolUse` | `trajectory-log.sh` (observe all tool calls for the self-improvement flywheel — ADR wave 4 telemetry clock) | no |
+| `PostToolUse` | `trajectory-log.sh` (observe all tool calls for the self-improvement flywheel, ADR wave 4 telemetry clock) | no |
 
 Additional hooks can be added to `.claude/settings.json` as needed for safety gates (PreToolUse), session logging (SessionStart/SessionEnd), etc. See `claude/settings.json` for reference implementations.
 
@@ -240,10 +240,10 @@ To disable a hook temporarily:
 | RAG not recalling | No `# Knowledge graph context` block | Run `/rag-curate` |
 | Composite not detected | Intent matches but no `🎯` emitted | Use active workflow table in `docs/composites.md` |
 | Slow UserPromptSubmit | Hangs after prompt submit | Reduce RAG corpus size through `/rag-curate` |
-| Model tier wrong | Haiku suggested for complex task | Check `adt-smart-model-route` keyword tuning |
+| Model tier wrong | Sonnet suggested for apex-level reasoning | Check `adt-smart-model-route` keyword tuning |
 | Context bloat warning spam | Too many warnings per turn | Compact earlier; run `/compact` |
 | Memory pull fails | SessionStart hangs on memory sync | Verify network; check `~/.claude/.sync.log` |
 
 ---
 
-**Last updated:** 2026-07-01 (added check-session-lock.sh for concurrent session detection)
+**Last updated:** 2026-12-14 (model tiers, mode-reminder default)

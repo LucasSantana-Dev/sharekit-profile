@@ -1,12 +1,12 @@
 # Performance & Cost Skills
 
-`token-audit` for a weekly spend review. `smart-model-select` before starting a long or expensive task. `mac-optimize` when Claude Code feels slow or the machine is under pressure. `rate-limit-watch` fires automatically — no manual invoke needed.
+`token-audit` for a weekly spend review. `smart-model-select` before starting a long or expensive task. `mac-optimize` when Claude Code feels slow or the machine is under pressure.
 
 ---
 
 ## /mac-optimize
 
-Diagnose and fix macOS resource pressure for Claude Code workflows — CPU, swap, zombie processes, Node heap.
+Diagnose and fix macOS resource pressure for Claude Code workflows, CPU, swap, zombie processes, Node heap.
 
 **Diagnoses:**
 - CPU usage (high CPU = expensive operations)
@@ -44,7 +44,7 @@ Audit MCP Gateway performance across system health, routing, caching, and latenc
 
 ## /token-audit
 
-Analyze historical Claude Code token usage from session JSONL files — spend, cache hit rates, weekly trends.
+Analyze historical Claude Code token usage from session JSONL files, spend, cache hit rates, weekly trends.
 
 **Metrics:**
 - Tokens spent per session
@@ -94,7 +94,7 @@ Generate a productivity or usage insights report for Claude Code sessions.
 
 ## /metrics
 
-Show concrete productivity metrics and session analytics — tokens, tasks, time, and PR throughput.
+Show concrete productivity metrics and session analytics, tokens, tasks, time, and PR throughput.
 
 **Metrics:**
 - PR throughput (PRs merged per week)
@@ -109,30 +109,15 @@ Show concrete productivity metrics and session analytics — tokens, tasks, time
 
 ---
 
-## /rate-limit-watch
-
-Track Anthropic API rate limit headers in real time and warn when approaching the limit.
-
-**Auto-fires:** Runs automatically during session (no manual invoke needed)
-
-**Warns when:**
-- Approaching request rate limit
-- Approaching token rate limit
-- Budget exhausted
-
-**Output:** Real-time rate limit alerts
-
----
-
 ## /smart-commands
 
-Decision guide for when to proactively use Claude Code slash commands — /think, /model, /compact, /clear.
+Decision guide for when to proactively use Claude Code slash commands, /think, /model, /compact, /clear.
 
 **Commands:**
-- **/think** — Extended thinking for complex reasoning
-- **/model** — Override model tier (use sparingly)
-- **/compact** — Compress context (saves ~30-40% tokens)
-- **/clear** — Clear session history
+- **/think**: Extended thinking for complex reasoning
+- **/model**: Override model tier (use sparingly)
+- **/compact**: Compress context (saves ~30-40% tokens)
+- **/clear**: Clear session history
 
 **When to use:** Understanding when to use advanced commands
 

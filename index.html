@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>sharekit: Claude Code Operator Harness Guide</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23dfb264%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231c1408%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%226.5%22%20r%3D%222%22%20fill%3D%22%231c1408%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%226.5%22%20r%3D%222%22%20fill%3D%22%231c1408%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2218%22%20r%3D%222.3%22%20fill%3D%22%231c1408%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M7%208.7v4.2l5%202.8M17%208.7v4.2l-5%202.8%22/%3E%3C/g%3E%3C/svg%3E">
-  <meta name="description" content="A clear guide to the sharekit agent operator harness for Claude Code (and any Claude-compatible provider): 52 skills, composites, sub-agents, lifecycle hooks, MCP servers, and plugin integrations.">
+  <meta name="description" content="A clear guide to the sharekit agent operator harness for Claude Code (and any Claude-compatible provider): 65 skills, composites, sub-agents, lifecycle hooks, MCP servers, and plugin integrations.">
   <link rel="canonical" href="https://harness.lucassantana.tech">
   <meta property="og:title" content="sharekit: Claude Code Operator Harness Guide">
-  <meta property="og:description" content="A clear guide to the sharekit agent operator harness for Claude Code and any Claude-compatible provider: 52 skills, composites, sub-agents, lifecycle hooks, and MCP servers.">
+  <meta property="og:description" content="A clear guide to the sharekit agent operator harness for Claude Code and any Claude-compatible provider: 65 skills, composites, sub-agents, lifecycle hooks, and MCP servers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harness.lucassantana.tech">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="sharekit: Claude Code Operator Harness Guide">
-  <meta name="twitter:description" content="A clear guide to the sharekit agent operator harness for Claude Code and any Claude-compatible provider: 52 skills, composites, sub-agents, lifecycle hooks, and MCP servers.">
+  <meta name="twitter:description" content="A clear guide to the sharekit agent operator harness for Claude Code and any Claude-compatible provider: 65 skills, composites, sub-agents, lifecycle hooks, and MCP servers.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "sharekit: Claude Code Operator Harness",
-    "description": "A clear guide to the sharekit agent operator harness for Claude Code and any Claude-compatible provider: 52 skills, composites, sub-agents, lifecycle hooks, and MCP servers.",
+    "description": "A clear guide to the sharekit agent operator harness for Claude Code and any Claude-compatible provider: 65 skills, composites, sub-agents, lifecycle hooks, and MCP servers.",
     "url": "https://harness.lucassantana.tech",
     "sameAs": [
       "https://github.com/LucasSantana-Dev/sharekit-profile"
@@ -746,7 +746,7 @@
       Guide
     </button>
     <button class="nav-tab" data-panel="skills">
-      Skills <span class="tab-count" id="tc-skills">51</span>
+      Skills <span class="tab-count" id="tc-skills">65</span>
     </button>
     <button class="nav-tab" data-panel="agents">
       Agents <span class="tab-count" id="tc-agents">33</span>
@@ -826,7 +826,7 @@
 <span class="c-cmd">&gt; /next-priority</span>
 <span class="c-out">→ scans active repo, open PRs, CI, memory</span>
 <span class="c-ok">✓ ranked list: start at #1</span></div>
-            <div class="term-status"><b id="st-skills">51</b> skills<span class="sep">·</span><b id="st-composites">10</b> composites<span class="sep">·</span><b id="st-agents">33</b> agents<span class="sep">·</span><b>4</b> hook events wired<span class="sep">·</span><b id="st-mcp">15</b> MCP servers<span class="sep">·</span><b>22</b> standards</div>
+            <div class="term-status"><b id="st-skills">65</b> skills<span class="sep">·</span><b id="st-composites">11</b> composites<span class="sep">·</span><b id="st-agents">33</b> agents<span class="sep">·</span><b>4</b> hook events wired<span class="sep">·</span><b id="st-mcp">15</b> MCP servers<span class="sep">·</span><b>22</b> standards</div>
           </div>
 
           <div class="g-proof">
@@ -922,7 +922,7 @@
                 <div class="g-step-title">Install the profile: CLAUDE.md, skills, standards, agents</div>
                 <div class="g-code"><span class="c-cmd">$ npx @lucassantana/sharekit install LucasSantana-Dev</span>
 <span class="c-out">→ backs up existing files · copies claude/ → ~/.claude/</span>
-<span class="c-ok">✓ 52 skills + 33 agents + 22 standards installed</span></div>
+<span class="c-ok">✓ 65 skills + 33 agents + 41 standards installed</span></div>
               </div>
             </div>
             <div class="g-step">
@@ -1043,7 +1043,7 @@
             </div>
             <div class="g-card">
               <div class="g-card-title"><span class="g-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="14" x2="20" y2="14"/><line x1="4" y1="20" x2="20" y2="20"/></svg></span>Default modes</div>
-              <div class="g-card-body">Three modes are on by default: <b>caveman</b> (terse output that keeps every technical term verbatim), <b>ponytail</b> (lazy-senior coding discipline) and <b>agent-econ</b> (subagent token discipline). "stop caveman", "stop ponytail" or "normal mode" turns them off for the session.</div>
+              <div class="g-card-body">Three modes are on by default, anchored every turn by the <code>mode-reminder</code> hook: <b>caveman</b> (terse output that keeps every technical term verbatim), <b>ponytail</b> (lazy-senior coding discipline) and <b>agent-econ</b> (subagent token discipline). Off for the session with "stop caveman", "stop ponytail" or "stop agent-econ"; "normal mode" turns off caveman and ponytail.</div>
               <div class="g-card-eg"><b>e.g.</b> "<code>check-pr-automation-halt</code> blocks force push → surfaced, not run."</div>
             </div>
           </div>
@@ -1074,11 +1074,10 @@
         <div class="g-section" id="g-flow">
           <div class="g-eyebrow">Under the hood</div>
           <h2 class="g-h2">What happens when you hit enter</h2>
-          <p class="g-lead">Every prompt and tool call runs through the hook pipeline, silent on success. 35 shell scripts ship in <code>hooks/</code>; <code>--include-hooks</code> wires a safe default set (8 bindings on 4 events) and the rest are opt-in.</p>
+          <p class="g-lead">Every prompt and tool call runs through the hook pipeline, silent on success. 40 shell scripts ship in <code>hooks/</code>; <code>--include-hooks</code> wires a safe default set (including the mode reminder) on 4 events and the rest are opt-in.</p>
           <div class="g-flow">
-            <div class="g-flow-step"><span class="g-flow-tag">UserPromptSubmit</span><span class="g-flow-text"><b>Every prompt.</b> Warn when a long session gets expensive to keep (default) · opt-in: anchor the default modes, suggest a model tier, emit <code>🎯 Composite match</code> if intent fits.</span></div>
+            <div class="g-flow-step"><span class="g-flow-tag">UserPromptSubmit</span><span class="g-flow-text"><b>Every prompt.</b> Warn when a long session gets expensive to keep, anchor the default modes (default) · opt-in: suggest a model tier, emit <code>🎯 Composite match</code> if intent fits.</span></div>
             <div class="g-flow-step"><span class="g-flow-tag">PreToolUse</span><span class="g-flow-text"><b>Safety gate.</b> Halt on PRs with another person's comments, block force pushes and pushes to protected branches, surface stuck loops, scope memory writes (default) · opt-in: block secret reads on Read, Bash and Grep, protect secret files from edits, gate computer-use access.</span></div>
-            <div class="g-flow-step"><span class="g-flow-tag">SubagentStart</span><span class="g-flow-text"><b>Isolation.</b> Analysis subagents must deny write and edit tools in their permission block, not just in the prompt (default).</span></div>
             <div class="g-flow-step"><span class="g-flow-tag">PostToolUse</span><span class="g-flow-text"><b>Observe.</b> Opt-in: a deterministic structural gate on skill edits and an async trajectory log.</span></div>
             <div class="g-flow-step"><span class="g-flow-tag">PostCompact</span><span class="g-flow-text"><b>Recover.</b> Re-inject the exact IDs, PR numbers and decisions saved before the compact (default).</span></div>
           </div>
@@ -1138,7 +1137,7 @@
       <div class="grid-header">
         <div>
           <div class="grid-header-title" id="grid-title">All Skills</div>
-          <div class="grid-header-sub" id="grid-sub">51 skills across 12 categories: invoke autonomously or with /<i>name</i></div>
+          <div class="grid-header-sub" id="grid-sub">65 skills across 13 categories: invoke autonomously or with /<i>name</i></div>
         </div>
         <div class="result-count" id="result-count"></div>
       </div>
@@ -1245,6 +1244,7 @@ const CATEGORIES = [
   { id: 'rag',          label: 'RAG & Memory',                color: 'var(--kind-agent)', guide: 'Use recall for semantic lookup, codebase-memory for structural queries, memory-prune for stale memory cleanup, rag-curate and adt-rag-drift for index health, and client-offboard to keep client knowledge scoped.' },
   { id: 'sync-docs',    label: 'Sync & Documentation',        color: 'var(--kind-tool)', guide: 'Use graphify to query a codebase knowledge graph.' },
   { id: 'cicd',         label: 'CI/CD',                       color: 'var(--kind-hook)', guide: 'Use gh-fix-ci to diagnose red checks and dep-sweep to process dependency-update PRs safely.' },
+  { id: 'content',      label: 'Content & Writing',           color: 'var(--kind-agent)', guide: 'Use humanizer (EN) or humanizer-pt-br before publishing any draft, copywriting-frameworks for ads, landing pages and emails, and hook-writer for the opening line of social content.' },
   { id: 'design',       label: 'Design & Identity',           color: 'var(--kind-skill)', guide: 'Use identity-studio when a product has no visual identity or only a logo, repaint for any non-trivial UI build or restyle once the identity exists, and logo-design for a new mark.' },
 ];
 
@@ -1253,21 +1253,30 @@ const TRANSLATIONS = {
   "adt-rag-drift": "Detecta e corrige chunks defasados no índice RAG (arquivos alterados ou apagados desde a última indexação).",
   "app-teardown": "Faz engenharia reversa de um app ao vivo percorrendo os fluxos reais e mapeia cada ideia aproveitável num relatório, com evidência e veredito adotar/adaptar/já-temos/rejeitar.",
   "audit-deep": "Composite de saúde do projeto (testes, config, hooks, segurança, MCP, plugins) em um único relatório ordenado por severidade. Use semanalmente ou antes de releases grandes.",
+  "backend-slop-audit": "Lint opinativo para código de backend: audita um changeset contra um catálogo nomeado de anti-padrões (erros engolidos, entrada sem validação, timeouts ausentes, races, N+1, segredos no código) e devolve achados com evidência e a correção.",
   "backlog": "Composite que monta o backlog de um repo: pontua achados por ROI, agrupa em temas e cria issues no GitHub num Project board.",
+  "caveman": "Modo de resposta ultra-comprimido: corta enchimento, artigos e gentilezas e mantém toda a precisão técnica (cerca de 75% menos tokens). Vem ligado; \"stop caveman\" desliga na sessão.",
   "changelog-update": "Atualiza o CHANGELOG.md a partir de commits recentes, agrupando por tipo e promovendo [Unreleased] para uma versão semântica.",
   "client-offboard": "Guarda as lições técnicas de um trabalho para cliente e remove o conhecimento de negócio desse cliente da memória e do índice RAG.",
   "code-teardown": "Faz engenharia reversa de um repositório externo e mapeia cada ideia adotável num relatório, com evidência arquivo:linha e veredito. Somente leitura no alvo.",
   "codebase-memory": "Usa o grafo de conhecimento da codebase para consultas estruturais: arquitetura, quem chama o quê, dependências, código morto.",
   "context-pack": "Monta um pacote de contexto sensível à tarefa (código, padrões, planos, hits de RAG) antes de mudanças grandes, reviews ou repos desconhecidos.",
+  "copywriting-frameworks": "Copywriting guiado por frameworks para anúncios, landing pages, e-mails, páginas de venda e CTAs: AIDA, PAS, BAB, 4Ps, StoryBrand, QUEST, FAB e outros.",
   "debate": "Roda um debate estruturado entre agentes sobre uma decisão: posições independentes, réplica e síntese reconciliada.",
   "dep-sweep": "Processa PRs do Dependabot/Renovate em lote por risco: faz auto-merge dos seguros e destaca os arriscados para revisão.",
   "dispatch": "Paraleliza auditoria ou coleta de evidência independente em 2+ trilhas de agentes e reconcilia num único veredito; também despacha para um host remoto via SSH.",
   "efficiency-advisor": "Analisa um workflow multi-agente, script Workflow() ou sessão ativa atrás de desperdício de tokens e gargalos de tempo, com economia estimada por correção.",
+  "feature-from-zero": "Mega-composite para uma feature do zero, da ideia ao ar: valida a ideia, planeja e implementa, constrói a UI se houver, conserta os testes, faz merge, publica e registra o aprendizado.",
   "frontend-reference-hunt": "Busca referências de UI no Dribbble, Mobbin e Awwwards e monta um board. Não constrói UI.",
   "gh-fix-ci": "Diagnostica checks de PR vermelhos, instáveis ou travados: separa o primeiro bloqueador real do ruído, lê os logs do Actions e corrige os checks no seu próprio branch.",
   "graphify": "Responde perguntas de codebase, arquitetura e relação entre arquivos via grafo de conhecimento do graphify, principalmente quando existe graphify-out/.",
   "grill-with-options": "Entrevista em quatro modos: options (forks limitados de 2 a 4 opções), open (pergunta mais palpite), docs (contra CONTEXT.md e ADRs) e explore (2 a 3 abordagens, sem código).",
+  "gsap-scrolltrigger": "Skill oficial do GSAP ScrollTrigger para animação ligada ao scroll, pinning, scrub e parallax.",
   "handoff": "Compacta a conversa atual num documento de handoff para outro agente continuar.",
+  "harness-engineering": "Adota harness engineering no nível do repositório para agentes de código: transforma erros repetidos do agente em instruções duráveis, checagens de drift, testes de regressão e memória de falhas sob medida para o repo.",
+  "hook-writer": "Escreve a abertura que ganha atenção em conteúdo social: primeira linha de legenda, primeiros três segundos de vídeo, slide de capa, abertura de thread, título de YouTube ou assunto de e-mail. O gancho fica fiel ao conteúdo.",
+  "humanizer": "Reescreve texto com cara de IA para soar como quem escreve, sem mudar o que ele diz. Use ao editar ou revisar prosa atrás de marcas de IA.",
+  "humanizer-pt-br": "Remove marcas de IA de textos em português brasileiro, deixando-os naturais. Use para \"humanizar texto\", \"parece IA\", \"texto robótico\".",
   "identity-studio": "Leva um produto sem identidade visual, ou só com logo, do diagnóstico do dono à UI publicada: quadro de reconhecimento, marca se faltar, duas direções no canvas, guia de linguagem, revisão tela a tela, ADR e build via repaint.",
   "knowledge-loop": "Composite (recall, sync-memories, rag-curate, handoff) para persistir conhecimento no meio da sessão: \"o que decidimos\", \"lembra disso\".",
   "logo-design": "Cria logos e marcas do briefing ao SVG: conceitos, tipo de marca, refinamento e checagens contra uma biblioteca de referência.",
@@ -1276,8 +1285,10 @@ const TRANSLATIONS = {
   "memory-prune": "Audita a memória do projeto atrás de entradas obsoletas (PRs mergeados, bugs corrigidos, arquivos sumidos) e propõe arquivar ou apagar. Somente leitura.",
   "next-priority": "Escolhe a próxima ação mais valiosa e segura no repo ou workspace ativo.",
   "orchestrate": "Coordena equipes multi-agente e trabalho multi-etapa ou multi-repo com planos, worktrees e investigações em paralelo.",
+  "overengineering-audit": "Aponta over-engineering: abstrações especulativas, generalização prematura, indireção desnecessária e config que nunca varia. Escopo ajustável, somente leitura, propõe a alternativa mais simples com o custo dela.",
   "parallel-work-coordinator": "Camada de governança para lotes paralelos pequenos (até 5 unidades) que misturam agentes somente-leitura e com escrita: gating por tier de autonomia (T0-T3) e disciplina de worktree e merge.",
   "plan": "Cria um plano de implementação estruturado com fases, caminhos de arquivo e checks.",
+  "poster-design": "Pôsteres de evento e flyers promocionais para impressão ou tela, via geração de imagem do Gemini ou HTML/CSS, com specs de impressão (sangria, 300 DPI, CMYK), composição e hierarquia tipográfica.",
   "pr-merge-readiness": "Agrega todo sinal de merge do PR (CI, reviews, conflitos, scans, bots revisores) num veredito MERGE / WAIT / FIX.",
   "prototype": "Constrói um protótipo descartável antes de se comprometer com um design: app de terminal ou variações de UI.",
   "rag-curate": "Melhora a qualidade do corpus RAG adicionando docs faltantes, reescrevendo chunks fracos e cobrindo lacunas.",
@@ -1287,8 +1298,10 @@ const TRANSLATIONS = {
   "research-and-decide": "Decide em três modos: quick (escolha pequena e reversível), full (pesquisa, critic, plano, ADR) e now (destrava a paralisia de análise: \"só decide\").",
   "resolve-before-asking": "Responde por conta própria uma pergunta de esclarecimento quando ela é pesquisável, reversível e não é T3. Nunca para ações destrutivas, de produção, dinheiro ou PR de outra pessoa: aí pergunta.",
   "resume": "Reidrata a tarefa atual a partir de handoffs, planos, tarefas, notas de memória e estado do git.",
+  "retomar": "Alias da skill resume que o app desktop do Claude não intercepta (o /resume nativo abre o seletor de sessões). Use para /retomar, /retomar N, retomar handoff.",
   "review": "Revisa as mudanças desde um ponto fixo em dois eixos, Padrões e Spec, em paralelo.",
   "secure": "Passada security-first em config, credenciais, risco de dependências e padrões de código inseguros. Cobre OWASP Top 10, infra (Terraform/K8s/Docker), CORS/CSRF.",
+  "seo-a11y-audit": "Composite de auditoria de SEO e acessibilidade de um site num único fluxo: scan de SEO e técnico mais checagens de a11y com axe-core, reconciliados num relatório ordenado por severidade, separado em SEO, A11y ou ambos.",
   "session-bootstrap": "Rotina de início do dia: briefing, next-priority, fila de PRs e context-pack.",
   "ship-it": "Leva um PR já mergeado até produção: changelog-update --bump, tag e release, deploy e verificação pós-deploy. --from tag começa na fase de tag.",
   "spec-driven-develop": "Entrada padrão para build/add/fix/refactor não-trivial: especificar, planejar, quebrar em tarefas, implementar e verificar. Edits com menos de 3 arquivos pulam.",
@@ -1298,6 +1311,7 @@ const TRANSLATIONS = {
   "test-driven-development": "Aplica TDD em qualquer feature ou bugfix: teste falhando antes do código de implementação.",
   "test-integrity-audit": "Audita e endurece qualquer suíte de testes: acha teste que não consegue falhar, mock tautológico, lógica copiada, flaky e pulo calado, prova por mutação e instala guarda no CI.",
   "three-man-team": "Despacha Architect (Opus), Builder e Reviewer (Sonnet) em paralelo para tarefas complexas multi-fase.",
+  "uncomment": "Remove comentários do código com o uncomment, uma CLI tree-sitter que tira só nós de comentário de verdade em 300+ linguagens e mantém TODO/FIXME, comentários de doc e diretivas de lint por padrão.",
   "verify-before-done": "Gate pré-ship: matriz completa (lint, build, testes, cobertura, sonar, CI, sentry) ou modo rápido (checks mais estreitos, PASS/FAIL/PARTIAL).",
   "xp": "Extreme Programming para par humano-IA: ciclos pequenos, testes, papéis claros e refactor contínuo.",
 };
@@ -1307,22 +1321,31 @@ const SKILLS = [
   { name: 'adt-rag-drift', cat: 'rag', composite: false, desc: 'Detect and fix stale chunks (files that changed or were deleted since last indexing)' },
   { name: 'app-teardown', cat: 'architecture', composite: false, desc: 'Reverse-engineer a live application (web app, SaaS, mobile) by walking its real flows in the browser and map every idea worth taking (UX patterns, features, visual design, copy, growth mechanics) into a teardown report where each finding carries evidence, an adopt/adapt/already-have/reject verdict, and a constraint rationale for our context. Use when asked "faz um teardown do app X", "analisa esse app e mapeia ideias", "what can we steal from X", "reverse-engineer this product", "competitive teardown", "o que dá pra aproveitar do app Y". For a codebase or repository use code-teardown; for purely visual reference boards from design platforms use frontend-reference-hunt.' },
   { name: 'audit-deep', cat: 'quality', composite: true, desc: 'Composite project health check (testing, config, hooks, security, MCP, plugins) into one severity-ranked report. Use weekly or before major releases.' },
+  { name: 'backend-slop-audit', cat: 'quality', composite: false, desc: 'Opinionated lint for backend code: audits a changeset against a named catalogue of anti-patterns (swallowed errors, unvalidated input, missing timeouts, races, N+1 queries, hardcoded secrets) and returns evidence-backed findings with the fix.' },
   { name: 'backlog', cat: 'planning', composite: true, desc: 'Composite backlog builder for one repo: scores findings by ROI, groups themes, creates GitHub issues on a Project board. Use to build a backlog or plan sprints.' },
   { name: 'break-loop', cat: 'planning', composite: false, desc: 'Detect when the agent repeats the same action without progress and break the cycle. Use when stuck, "you\'re going in circles", or an error recurs 3+ times.' },
+  { name: 'caveman', cat: 'session', composite: false, desc: 'Ultra-compressed reply mode: drops filler, articles and pleasantries, keeps full technical accuracy (about 75% fewer tokens). On by default; use "stop caveman" to turn it off for a session.' },
   { name: 'changelog-update', cat: 'release', composite: false, desc: 'Updates CHANGELOG.md from recent commits, grouping entries by type (feat/fix/docs/breaking) with semantic version headings. Update CHANGELOG.md by promoting [Unreleased] content to a versioned section and bumping the package version. Follows Keep a Changelog format. Use when preparing a release or when [Unreleased] has accumulated work that needs to be captured under a version.' },
   { name: 'client-offboard', cat: 'rag', composite: false, desc: 'Keep the technical and behavioral lessons from a client engagement and remove that client\'s business knowledge from memory and the RAG index. Modes - harvest (batch-promote pending lessons to general memory), promote-now NOTE (one lesson), offboard SLUG (final harvest, purge, verification). Use for "offboard client", "trocar de cliente", "encerrar cliente", "harvest lessons", "purge client", or at session close in a client repo.' },
   { name: 'code-teardown', cat: 'architecture', composite: false, desc: 'Reverse-engineer an external repository or codebase (competitor OSS, reference implementation, trending project) and map every adoptable idea (architecture, code patterns, DX, tooling, testing, docs conventions) into a teardown report where each finding carries evidence (file:line), an adopt/adapt/already-have/reject verdict, and a constraint rationale for our context. Use when asked "faz um teardown desse repo", "analisa esse repositório pra ideias", "o que dá pra aproveitar desse projeto open-source", "evaluate X repo for insights", "what can we learn from this codebase". Read-only toward the target; clones to a scratch directory. For live apps use app-teardown; to onboard for contributing use adt-repo-intake; to document our own architecture use doc-and-modernize.' },
   { name: 'codebase-memory', cat: 'rag', composite: false, desc: 'Use the codebase knowledge graph for structural code queries. Triggers on: explore the codebase, understand the architecture, what functions exist, show me the structure, who calls this function, what does X call, trace the call chain, find callers of, show dependencies, impact analysis, dead code, unused functions, high fan-out, refactor candidates, code quality audit, graph query syntax, Cypher query examples, edge types, how to use search_graph.' },
   { name: 'context-pack', cat: 'session', composite: false, desc: 'Packs the most relevant context (files, docs, prior decisions) into a compact payload for injection into the next agent turn. Build a task-aware context bundle before large changes, reviews, or unfamiliar work. Pull only the code, standards, plans, RAG hits, and notes that matter instead of reading wide. Use before refactors, cross-file fixes, unfamiliar repos, or when starting a session where you will spend more than five reads exploring. Backed by the local RAG index via the rag_query MCP tool. Skip when the task touches one known file or the answer fits in a single grep.' },
+  { name: 'copywriting-frameworks', cat: 'content', composite: false, desc: 'Framework-driven copywriting for ads, landing pages, emails, sales pages and CTAs: AIDA, PAS, BAB, 4Ps, StoryBrand, QUEST, FAB and more.' },
   { name: 'debate', cat: 'architecture', composite: false, desc: 'Run a structured multi-agent debate on a decision: independent positions, rebuttal, reconciled synthesis. Use to weigh alternatives before deciding.' },
   { name: 'dep-sweep', cat: 'cicd', composite: true, desc: 'Batch-process Dependabot/Renovate PRs by risk: auto-merge safe ones, surface risky ones for review. Use when bot PRs pile up.' },
   { name: 'dispatch', cat: 'planning', composite: false, desc: 'Parallelize independent audit or evidence-gathering work into 2+ concurrent agent tracks and reconcile into one verdict; also dispatches to a remote host over SSH.' },
   { name: 'efficiency-advisor', cat: 'planning', composite: false, desc: 'Analyze a proposed multi-agent workflow, Workflow() script, or active session for token waste and time bottlenecks. Catches model-tier mismatches, sequential work that should be parallel, re-read waste, and context bloat: scores each fix by impact with estimated savings. Use before spawning large agent fleets, when choosing between parallel vs sequential dispatch, or when a session is burning budget faster than expected.' },
+  { name: 'feature-from-zero', cat: 'planning', composite: true, desc: 'Mega-composite for a greenfield feature from idea to live: validate the idea, plan and implement, build UI if needed, fix the tests, merge, ship and capture the knowledge.' },
   { name: 'frontend-reference-hunt', cat: 'architecture', composite: false, desc: 'Search Dribbble, Mobbin, Awwwards for UI references into a board. Use for "busca referências", "find design references", "moodboard". Does not build UI.' },
   { name: 'gh-fix-ci', cat: 'cicd', composite: false, desc: 'Diagnose red, flaky or blocked PR checks: isolate the first real blocker from noise, read Actions logs, and fix failing checks on your own PR branch. Handles Buildkite and SonarCloud by reporting. Use when CI is red before merge.' },
   { name: 'graphify', cat: 'sync-docs', composite: false, desc: 'Answer codebase, architecture and file-relationship questions via a graphify knowledge graph (query/path/explain), especially when graphify-out/ exists.' },
   { name: 'grill-with-options', cat: 'architecture', composite: false, desc: 'Interview skill with four modes: options (default, bounded 2-4 option AskUserQuestion forks), open (Q plus GUESS), docs (vs CONTEXT.md and ADRs), explore (2-3 approaches, no code). Use for grill me, help me decide, brainstorm.' },
+  { name: 'gsap-scrolltrigger', cat: 'design', composite: false, desc: 'Official GSAP ScrollTrigger skill for scroll-linked animation, pinning, scrub and parallax.' },
   { name: 'handoff', cat: 'session', composite: false, desc: 'Compact the current conversation into a handoff document for another agent to pick up.' },
+  { name: 'harness-engineering', cat: 'quality', composite: false, desc: 'Adopt repository-level harness engineering for coding agents: turn repeated agent mistakes into durable instructions, drift checks, regression tests and failure memory tailored to the repo.' },
+  { name: 'hook-writer', cat: 'content', composite: false, desc: 'Write the opening that earns attention for social content: a caption\'s first line, the first three seconds of a video, a cover slide, a thread opener, a YouTube title or an email subject. Hooks stay true to the content.' },
+  { name: 'humanizer', cat: 'content', composite: false, desc: 'Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells.' },
+  { name: 'humanizer-pt-br', cat: 'content', composite: false, desc: 'Remove AI tells from Brazilian Portuguese text so it reads naturally. Use for "humanizar texto", "parece IA", "texto robótico".' },
   { name: 'identity-studio', cat: 'design', composite: true, desc: 'Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner diagnosis, recognition board, a mark if missing, two directions on a design canvas, a language guide, surface-by-surface review, an ADR, then code through repaint. Use when an app has no identity or only a logo, looks generic or AI-made, or starts or rebrands its visual language.' },
   { name: 'knowledge-loop', cat: 'rag', composite: true, desc: 'Composite (recall, sync-memories, rag-curate, handoff) to persist knowledge mid-session: "what did we decide", "remember this". Session end: session-close.' },
   { name: 'logo-design', cat: 'design', composite: false, desc: 'Design logos and brand marks from brief to SVG files: concepts, mark type, refinement, testing, guidelines; 1,400+ reference logos. Use for any logo, wordmark, monogram, app icon, favicon or branding request, even without the word \\"logo\\".' },
@@ -1330,8 +1353,10 @@ const SKILLS = [
   { name: 'memory-prune', cat: 'rag', composite: false, desc: 'Audit project memory for stale entries (merged PRs, fixed bugs, missing files); propose archival or deletion. Read-only. Use monthly or on memory/code conflict.' },
   { name: 'next-priority', cat: 'planning', composite: false, desc: 'Decide the highest-value safe thing to do right now in the active repo or workspace.' },
   { name: 'orchestrate', cat: 'planning', composite: false, desc: 'Coordinate multi-agent teams and multi-step or multi-repo work across plans, worktrees, and parallel investigations. Use for large parallelizable tasks.' },
+  { name: 'overengineering-audit', cat: 'quality', composite: false, desc: 'Flag over-engineering: speculative abstractions, premature generalization, needless indirection and config that never varies. Scope-tightenable, read-only, proposes the simpler alternative with its cost.' },
   { name: 'parallel-work-coordinator', cat: 'planning', composite: false, desc: 'Governance layer for small (≤5-unit) parallel batches that MIX read-only and write-capable agents: autonomy-tier gating (T0-T3) and worktree/merge discipline for the writes. Thin wrapper over dispatch; use parallel-investigate instead when every unit is read-only. Invoke on "do all these", "audit and fix in parallel", "handle independently".' },
   { name: 'plan', cat: 'planning', composite: false, desc: 'Create a structured implementation plan with phases, file paths, and checks. Use for "plan this", "create a plan", "break this down", "phase this work".' },
+  { name: 'poster-design', cat: 'design', composite: false, desc: 'Event posters and promotional flyers for print or digital display via Gemini image generation or HTML/CSS, with print specs (bleed, 300 DPI, CMYK), composition and typography hierarchy.' },
   { name: 'pr-merge-readiness', cat: 'git', composite: false, desc: 'Aggregate every PR merge signal (CI, reviews, conflicts, scans, bot reviewers) into one verdict, MERGE / WAIT / FIX. Use as the one-call check before merging.' },
   { name: 'prototype', cat: 'architecture', composite: false, desc: 'Build a throwaway prototype before committing to a design: terminal app or UI variations. Use for "prototype this", "let me play with it", "try a few designs".' },
   { name: 'rag-curate', cat: 'rag', composite: false, desc: 'Improve RAG corpus quality by adding missing docs, rewriting weak chunks, filling gaps. Use after a diagnostic flags a gap or when the index returns poor hits.' },
@@ -1341,8 +1366,10 @@ const SKILLS = [
   { name: 'research-and-decide', cat: 'architecture', composite: true, desc: 'Decide with three modes: quick (small reversible pick), full (research, critic, plan, ADR), now (break analysis paralysis: "just decide"). Use to evaluate a library, pattern or architecture, or force a call.' },
   { name: 'resolve-before-asking', cat: 'planning', composite: false, desc: 'Answer a would-be clarifying question yourself when researchable, reversible, not T3. Never for destructive, prod, money or other-author-PR actions: ask.' },
   { name: 'resume', cat: 'session', composite: false, desc: 'Rehydrate the current task from handoffs, plans, tasks, memory notes, and git state.' },
+  { name: 'retomar', cat: 'session', composite: false, desc: 'Alias for the resume skill that the Claude desktop app does not intercept (its native /resume opens the session picker). Use for /retomar, /retomar N, retomar handoff.' },
   { name: 'review', cat: 'quality', composite: false, desc: 'Review changes since a fixed point (commit, branch, tag) on two axes, Standards and Spec, in parallel. Use to review a branch, PR or WIP, or "review since X".' },
   { name: 'secure', cat: 'security', composite: false, desc: 'Security-first pass over config, credentials, dependency risk and unsafe code patterns. Covers OWASP Top 10, infra config (Terraform/K8s/Docker), CORS/CSRF.' },
+  { name: 'seo-a11y-audit', cat: 'quality', composite: true, desc: 'Composite SEO and accessibility audit of a website in one workflow: SEO and tech scan plus axe-core a11y checks, reconciled into one severity-ranked report split by SEO, A11y or both.' },
   { name: 'session-bootstrap', cat: 'session', composite: true, desc: 'Start-of-day routine: wake-up brief, next-priority, PR queue, context-pack. Use for "what was I doing", "what\'s next", "load context".' },
   { name: 'ship-it', cat: 'release', composite: false, desc: 'Take a merged PR to production: changelog-update --bump, tag/release, deploy, post-deploy verify. --from tag starts at the tag phase. For "live in prod, verified". Unmerged work: use merge-confidently.' },
   { name: 'spec-driven-develop', cat: 'planning', composite: true, desc: 'Default entry for non-trivial build/add/fix/refactor: specify, plan, tasks, implement, verify. Not if a narrower composite (hotfix etc) fits; skip &lt;3 files.' },
@@ -1352,6 +1379,7 @@ const SKILLS = [
   { name: 'test-driven-development', cat: 'testing', composite: false, desc: 'Use when implementing any feature or bugfix, before writing implementation code. Also invoked via /tdd (alias archived: this is the canonical skill).' },
   { name: 'test-integrity-audit', cat: 'testing', composite: false, desc: 'Audit and harden any test suite: find tests that cannot fail, tautological mocks, copied logic, flaky and skipped tests, prove it by mutation, and install a CI guard. Also the rule for writing any test. Use to review, write, prune or harden tests.' },
   { name: 'three-man-team', cat: 'planning', composite: true, desc: 'Parallel Architect (Opus), Builder, Reviewer (Sonnet) dispatch for complex multi-phase tasks. Use for 3+ phase features, CRITICAL work, or PRs over 5 files.' },
+  { name: 'uncomment', cat: 'quality', composite: false, desc: 'Strip comments from source code with uncomment, a tree-sitter CLI that removes only real comment nodes across 300+ languages and keeps TODO/FIXME, doc comments and lint directives by default.' },
   { name: 'verify-before-done', cat: 'quality', composite: false, desc: 'Pre-ship gate: full matrix (lint, build, tests, coverage, sonar, CI, sentry) or quick mode (narrowest checks, PASS/FAIL/PARTIAL). Use for "is this ready?", verify, run checks, validate this.' },
   { name: 'xp', cat: 'planning', composite: false, desc: 'Extreme Programming for AI-human pair development. Use when: pair programming with your AI, building incrementally with tests, working with clear role division, or the user mentions XP/YAGNI/simple design/continuous refactoring.' },
 ];
@@ -1403,7 +1431,7 @@ const HOOKS = [
     subtitle: 'Fires on every message. Advisory only: hooks can suggest, never switch the model.',
     steps: [
       '[default] session-length-guard.sh: warn when a long or idle session got expensive to keep (every request re-reads the context; after the 1h cache TTL it is re-written)',
-      '[opt-in] mode-reminder.sh: one short anchor that keeps caveman, ponytail and agent-econ on',
+      '[default] mode-reminder.sh: one short anchor that keeps caveman, ponytail and agent-econ modes on (off per session with "stop caveman", "stop ponytail", "stop agent-econ" or "normal mode")',
       '[opt-in] model-tier-router.sh: suggest Sonnet for routine prompts and Fable for depth',
       '[opt-in] composite-router.sh: emit "Composite match: /&lt;name&gt;" when intent fits a composite',
     ]
@@ -1452,16 +1480,6 @@ const HOOKS = [
       'Deny credential stores, remote-control, file-browser and system-settings apps by exact name or bundle id',
       'Deny clipboard read and system key combos (Spotlight launches apps outside the allowlist)',
       'Fail closed: a missing python3 or a crashed guard denies; the built-in approval dialog still runs after an allow',
-    ]
-  },
-  {
-    event: 'SubagentStart',
-    tag: 'ISOLATION',
-    title: 'Read-only subagent check',
-    subtitle: 'check-read-only-subagent.sh (default)',
-    steps: [
-      'Inspect the spawn payload of analysis subagents (review, explore, plan, audit, critic, security)',
-      'Require write and edit tools to be denied in the permission block, not just in the prompt',
     ]
   },
   {
@@ -1923,7 +1941,7 @@ const GUIDE_PT = {
     <div class="g-hero-badge"><span class="dot"></span> Harness operador · referência viva</div>
     <h1>Seu <span class="g-accent">operador</span> autônomo de engenharia.</h1>
     <p class="g-hero-sub">
-      Um ambiente operador de agentes totalmente conectado: 51 <strong>skills</strong> ativas repo-tracked que você invoca,
+      Um ambiente operador de agentes totalmente conectado: 65 <strong>skills</strong> ativas repo-tracked que você invoca,
       <strong>composites</strong> que as encadeiam com gates, <strong>sub-agentes</strong> que fazem trabalho
       isolado em paralelo e <strong>hooks</strong> que disparam automaticamente a cada prompt.
       Esta página é o mapa: comece aqui e depois mergulhe no catálogo.
@@ -1943,7 +1961,7 @@ const GUIDE_PT = {
 <span class="c-cmd">&gt; /next-priority</span>
 <span class="c-out">→ varre o repo ativo, PRs abertos, CI, memória</span>
 <span class="c-ok">✓ lista priorizada: comece pelo #1</span></div>
-      <div class="term-status"><b id="st-skills">51</b> skills ativas<span class="sep">·</span><b id="st-composites">10</b> composites<span class="sep">·</span><b id="st-agents">33</b> agentes<span class="sep">·</span><b>4</b> eventos de hook ligados<span class="sep">·</span><b id="st-mcp">15</b> servidores MCP<span class="sep">·</span><b>22</b> standards</div>
+      <div class="term-status"><b id="st-skills">65</b> skills ativas<span class="sep">·</span><b id="st-composites">11</b> composites<span class="sep">·</span><b id="st-agents">33</b> agentes<span class="sep">·</span><b>4</b> eventos de hook ligados<span class="sep">·</span><b id="st-mcp">15</b> servidores MCP<span class="sep">·</span><b>22</b> standards</div>
     </div>
 
     <div class="g-proof">
@@ -2035,7 +2053,7 @@ const GUIDE_PT = {
           <div class="g-step-title">Instale o profile: CLAUDE.md, skills, standards, agentes</div>
           <div class="g-code"><span class="c-cmd">$ npx @lucassantana/sharekit install LucasSantana-Dev</span>
 <span class="c-out">→ faz backup dos arquivos existentes · copia claude/ → ~/.claude/</span>
-<span class="c-ok">✓ 52 skills + 33 agentes + 22 standards instalados</span></div>
+<span class="c-ok">✓ 65 skills + 33 agentes + 41 standards instalados</span></div>
         </div>
       </div>
       <div class="g-step">
@@ -2152,7 +2170,7 @@ const GUIDE_PT = {
       </div>
       <div class="g-card">
         <div class="g-card-title"><span class="g-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="14" x2="20" y2="14"/><line x1="4" y1="20" x2="20" y2="20"/></svg></span>Modos padrão</div>
-        <div class="g-card-body">Três modos vêm ligados: <b>caveman</b> (saída terse que mantém todo termo técnico na íntegra), <b>ponytail</b> (disciplina de código lazy-senior) e <b>agent-econ</b> (disciplina de tokens em subagentes). "stop caveman", "stop ponytail" ou "normal mode" desliga na sessão.</div>
+        <div class="g-card-body">Três modos vêm ligados, ancorados a cada turno pelo hook <code>mode-reminder</code>: <b>caveman</b> (saída terse que mantém todo termo técnico na íntegra), <b>ponytail</b> (disciplina de código lazy-senior) e <b>agent-econ</b> (disciplina de tokens em subagentes). Desliga na sessão com "stop caveman", "stop ponytail" ou "stop agent-econ"; "normal mode" desliga caveman e ponytail.</div>
         <div class="g-card-eg"><b>ex.</b> "<code>check-pr-automation-halt</code> bloqueia force push → exposto, não executado".</div>
       </div>
     </div>`,
@@ -2179,11 +2197,10 @@ const GUIDE_PT = {
   'g-flow': `
     <div class="g-eyebrow">Por baixo dos panos</div>
     <h2 class="g-h2">O que acontece quando você dá enter</h2>
-    <p class="g-lead">Todo prompt e toda tool call passam pelo pipeline de hooks, silencioso em caso de sucesso. 35 scripts shell vêm em <code>hooks/</code>; o <code>--include-hooks</code> liga um conjunto padrão seguro (8 bindings em 4 eventos) e o resto é opcional.</p>
+    <p class="g-lead">Todo prompt e toda tool call passam pelo pipeline de hooks, silencioso em caso de sucesso. 40 scripts shell vêm em <code>hooks/</code>; o <code>--include-hooks</code> liga um conjunto padrão seguro (incluindo o lembrete de modos) em 4 eventos e o resto é opcional.</p>
     <div class="g-flow">
-      <div class="g-flow-step"><span class="g-flow-tag">UserPromptSubmit</span><span class="g-flow-text"><b>Cada prompt.</b> Alerta quando uma sessão longa fica cara de manter (padrão) · opcional: ancora os modos padrão, sugere o tier do modelo, emite <code>🎯 Composite match</code> se a intenção encaixar.</span></div>
+      <div class="g-flow-step"><span class="g-flow-tag">UserPromptSubmit</span><span class="g-flow-text"><b>Cada prompt.</b> Alerta quando uma sessão longa fica cara de manter, ancora os modos padrão (padrão) · opcional: sugere o tier do modelo, emite <code>🎯 Composite match</code> se a intenção encaixar.</span></div>
       <div class="g-flow-step"><span class="g-flow-tag">PreToolUse</span><span class="g-flow-text"><b>Gate de segurança.</b> Para em PRs com comentários de outra pessoa, bloqueia force push e push em branches protegidas, expõe loops travados, delimita escritas na memória (padrão) · opcional: bloqueia leitura de segredos em Read, Bash e Grep, protege arquivos de segredo contra edição, controla o acesso de computer-use.</span></div>
-      <div class="g-flow-step"><span class="g-flow-tag">SubagentStart</span><span class="g-flow-text"><b>Isolamento.</b> Subagentes de análise precisam negar ferramentas de escrita e edição no bloco de permissões, não só no prompt (padrão).</span></div>
       <div class="g-flow-step"><span class="g-flow-tag">PostToolUse</span><span class="g-flow-text"><b>Observa.</b> Opcional: um gate estrutural determinístico em edições de skills e um log assíncrono de trajetória.</span></div>
       <div class="g-flow-step"><span class="g-flow-tag">PostCompact</span><span class="g-flow-text"><b>Recupera.</b> Reinjeta os IDs, números de PR e decisões exatos salvos antes da compactação (padrão).</span></div>
     </div>`,

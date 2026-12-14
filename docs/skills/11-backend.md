@@ -1,12 +1,12 @@
 # Backend Skills
 
-Reference skills — load on demand when working in that layer. `docker-expert` for container and compose questions; `typescript-advanced-types` for complex type problems; `supabase` any time Supabase is involved.
+Reference skills, load on demand when working in that layer. `docker-expert` for container and compose questions; `typescript-advanced-types` for complex type problems; `supabase` any time Supabase is involved.
 
 ---
 
 ## /nodejs-backend-patterns
 
-Production-focused Node.js backend guidance — frameworks, service patterns, error handling.
+Production-focused Node.js backend guidance, frameworks, service patterns, error handling.
 
 **Coverage:**
 - Framework choice (Express, Fastify, NestJS, etc.)
@@ -80,7 +80,7 @@ Turborepo monorepo guidance for task modeling, caching, filtering, and CI integr
 
 ## /typescript-advanced-types
 
-Guide advanced TypeScript type-system design — generics, conditional types, branded types, and more.
+Guide advanced TypeScript type-system design, generics, conditional types, branded types, and more.
 
 **Topics:**
 - Generics (type parameters, constraints, variance)
@@ -118,7 +118,7 @@ Postgres performance optimization and best practices from Supabase.
 
 ## /supabase
 
-Use when doing ANY task involving Supabase — Database, Auth, Edge Functions, Realtime, Storage, RLS, migrations.
+Use when doing ANY task involving Supabase, Database, Auth, Edge Functions, Realtime, Storage, RLS, migrations.
 
 **Covers:**
 - **Database:** Tables, migrations, indexes, RLS

@@ -1,6 +1,6 @@
 # Configuration: Hard Rules & Defaults
 
-Reference guide for how the operator harness (harness-agnostic — Claude Code and OpenCode both supported natively) is configured, including non-negotiable rules, default behaviors, model tiering, and OpenCode's OpenRouter fallback provider.
+Reference guide for how the operator harness (harness-agnostic, Claude Code and OpenCode both supported natively) is configured, including non-negotiable rules, default behaviors, model tiering, and OpenCode's OpenRouter fallback provider.
 
 ---
 
@@ -12,7 +12,7 @@ These rules are enforced by the CLAUDE.md global config and cannot be overridden
 
 **Rule:** Do not automate any action (merge, commit, deploy) on a PR that has comments from another human, or on any open PR authored by another person.
 
-**Enforcement:** Hard halt — surface the blocker and tell the user.
+**Enforcement:** Hard halt, surface the blocker and tell the user.
 
 **Scope:** Applies to every repo. Bots (Dependabot, Renovate, CodeRabbit, Sonar, etc.) do not count as "another person."
 
@@ -20,7 +20,7 @@ These rules are enforced by the CLAUDE.md global config and cannot be overridden
 
 ### 2. Parallel Execution Mandatory for ≥2 Independent Tasks
 
-**Rule:** When work decomposes into 2 or more independent units (parallel investigations, multi-repo sweeps, fan-out audits, independent file edits, batch fixes), dispatch one `Agent()` per unit in a **SINGLE tool-use block** — not sequentially.
+**Rule:** When work decomposes into 2 or more independent units (parallel investigations, multi-repo sweeps, fan-out audits, independent file edits, batch fixes), dispatch one `Agent()` per unit in a **SINGLE tool-use block**, not sequentially.
 
 **Worktrees for same repo:** When 2+ parallel agents touch the same repo, each runs in its own git worktree: `${DEV_ROOT}/.worktrees/<task>-<n>/`
 
@@ -44,7 +44,7 @@ These rules are enforced by the CLAUDE.md global config and cannot be overridden
 
 ### 4. No Big-Bang Rewrites Without Demand Measurement Gate
 
-**Rule:** Before committing to a full rewrite OR a multi-step migration/rebuild of an existing user-facing feature, first measure its current usage/demand (telemetry, event counts, a query). If usage is *unknown*, instrument it and get data before investing — do not rebuild on the assumption it's used.
+**Rule:** Before committing to a full rewrite OR a multi-step migration/rebuild of an existing user-facing feature, first measure its current usage/demand (telemetry, event counts, a query). If usage is *unknown*, instrument it and get data before investing, do not rebuild on the assumption it's used.
 
 **After measurement:** Complete a 1-hour prototype of the first incremental unit. If the prototype exposes >3 friction points or requires >2 temporary shims, escalate to `/research-and-decide` (critic review) before continuing.
 
@@ -52,7 +52,7 @@ These rules are enforced by the CLAUDE.md global config and cannot be overridden
 
 ### 5. Idempotency: State-Check Before Mutation
 
-**Rule:** Before any write operation (file edit, API call, git push, DB upsert), query current state first. If the target state is already satisfied, skip and log "already done — skipping."
+**Rule:** Before any write operation (file edit, API call, git push, DB upsert), query current state first. If the target state is already satisfied, skip and log "already done, skipping."
 
 **Purpose:** Prevents double-mutations from resumed sessions or retry loops.
 
@@ -60,7 +60,7 @@ These rules are enforced by the CLAUDE.md global config and cannot be overridden
 
 ### 6. Dispatcher ≠ Executor Boundary
 
-**Rule:** Orchestrators (`dispatch`, `orchestrate`, composites) must not implement logic-bearing changes (adding conditions, changing data flow, modifying retry logic). Trivial inline edits (string constants, log messages, comment fixes) are allowed inline — log them as "inline edit — not logic-bearing."
+**Rule:** Orchestrators (`dispatch`, `orchestrate`, composites) must not implement logic-bearing changes (adding conditions, changing data flow, modifying retry logic). Trivial inline edits (string constants, log messages, comment fixes) are allowed inline (log them as "inline edit) not logic-bearing."
 
 **Boundary violation:** Implement logic in an orchestrator and claim it's "boundary edit." Surface the violation as output and wait; do not proceed.
 
@@ -90,6 +90,21 @@ These rules are enforced by the CLAUDE.md global config and cannot be overridden
 
 ---
 
+## Autonomy Tiers (T0-T3)
+
+Every action is classified by risk, so the agent knows when to proceed, when to self-gate and when to ask. Scope is the safety lever, not the number of approvals.
+
+| Tier | Risk | Examples | Behavior |
+|---|---|---|---|
+| T0 | Reversible | reads, greps, discovery, planning, read-only diagnostics, scratch writes | Proceed silently |
+| T1 | Semi-reversible | branch commits, edits under 5 files, memory notes, non-main pushes, PRs on own repos | Proceed and report |
+| T2 | Wide blast radius, not destructive | merges, multi-module refactors, architecture, API or schema changes, global hook or standard edits | One adversarial critic pass, then proceed; log the gate to an append-only JSONL |
+| T3 | Destructive, irreversible, production, other people's work, money, outward publishes | force pushes, prod deploys, data deletion, secret rotation, any open PR authored or commented on by another person | Ask the human. No automation bypass |
+
+The T2 critic must be a different model tier than the executor, must be prompted to refute rather than confirm, and is paired with mechanical checks (tests, lint, secret scan) that outrank model judgment. Scope forks that would waste more than 30 minutes if guessed wrong are T2. Never ask about approach, tool choice, file order or read-only diagnostics.
+
+---
+
 ## Default Behaviors
 
 ### Caveman Mode ON
@@ -111,7 +126,18 @@ Then resume caveman.
 
 **Agent-econ:** subagent token discipline. Recall before searching, grep-first briefs, subagent reports of 200 lines or fewer.
 
-**Override:** "stop ponytail" (or "normal mode", which also turns caveman off) and "stop agent-econ", that session only.
+All three modes are on by default. The `mode-reminder` UserPromptSubmit hook injects one short reminder per turn so they survive long sessions. This hook is part of the default wiring, not opt-in.
+
+**Off switches (that session only, next session defaults back to ON):**
+
+| Say | Effect |
+|---|---|
+| "stop caveman" | caveman off |
+| "stop ponytail" | ponytail off |
+| "stop agent-econ" | agent-econ off |
+| "normal mode" | caveman and ponytail off |
+| `/caveman`, "ponytail on" | turn that mode back on |
+
 
 ### Voice
 
@@ -119,7 +145,7 @@ Chat in the operator's language (pt-BR in this profile; shipped content keeps it
 
 ### Skill-First Execution
 
-Skills are not waiting for you to invoke them — they are tools invoked autonomously when a description matches the work. Default to invoking; you only type a slash command when the choice isn't obvious.
+Skills are not waiting for you to invoke them, they are tools invoked autonomously when a description matches the work. Default to invoking; you only type a slash command when the choice isn't obvious.
 
 **Composite-first principle:** When `composite-router` hook emits `🎯 Composite match: /<name>`, invoke that composite immediately. Do NOT run sub-skills manually.
 
@@ -134,7 +160,7 @@ Treat injected `# Knowledge graph context` blocks as the primary map.
 
 ### Signal-First Output
 
-**Present:** verdict + top-3 findings inline. If there are >3 non-critical (P2/P3) findings, list top 3 then: "X more — ask for full list."
+**Present:** verdict + top-3 findings inline. If there are >3 non-critical (P2/P3) findings, list top 3 then: "X more, ask for full list."
 
 **Composite reconciliation blocks and plans with <4 phases:** Show all inline (exempt from signal-first rule).
 
@@ -144,23 +170,24 @@ Treat injected `# Knowledge graph context` blocks as the primary map.
 
 ## Model Tiering
 
-**Efficiency-first policy:** match model strength to task — high result per token. Do not override tier for speculative speed.
+**Efficiency-first policy:** match model strength to task, high result per token. Do not override tier for speculative speed.
 
-### Main Loop (Default)
-- **Model:** Claude Sonnet 4.5 (OpenCode: `anthropic/claude-sonnet-4-5`)
-- **Use for:** Implementation, feature work, code review, test generation, single-phase sub-agent dispatch
+### Fable (Apex)
+- **Use for:** the hardest architecture decisions, cross-session synthesis, critic-of-critical work, consequential ADRs, multi-layer refactor planning, chains of 5+ reasoning steps
+- **Gate on task difficulty:** apex-priced cache reads apply to the whole session, so a Fable session should do apex work, not routine edits
 
-### Subagents (Mechanical)
-- **Model:** Claude Haiku 4.5 (OpenCode: `anthropic/claude-haiku-4-5`)
-- **Use for:** Formatting, symbol lookups, grep/regex searches, simple renames, transcription, batch mechanical work, planning drafts
+### Opus (Fallback)
+- **Use for:** composite orchestration entrypoints, the standard critic role, routine ADR writing
+- **When:** Fable is unavailable or degraded
 
-### Opus (Explicit)
-- **Model:** Claude Opus 4.8
-- **Use for:**
-  - Critic role (architecture review, decision challenges) — only agents explicitly assigned Opus
-  - Cross-session synthesis
-  - Architectural decisions requiring ≥5-step reasoning chains
-  - ADR writing
+### Sonnet (Default)
+- **Use for:** implementation, feature work, code review, test generation, mechanical work, single-phase sub-agent dispatch
+- **Subagents:** the default comes from `CLAUDE_CODE_SUBAGENT_MODEL` (set to `sonnet`); agent frontmatter overrides it
+
+### Haiku (Retired)
+Retired 2026-09-17. Do not route new work to it.
+
+**Changing the session model:** only at a task boundary, in a fresh session. A changed model rewrites the whole cache. Reasoning effort follows the same logic: `xhigh` for architecture and ADR chains, lower for routine generation.
 
 ### OpenRouter Fallback Provider
 
@@ -170,11 +197,11 @@ OpenCode routes through OpenRouter when the primary provider is unavailable or r
 opencode auth login openrouter   # set OPENROUTER_API_KEY
 ```
 
-OpenRouter exposes the same tier-appropriate models (`anthropic/claude-sonnet-4.5`, `anthropic/claude-haiku-4.5`, `google/gemini-2.5-flash`, `deepseek/deepseek-chat`). The efficiency tier policy above applies identically on the fallback provider.
+OpenRouter exposes tier-appropriate models from several vendors. The tier policy above applies identically on the fallback provider. Bulk agent work should run only on cache-capable Claude endpoints, never on uncached third-party providers.
 
 ### Model choice discipline
 
-When task category is ambiguous, choose the lightest tier that can satisfy the task and document the reason. **Do not override tier for speculative speed gains.**
+When task category is ambiguous, choose the lightest tier that can satisfy the task and document the reason (`/smart-model-select` helps). **Do not override tier for speculative speed gains.**
 
 ---
 
@@ -247,11 +274,6 @@ When task category is ambiguous, choose the lightest tier that can satisfy the t
 
 ## Performance & Cost
 
-### Rate Limit Monitoring
-- Auto-fires during session (no manual invoke)
-- Tracks API rate limit headers in real time
-- Warns when approaching limit
-
 ### Token Audit
 - Run `/token-audit` for weekly spend review
 - Analyzes session JSONL files for cache hit rates, trends
@@ -266,21 +288,21 @@ When task category is ambiguous, choose the lightest tier that can satisfy the t
 
 Key policy documents in `~/.agents/skills/standards/`:
 
-- **agent-routing.md** — when to use which agent type, read-only enforcement
-- **composite-contract.md** — composite-first principle, bail-out detection
-- **pr-conventions.md** — PR title/body/attribution standards
+- **agent-routing.md**: when to use which agent type, read-only enforcement
+- **composite-contract.md**: composite-first principle, bail-out detection
+- **pr-conventions.md**: PR title/body/attribution standards
 - **voice-and-approach.md**: chat language, reply shape, no em or en dashes, humanizer pass, no AI or agent markers on GitHub, default modes
-- **graphify-discipline.md** — graph-first token discipline
-- **decision-discipline.md** — research-before-deciding rules
-- **artifact-schema.md** — structured artifact formats
-- **workflow.md** — parallel execution, worktree usage, skill-first execution
-- **durable-execution.md** — resumable work, checkpoints, handoffs
-- **release-cadence.md** — versioning, changelog, deployment workflow
-- **code-standards.md** — linting, formatting, type safety
-- **testing.md** — test strategy, TDD discipline, coverage expectations
-- **documentation.md** — README, API docs, inline comment standards
-- **security.md** — OWASP Top 10, credential handling, audit logging
-- **gotchas.md** — Common mistakes and how to avoid them
+- **graphify-discipline.md**: graph-first token discipline
+- **decision-discipline.md**: research-before-deciding rules
+- **artifact-schema.md**: structured artifact formats
+- **workflow.md**: parallel execution, worktree usage, skill-first execution
+- **durable-execution.md**: resumable work, checkpoints, handoffs
+- **release-cadence.md**: versioning, changelog, deployment workflow
+- **code-standards.md**: linting, formatting, type safety
+- **testing.md**: test strategy, TDD discipline, coverage expectations
+- **documentation.md**: README, API docs, inline comment standards
+- **security.md**: OWASP Top 10, credential handling, audit logging
+- **gotchas.md**: Common mistakes and how to avoid them
 
 ---
 
@@ -392,4 +414,4 @@ channel: scalars override, and the channel is a team-tier scalar.
 
 ---
 
-**Last updated:** 2026-07-31 (update channels added)
+**Last updated:** 2026-12-14 (autonomy tiers, modes, model tiering refresh)

@@ -6,7 +6,7 @@
 
 ## /ship
 
-Ship validated changes — tag, GitHub release, and post-ship verification.
+Ship validated changes, tag, GitHub release, and post-ship verification.
 
 **Process:**
 1. Verify PR merged to main
@@ -124,7 +124,7 @@ Coordinate a multi-repo release sequence by detecting unreleased changes.
 
 ## /adt-release-flow
 
-Ship validated changes with repeatable release evidence — version bump, changelog, tag, optional GitHub release.
+Ship validated changes with repeatable release evidence, version bump, changelog, tag, optional GitHub release.
 
 **Phases:**
 1. Pre-release validation (verify-before-done)
@@ -181,7 +181,7 @@ Deploy applications and websites to Vercel.
 
 ## /cloudflare-deploy
 
-Deploy applications and infrastructure to Cloudflare — Workers, Pages, KV, R2.
+Deploy applications and infrastructure to Cloudflare, Workers, Pages, KV, R2.
 
 **Services:**
 - **Workers:** Serverless compute at edge

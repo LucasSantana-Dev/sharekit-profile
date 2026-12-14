@@ -24,7 +24,7 @@ Test-driven development with red-green-refactor loop.
 
 ## /test-health
 
-Read-only diagnostic reporting the state of a project's test suite — count, coverage, runtime, flakiness, dead tests.
+Read-only diagnostic reporting the state of a project's test suite, count, coverage, runtime, flakiness, dead tests.
 
 **Metrics:**
 - Test count (unit, integration, e2e)
@@ -181,7 +181,7 @@ Test a local web application with Playwright-based scripts, screenshots, and int
 
 ## /playwright-best-practices
 
-Playwright testing guidance — E2E, component, API, visual, accessibility, security, and Electron testing.
+Playwright testing guidance, E2E, component, API, visual, accessibility, security, and Electron testing.
 
 **Coverage:**
 - E2E browser testing patterns
