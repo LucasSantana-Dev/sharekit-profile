@@ -4,13 +4,13 @@ Before any PR can merge, ALL must pass. This is the source of truth for `/pr-mer
 
 ## Checks (gating merge)
 
-1. **CI green** — all required workflows in `.github/workflows/` pass
-2. **Approval** — at least one approving review OR repo's branch protection minimum
-3. **No unresolved threads** — CodeRabbit, Greptile, Sonar, human reviewers all done
+1. **CI green**, all required workflows in `.github/workflows/` pass
+2. **Approval**, at least one approving review OR repo's branch protection minimum
+3. **No unresolved threads**, CodeRabbit, Greptile, Sonar, human reviewers all done
 4. **No merge conflicts** with base branch
-5. **Base branch up-to-date** — either branch is current or rebase-on-merge configured
-6. **Correct base branch** — base is `main` (trunk-based default). A repo that opted back into the retired release train (`.claude/release-cadence-config.json`) is surfaced to the user, not auto-handled
-7. **Regression test present** (hotfixes only) — severity gate documented in PR body
+5. **Base branch up-to-date**, either branch is current or rebase-on-merge configured
+6. **Correct base branch**, base is `main` (trunk-based default). A repo that opted back into the retired release train (`.claude/release-cadence-config.json`) is surfaced to the user, not auto-handled
+7. **Regression test present** (hotfixes only), severity gate documented in PR body
 
 See `standards/pr-conventions.md` for full detail.
 

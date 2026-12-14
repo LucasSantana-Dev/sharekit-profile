@@ -7,32 +7,32 @@ disable-model-invocation: true
 
 # backend-slop-audit
 
-A narrow, opinionated lint for **server-side code**. Reads a backend changeset and audits it against the named anti-patterns in [`references/backend-anti-patterns.md`](references/backend-anti-patterns.md). Returns specific findings with evidence and a fix — not a vibe check, and not a full audit.
+A narrow, opinionated lint for **server-side code**. Reads a backend changeset and audits it against the named anti-patterns in [`references/backend-anti-patterns.md`](references/backend-anti-patterns.md). Returns specific findings with evidence and a fix, not a vibe check, and not a full audit.
 
 This is the backend twin of `repaint` review mode. Where that catches the *visual* tells that a UI was generated quickly without craft, this catches the *behavioral* tells that a service was generated quickly without thinking about the failure modes: the error that gets swallowed, the input that's trusted, the call with no timeout, the write that races. The kind of thing that passes every happy-path test and then pages you at 3am.
 
-The failure mode of any lint is noise — "could be more robust" is infinite, and every real service has *some* rough edge. So the discipline is the same as the frontend audit: **scope first, verify each claim, defer the deep dives.** A finding you can't point at with a file:line and a concrete fix isn't a finding.
+The failure mode of any lint is noise, "could be more robust" is infinite, and every real service has *some* rough edge. So the discipline is the same as the frontend audit: **scope first, verify each claim, defer the deep dives.** A finding you can't point at with a file:line and a concrete fix isn't a finding.
 
 ## When to invoke
 
 Auto-invoke (don't wait to be asked):
 
-- Right after generating or editing a non-trivial piece of backend code — a route/controller, service, handler, background job, DB query, or migration.
-- In a PR/diff review of server-side changes — default the scope to the diff.
+- Right after generating or editing a non-trivial piece of backend code, a route/controller, service, handler, background job, DB query, or migration.
+- In a PR/diff review of server-side changes, default the scope to the diff.
 - After pasting backend code from another model or a template into the repo.
 - When the user says any of: "audit this backend / endpoint / service / query", "does this look generated / sloppy", "any obvious mistakes", "is my error handling / validation OK", "review the server code".
 
 Do not invoke for:
 
-- A **full security audit** (secrets sweep, dependency CVEs, OWASP) — that's `security-audit` / `security-review`. This lint *spots* a hardcoded secret or an unparameterized query and *hands off*; it doesn't replace the sweep.
-- A **full performance audit** (profiling, load testing) — that's `performance-audit`. This lint flags the N+1 shape; it doesn't measure.
-- **Over-engineering** specifically — that's `overengineering-audit` (this lint includes one speculative-complexity pattern and defers the rest).
+- A **full security audit** (secrets sweep, dependency CVEs, OWASP), that's `security-audit` / `security-review`. This lint *spots* a hardcoded secret or an unparameterized query and *hands off*; it doesn't replace the sweep.
+- A **full performance audit** (profiling, load testing), that's `performance-audit`. This lint flags the N+1 shape; it doesn't measure.
+- **Over-engineering** specifically, that's `overengineering-audit` (this lint includes one speculative-complexity pattern and defers the rest).
 - **Frontend output**: that is `repaint` review mode.
 - Subjective style / naming bikeshedding.
 
-## Scope — tighten before auditing
+## Scope, tighten before auditing
 
-This is the whole game. **Never sweep the entire repo unless explicitly asked** — every codebase has rough edges, and an unscoped audit drowns the real findings. State the chosen scope in one line, then audit.
+This is the whole game. **Never sweep the entire repo unless explicitly asked**, every codebase has rough edges, and an unscoped audit drowns the real findings. State the chosen scope in one line, then audit.
 
 | Option | Effect | Use when |
 | --- | --- | --- |
@@ -48,11 +48,11 @@ Default when no scope is given: **`--changed` if there's a diff, else ask for a 
 
 ### 1. Classify the surface
 
-What is this code? An HTTP/RPC handler, a service/domain module, a background job/consumer, a data-access layer, a migration, glue/config. The surface decides which patterns bite hardest — input-validation and status-code patterns dominate at the request boundary; transaction and constraint patterns dominate in the data layer; timeout and idempotency patterns dominate in consumers and integrations.
+What is this code? An HTTP/RPC handler, a service/domain module, a background job/consumer, a data-access layer, a migration, glue/config. The surface decides which patterns bite hardest, input-validation and status-code patterns dominate at the request boundary; transaction and constraint patterns dominate in the data layer; timeout and idempotency patterns dominate in consumers and integrations.
 
-### 2. Lint pass — sweep the catalogue
+### 2. Lint pass, sweep the catalogue
 
-Load [`references/backend-anti-patterns.md`](references/backend-anti-patterns.md) and check the code against each pattern. The catalogue is **language-agnostic** — it describes shapes, not regexes. Translate each detection heuristic to the stack in front of you before applying it.
+Load [`references/backend-anti-patterns.md`](references/backend-anti-patterns.md) and check the code against each pattern. The catalogue is **language-agnostic**, it describes shapes, not regexes. Translate each detection heuristic to the stack in front of you before applying it.
 
 Summary (full detail, fixes, and hand-offs are in the catalogue):
 
@@ -87,10 +87,10 @@ Summary (full detail, fixes, and hand-offs are in the catalogue):
 
 The lint's one job is to be *trusted*, which means no false positives you didn't check. For each candidate finding, confirm the claim against the code before writing it down:
 
-- "Swallowed error" — read the catch body; if it genuinely handles or rethrows, drop it.
-- "Dead/duplicate path" — trace what the entrypoint actually wires; "looks unused" is not evidence (grep the callers/registration).
-- "N+1" — confirm the query is really inside the loop and not batched by the ORM.
-- "No timeout" — check there isn't a client-level or middleware timeout already.
+- "Swallowed error", read the catch body; if it genuinely handles or rethrows, drop it.
+- "Dead/duplicate path", trace what the entrypoint actually wires; "looks unused" is not evidence (grep the callers/registration).
+- "N+1", confirm the query is really inside the loop and not batched by the ORM.
+- "No timeout", check there isn't a client-level or middleware timeout already.
 
 "Feels fragile" is not a finding. A finding has a `file:line`, the specific pattern, and a concrete fix.
 
@@ -100,19 +100,19 @@ Lead with a one-line verdict, then severity-ranked findings, then a short list o
 
 ```
 ═══════════════════════════════════════════════
-backend-slop-audit — <scope>
+backend-slop-audit, <scope>
 ═══════════════════════════════════════════════
 Surface: <handler | service | job | data-access | migration | config>
 Verdict: <PASS | WARN | FAIL>
   • PASS: 0 critical, ≤ 2 minor
-  • WARN: 0 critical, 1–3 major or > 2 minor
+  • WARN: 0 critical, 1-3 major or > 2 minor
   • FAIL: ≥ 1 critical OR > 3 major
 
 Findings: <N>
 
 ──── CRITICAL ────
 [#3] Trusting input at a boundary
-  src/orders/createOrder.ts:21 — req.body.items spread into the DB insert unchecked
+  src/orders/createOrder.ts:21, req.body.items spread into the DB insert unchecked
   Diagnosis: no schema/guard between the request and the write; a malformed or
     hostile body reaches persistence. Happy path only.
   Fix: validate the body against a schema at the handler entry; insert the
@@ -122,16 +122,16 @@ Findings: <N>
 
 ──── MAJOR ────
 [#14] N+1 query
-  src/orders/list.ts:38 — `for (const o of orders) await db.user.find(o.userId)`
+  src/orders/list.ts:38, `for (const o of orders) await db.user.find(o.userId)`
   Diagnosis: 1 + N round-trips; fine at 10 orders, falls over at 10k.
-  Fix: batch — one `where userId in (...)` query, or a join/dataloader.
+  Fix: batch, one `where userId in (...)` query, or a join/dataloader.
   Confidence: high (await on db.user.find inside the for at :38).
   Defer: if list latency is the real concern → /performance-audit.
 
 ──── PASS NOTES ────
-✓ #4 Timeouts — external calls wrapped in AbortSignal.timeout, good
-✓ #19 Parameterized queries — ORM safe API throughout, no string-built SQL
-✓ #6 Resource handling — pooled client, no manual open/close
+✓ #4 Timeouts, external calls wrapped in AbortSignal.timeout, good
+✓ #19 Parameterized queries, ORM safe API throughout, no string-built SQL
+✓ #6 Resource handling, pooled client, no manual open/close
 … (abbreviated)
 ═══════════════════════════════════════════════
 
@@ -141,17 +141,17 @@ Hand-offs: /security-review (1), /performance-audit (1).
 
 ### 5. Apply fixes (only when authorized)
 
-Default: produce the verdict and **stop**. This skill is read-only — it audits and proposes.
+Default: produce the verdict and **stop**. This skill is read-only, it audits and proposes.
 
-When the user says "apply" / "fix", apply the concrete fixes inline (the small, mechanical ones — add the guard, the timeout, the `finally`), and **route the rest**: a finding that says "validate this input properly" or "make this query safe" is real work that belongs to `/refactor` or the named specialist skill, not a one-line patch. After applying, re-audit to confirm no critical remains.
+When the user says "apply" / "fix", apply the concrete fixes inline (the small, mechanical ones, add the guard, the timeout, the `finally`), and **route the rest**: a finding that says "validate this input properly" or "make this query safe" is real work that belongs to `/refactor` or the named specialist skill, not a one-line patch. After applying, re-audit to confirm no critical remains.
 
-## Calibration — avoid false positives
+## Calibration, avoid false positives
 
 The lint has known soft spots; downgrade or skip when:
 
-- **Defensive code on external input is correct, not slop.** Validation, a fallback with a logged reason, a try/catch that genuinely recovers — these are the *fix*, not the finding. Only flag when the handling hides the failure (#1/#8).
-- **The project decided.** If an ADR/decision record says idempotency is out of scope (#13), or a cache is deliberate (#17), or `SELECT *` is fine for a tiny fixed table (#11/#16) — respect it. Check for a decision before flagging a deliberate trade-off.
-- **Framework-mandated structure.** DI containers, repository layers, middleware the stack expects — not over-abstraction.
+- **Defensive code on external input is correct, not slop.** Validation, a fallback with a logged reason, a try/catch that genuinely recovers, these are the *fix*, not the finding. Only flag when the handling hides the failure (#1/#8).
+- **The project decided.** If an ADR/decision record says idempotency is out of scope (#13), or a cache is deliberate (#17), or `SELECT *` is fine for a tiny fixed table (#11/#16), respect it. Check for a decision before flagging a deliberate trade-off.
+- **Framework-mandated structure.** DI containers, repository layers, middleware the stack expects, not over-abstraction.
 - **Tests.** Duplication and shortcuts in test code are usually fine; audit the code under test, not the test scaffolding.
 - **A `catch` that rethrows or handles specifically** is not a swallowed error. Read the body.
 - **A single `console.log`** left in throwaway/scripts is minor-at-most; only flag print-as-logging on real request paths (#23).
@@ -159,17 +159,17 @@ The lint has known soft spots; downgrade or skip when:
 ## Stop / negative rules
 
 - **Scope first.** Refuse a whole-repo sweep unless explicitly asked; default to `--changed`.
-- **Verify each claim** against the code before reporting — grep the caller count, read the catch body, trace the wiring. Never fabricate a "swallowed error" or "dead path" you didn't confirm.
+- **Verify each claim** against the code before reporting, grep the caller count, read the catch body, trace the wiring. Never fabricate a "swallowed error" or "dead path" you didn't confirm.
 - **Read-only.** Propose; don't edit unless told to. Route accepted findings to `/refactor` or the specialist.
-- **Defer, don't duplicate.** This lint *spots* a vulnerability or a hotspot and hands it to `security-review`/`performance-audit`. It is not a substitute for them — say so in the hand-off rather than pretending to have done the deep analysis.
+- **Defer, don't duplicate.** This lint *spots* a vulnerability or a hotspot and hands it to `security-review`/`performance-audit`. It is not a substitute for them, say so in the hand-off rather than pretending to have done the deep analysis.
 - **One finding per smell, not per line.** Cluster repeats (five swallowed catches in one file = one finding with five locations).
 
 ## Related
 
 - `repaint` review mode: the frontend twin (visual anti-patterns).
-- `silent-failure-hunter` (agent) — the deep dive for #1/#8.
-- `security-review` / `security-audit` — for #3 (when input reaches a query), #12, #19, #22.
-- `performance-audit` — for #11, #14, #16, #17, #18.
-- `overengineering-audit` — for #17 and speculative complexity generally.
-- `error-handling-audit` — adjacent, broader error-handling review.
-- `/refactor` — apply an accepted fix.
+- `silent-failure-hunter` (agent), the deep dive for #1/#8.
+- `security-review` / `security-audit`, for #3 (when input reaches a query), #12, #19, #22.
+- `performance-audit`, for #11, #14, #16, #17, #18.
+- `overengineering-audit`, for #17 and speculative complexity generally.
+- `error-handling-audit`, adjacent, broader error-handling review.
+- `/refactor`, apply an accepted fix.

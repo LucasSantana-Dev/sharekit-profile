@@ -37,32 +37,32 @@ PARTIAL semantics per phase): 0 Pre-flight, 1 Discover, 2 Rank, 2.5 Critic, 3 Re
 4 Remediation, 5 Snapshot.
 
 ### Phase 0: Pre-flight
-Confirm a git repo (else abort: `Pre-flight: (failed: not a git repo)`), check External HD / RAG
+Confirm a git repo (else abort: `Pre-flight: (failed: not a git repo)`), check external disk / RAG
 availability, and apply the skip-if-fresh gate (`audit_freshness_days`, see
 `references/config-schema.md`). Abort and skip rules: `references/stop-conditions.md`.
 
 ### Phase 1: Discover (parallel audit dispatch, always)
 Invoke in parallel via Agent tool or sequential Skill calls:
-- `test-health` — suite proportionality, coverage, runtime
-- `config-drift-detect` — gate compatibility
-- `hook-effectiveness` — hooks fire/exit/latency stats
-- `performance-audit` or `performance-test` — runtime perf
-- `security-audit` — secrets, deps, OWASP
-- `mcp-audit` — MCP server usage
-- `plugin-audit` — plugin enabled-vs-used
-- `socket-audit` — supply chain (npm only)
-- `forge-audit` — if Forge ecosystem repo
-- `scripts/check-harness-manifest.sh` — verifies `.harness/manifest.json` sha256 fingerprints match tracked files and MCP policy invariants hold (`defaultDeny=true`, non-empty `dangerousPatterns` + `approvedServers`). Run from repo root when `.harness/` exists; non-zero exit is a CRITICAL finding.
-- `skills/catalog-gardener` — detects dead links, stale artifacts, oversize skills (>8KB body, >150 lines), orphan skills, and frontmatter completeness issues. Outputs severity-ranked report with remediation hints. Run as part of Phase 1 parallel audit dispatch.
+- `test-health`, suite proportionality, coverage, runtime
+- `config-drift-detect`, gate compatibility
+- `hook-effectiveness`, hooks fire/exit/latency stats
+- `performance-audit` or `performance-test`, runtime perf
+- `security-audit`, secrets, deps, OWASP
+- `mcp-audit`, MCP server usage
+- `plugin-audit`, plugin enabled-vs-used
+- `socket-audit`, supply chain (npm only)
+- `forge-audit`, if Forge ecosystem repo
+- `scripts/check-harness-manifest.sh`, verifies `.harness/manifest.json` sha256 fingerprints match tracked files and MCP policy invariants hold (`defaultDeny=true`, non-empty `dangerousPatterns` + `approvedServers`). Run from repo root when `.harness/` exists; non-zero exit is a CRITICAL finding.
+- `skills/catalog-gardener`, detects dead links, stale artifacts, oversize skills (>8KB body, >150 lines), orphan skills, and frontmatter completeness issues. Outputs severity-ranked report with remediation hints. Run as part of Phase 1 parallel audit dispatch.
 
 Each returns a structured verdict + findings.
 
 ### Phase 2: Rank (reconcile by severity)
 Aggregate all findings into one ranked list:
-- CRITICAL — blocks merge / release / production safety
-- HIGH — degrades workflow significantly
-- MEDIUM — measurable but not blocking
-- INFO — track but no action
+- CRITICAL, blocks merge / release / production safety
+- HIGH, degrades workflow significantly
+- MEDIUM, measurable but not blocking
+- INFO, track but no action
 
 Cross-reference: a HIGH from `config-drift` that explains a HIGH from `test-health`
 is reported as one root cause, not two findings.
@@ -112,7 +112,7 @@ so trends are visible across audits. Update MEMORY.md index.
 Single report. The closing block is one line per phase, in this exact order
 (per-termination variants in `references/stop-conditions.md`):
 ```
-AUDIT DEEP — <repo> — <date>
+AUDIT DEEP, <repo>, <date>
 
 Overall health:  <SCORE/100> <STATUS>
 
@@ -142,7 +142,7 @@ Rank:                  <N findings ranked | (skipped: no findings)>
 Critic:                <confidence summary | (skipped: ...)>
 Recall:                <CRITICAL/HIGH/MEDIUM reconciled against memory | (blocked: ...)>
 Remediation:           <plan from AUTO_FIX findings | (skipped: ...)>
-Snapshot:              <path to handoff/audit report | (none — task ongoing)>
+Snapshot:              <path to handoff/audit report | (none, task ongoing)>
 Open watch:            <future obligation | (none)>
 ```
 

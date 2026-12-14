@@ -33,9 +33,9 @@ collects every signal and outputs one verdict.
 
 ## Do Not Use When
 
-- The PR is still WIP and you know it isn't done — use `merge-confidently` later
+- The PR is still WIP and you know it isn't done, use `merge-confidently` later
 - Only one signal matters (e.g., just need CI status): use `gh-fix-ci` directly (report-only mode)
-- The work is on a branch with no PR yet — use `pr-flow` to create one first
+- The work is on a branch with no PR yet, use `pr-flow` to create one first
 
 ## Inputs / Prereqs
 
@@ -208,7 +208,7 @@ For each found reviewer:
 gh pr view "$PR" --json additions,deletions,changedFiles
 ```
 - <300 LOC, <10 files → `PASS`
-- 300–1000 LOC or 10–25 files → `WARN` ("large — verify scope")
+- 300-1000 LOC or 10-25 files → `WARN` ("large, verify scope")
 - >1000 LOC or >25 files → `FAIL` in `--strict` mode, `WARN` otherwise
 
 #### Signal 8: Branch age
@@ -220,7 +220,7 @@ Last update >7 days ago → `WARN` ("stale; rebase + re-verify before merge").
 #### Signal 9: Card/issue fidelity
 
 "Does this PR know which card it closes, and is that card's state still consistent with
-what's actually being merged?" — added 2026-07-25 (Phase 3, card/prototype-fidelity debate).
+what's actually being merged?", added 2026-07-25 (Phase 3, card/prototype-fidelity debate).
 Catches the same class of drift as <project-b>'s board-hygiene bug: a card claims one state,
 the repo says another.
 
@@ -229,16 +229,16 @@ gh pr view "$PR" --json body,closingIssuesReferences -q '{body: .body, linked: [
 ```
 
 - No `closingIssuesReferences` AND PR body has no `Closes #`/`Fixes #`/`Resolves #` pattern
-  → `SKIP` ("no linked card — untracked PRs are a normal pattern on this developer's repos,
+  → `SKIP` ("no linked card, untracked PRs are a normal pattern on this developer's repos,
   not a defect; don't WARN small/solo/dep-bump/typo PRs that never had a card to begin with")
 - Linked issue found but already `CLOSED` independent of this PR (check
-  `gh issue view <N> --json state,closedAt` — closed before this PR's `mergeStateStatus`
-  went clean) → `WARN` ("linked issue #N already closed by something else — verify this PR
+  `gh issue view <N> --json state,closedAt`, closed before this PR's `mergeStateStatus`
+  went clean) → `WARN` ("linked issue #N already closed by something else, verify this PR
   still matches its current state before merging, board-hygiene drift risk")
 - Linked issue found and `OPEN` → `PASS`
 - Repo doesn't use issues for this workflow (no issues enabled) → `SKIP`
 
-This signal only checks PR-to-card *linkage and state consistency* — it does not check
+This signal only checks PR-to-card *linkage and state consistency*, it does not check
 whether the diff matches the card's described scope (over/under-building). That's
 `overengineering-auditor`'s job (its `abstraction`/`generalization` categories cover
 over-scoped commits); route there for scope-content review, not here.
@@ -251,16 +251,16 @@ Aggregate the signals:
 
 | Condition | Verdict |
 |---|---|
-| Any `FAIL` | **FIX** — list the failing signals; do not merge |
-| Any `WARN` (no FAIL) | **WAIT** — list warnings; merge possible but explain why first |
-| All `PASS` or `SKIP` | **MERGE** — ready |
+| Any `FAIL` | **FIX**, list the failing signals; do not merge |
+| Any `WARN` (no FAIL) | **WAIT**, list warnings; merge possible but explain why first |
+| All `PASS` or `SKIP` | **MERGE**, ready |
 
 In `--strict` mode, any `WARN` becomes `FAIL`.
 
 ### 4. Output the report
 
 ```
-PR #1234 — <title>
+PR #1234, <title>
 Branch: feature/x → main  |  Author: @lucas  |  Updated: 2h ago
 
 SIGNALS
@@ -305,7 +305,7 @@ Suggested next action:
 - One-page verdict (MERGE / WAIT / FIX)
 - Per-signal status with actionable detail
 - Suggested next skill or `gh` command to advance
-- Does not actually merge — that remains an explicit user action
+- Does not actually merge, that remains an explicit user action
 
 ## Failure / Stop Conditions
 

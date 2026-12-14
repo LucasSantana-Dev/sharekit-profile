@@ -124,5 +124,5 @@ Examples:
 
 ## References
 
-- `references/secure-coding.md` — language-specific remediation patterns (SQL, command execution, XSS, etc.)
-- `references/best-practices.md` — infrastructure and web security patterns
+- `references/secure-coding.md`, language-specific remediation patterns (SQL, command execution, XSS, etc.)
+- `references/best-practices.md`, infrastructure and web security patterns

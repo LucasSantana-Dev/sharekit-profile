@@ -2,7 +2,7 @@
 name: test-driven-development
 aliases: [tdd]
 description: Use when implementing any feature or bugfix, before writing implementation
-  code. Also invoked via /tdd (alias archived — this is the canonical skill).
+  code. Also invoked via /tdd (alias archived, this is the canonical skill).
 metadata:
   owner: global-agents
   tier: contextual

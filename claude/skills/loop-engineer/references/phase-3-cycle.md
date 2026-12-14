@@ -1,10 +1,10 @@
-# Phase 3 — 5-Stage Cycle Design
+# Phase 3, 5-Stage Cycle Design
 
-Map the five stages to THIS task. Each entry must be concrete — not "Execute = do the task" but "Execute = run `npm test` and capture stdout/stderr". Generic descriptions are not acceptable.
+Map the five stages to THIS task. Each entry must be concrete, not "Execute = do the task" but "Execute = run `npm test` and capture stdout/stderr". Generic descriptions are not acceptable.
 
 ## Cycle table template
 
-| Stage | This loop — concrete action |
+| Stage | This loop, concrete action |
 |-------|-----------------------------|
 | Discover | ___ |
 | Plan | ___ |
@@ -29,7 +29,7 @@ Plan: <concrete action>
   ↓
 Execute: <concrete action>
   ↓
-Verify: <pass/fail check — be specific>
+Verify: <pass/fail check, be specific>
   ↓ fail
 Iterate: <how it fixes and loops back>
   ↓ pass (or escalate after N failures)

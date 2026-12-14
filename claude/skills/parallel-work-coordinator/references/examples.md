@@ -30,14 +30,14 @@ Next: Review each finding; prioritize fixes
 
 ## Example 2: Batch file translation
 
-**User request:** "Translate these 3 file groups (1–50, 51–100, 101–150) from English to PT-BR."
+**User request:** "Translate these 3 file groups (1-50, 51-100, 101-150) from English to PT-BR."
 
 **Phase 1:** 3 independent units (file groups don't depend on each other).
 
 **Phase 2:**
-- Unit 1: Files 1–50 → no worktree (files are not in a shared git repo being edited; plain filesystem work)
-- Unit 2: Files 51–100 → no worktree
-- Unit 3: Files 101–150 → no worktree
+- Unit 1: Files 1-50 → no worktree (files are not in a shared git repo being edited; plain filesystem work)
+- Unit 2: Files 51-100 → no worktree
+- Unit 3: Files 101-150 → no worktree
 
 **Phase 3:** Dispatch 3 translation agents.
 

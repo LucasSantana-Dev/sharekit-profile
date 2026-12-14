@@ -2,7 +2,7 @@
 
 Output file: `~/.claude/handoffs/<project>/latest.md`
 
-Use this exact structure. Fill each section with 1–3 sentences of specifics.
+Use this exact structure. Fill each section with 1-3 sentences of specifics.
 
 ---
 
@@ -29,9 +29,9 @@ File paths touched (with line ranges for key edits, no full file dumps).
 
 Example:
 ```
-- src/middleware/jwt-refresh.ts (NEW, 1–85)
-- src/routes/auth.ts (modified POST /auth/login, 42–67)
-- tests/auth.integration.test.ts (added test case for 401 → 200 flow, 120–150)
+- src/middleware/jwt-refresh.ts (NEW, 1-85)
+- src/routes/auth.ts (modified POST /auth/login, 42-67)
+- tests/auth.integration.test.ts (added test case for 401 → 200 flow, 120-150)
 ```
 
 ## What Was Verified
@@ -48,7 +48,7 @@ Example:
 
 ## What Remains
 
-Next 2–3 steps, in order. Be concrete.
+Next 2-3 steps, in order. Be concrete.
 
 Example:
 ```
@@ -99,15 +99,15 @@ PR: https://github.com/yourorg/myapp/pull/1234
 Latest commit: abc1234def567 (Add JWT refresh middleware)
 ADR: ADR-0015 Sessionless Auth Design
 Memory: https://vault.your-knowledge-brain.com/adr-0015
-Diagnostic: Ran `npm run test:health` on 2026-06-22 — all gates green
+Diagnostic: Ran `npm run test:health` on 2026-06-22, all gates green
 ```
 
 ---
 
 ## Anti-patterns to avoid
 
-- ❌ "Fixed auth stuff" — no specifics; receiver has to rediscover
-- ❌ Whole `package.json` or `.env.example` dumped — link to file + line range instead
-- ❌ "Will do next steps when I have time" — you own the next action; be specific and testable
-- ❌ Vague gates: "waiting for review" — add the PR URL and approval condition
-- ❌ Packets >2000 words — break into sub-packets or reference external ADRs
+- ❌ "Fixed auth stuff", no specifics; receiver has to rediscover
+- ❌ Whole `package.json` or `.env.example` dumped, link to file + line range instead
+- ❌ "Will do next steps when I have time", you own the next action; be specific and testable
+- ❌ Vague gates: "waiting for review", add the PR URL and approval condition
+- ❌ Packets >2000 words, break into sub-packets or reference external ADRs

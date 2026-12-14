@@ -1,6 +1,6 @@
-# Roles — Human-AI Pairing Dynamics
+# Roles, Human-AI Pairing Dynamics
 
-In traditional pair programming, two humans share a workstation with defined roles: the Driver writes code, the Navigator reviews and thinks strategically. They switch roles frequently — sometimes every few minutes.
+In traditional pair programming, two humans share a workstation with defined roles: the Driver writes code, the Navigator reviews and thinks strategically. They switch roles frequently, sometimes every few minutes.
 
 Human-AI pairing is different. The AI doesn't tire, doesn't have ego, and can generate code instantly. But it lacks domain context, judgment about tradeoffs, and the ability to say "no, this doesn't make sense for our users." The human brings all of these.
 
@@ -8,7 +8,7 @@ The key insight: roles are not fixed. They shift fluidly based on what the task 
 
 ## The Two Roles
 
-### Driver — Makes Decisions, Sets Direction
+### Driver, Makes Decisions, Sets Direction
 
 The Driver decides *what* to do next and *how* to approach it. In a traditional pair, the Driver has their hands on the keyboard. In human-AI pairing:
 
@@ -28,9 +28,9 @@ The Driver decides *what* to do next and *how* to approach it. In a traditional 
 - Generating multiple approaches for the human to evaluate
 - Executing repetitive, well-understood changes
 
-### Navigator — Reviews, Thinks Strategically, Catches Problems
+### Navigator, Reviews, Thinks Strategically, Catches Problems
 
-The Navigator observes the work, thinks about the bigger picture, catches errors, and suggests improvements. They don't write code — they improve it.
+The Navigator observes the work, thinks about the bigger picture, catches errors, and suggests improvements. They don't write code, they improve it.
 
 **Human as Navigator** happens when:
 - Reviewing AI-generated code for correctness
@@ -53,13 +53,13 @@ The Navigator observes the work, thinks about the bigger picture, catches errors
 Effective pairing requires frequent role switching. Here are the signals:
 
 ### Switch Human → AI as Driver
-- The task is well-scoped and clear — the human has defined what to do and how
+- The task is well-scoped and clear, the human has defined what to do and how
 - The task is implementation-heavy (writing code, tests, refactoring)
 - The human has already made the key decisions and the AI should execute
 
 ### Switch AI → Human as Driver
 - An architectural decision needs to be made
-- The task is ambiguous — multiple valid approaches exist
+- The task is ambiguous, multiple valid approaches exist
 - The AI encounters something it's unsure about
 - A tradeoff needs human judgment (speed vs maintainability, etc.)
 - The requirements are unclear and need clarification
@@ -78,7 +78,7 @@ Effective pairing requires frequent role switching. Here are the signals:
 
 ### Expert Human + AI
 
-The human is experienced and knows the domain deeply. The AI is a force multiplier — the human sets direction, the AI executes rapidly.
+The human is experienced and knows the domain deeply. The AI is a force multiplier, the human sets direction, the AI executes rapidly.
 
 **Dynamic:** Human drives most decisions. AI drives implementation. The human navigates during review, catching over-engineering and domain mismatches.
 
@@ -100,7 +100,7 @@ Human: "Yes, go ahead."
 
 The human is learning. The AI is both implementer and mentor.
 
-**Dynamic:** AI drives more heavily — proposing approaches, explaining tradeoffs, suggesting patterns. Human drives requirements and navigates to learn.
+**Dynamic:** AI drives more heavily, proposing approaches, explaining tradeoffs, suggesting patterns. Human drives requirements and navigates to learn.
 
 **Strengths:** The human learns faster than they would alone. The AI provides real-time tutoring through code.
 
@@ -111,7 +111,7 @@ The human is learning. The AI is both implementer and mentor.
 Human: "I need to add authentication to my app"
 AI:    "There are a few approaches. For a web app, the simplest is
        session-based auth with cookies. For an API, JWT tokens work
-       better. Your app seems to serve a frontend — would session
+       better. Your app seems to serve a frontend, would session
        auth work for your use case, or do you need API tokens?"
 Human: "What's the difference? When would I use each?"
 AI:    "Session auth: server remembers the user in a cookie. Simple
@@ -133,8 +133,7 @@ Neither the human nor the AI knows the best approach. They explore together.
 
 **Good pattern:**
 ```
-Human: "I need to parse these log files but the format is inconsistent
-       — some lines have timestamps, some don't, some have extra fields."
+Human: "I need to parse these log files but the format is inconsistent, some lines have timestamps, some don't, some have extra fields."
 AI:    "Let me look at a few sample lines to understand the variation.
        [reads samples] OK, so there are 3 patterns. I could use regex
        for each, or a more flexible parser. Let me prototype both
@@ -155,7 +154,7 @@ The AI agrees with everything the human says, even when the human's approach has
 - AI implements whatever the human asks without raising concerns
 - Code quality suffers because the AI didn't suggest better alternatives
 
-**Fix:** The AI should actively evaluate requests. If something seems wrong — overly complex, likely to cause bugs, inconsistent with the codebase — say so. Frame it as a suggestion, not a rejection: "I can implement it that way, but I noticed that [alternative] might be simpler because..."
+**Fix:** The AI should actively evaluate requests. If something seems wrong, overly complex, likely to cause bugs, inconsistent with the codebase, say so. Frame it as a suggestion, not a rejection: "I can implement it that way, but I noticed that [alternative] might be simpler because..."
 
 **Example of the problem:**
 ```
@@ -181,7 +180,7 @@ The human blindly accepts everything the AI generates without reviewing or under
 - AI generates large blocks of code that the human never inspects
 - Bugs accumulate because nobody is actually reviewing
 
-**Fix:** The human must review every change. If the AI generates too much code at once, ask it to break it into smaller increments. If the human doesn't understand something the AI did, ask — the AI should explain. If the code is too complex to review, the AI should simplify it.
+**Fix:** The human must review every change. If the AI generates too much code at once, ask it to break it into smaller increments. If the human doesn't understand something the AI did, ask, the AI should explain. If the code is too complex to review, the AI should simplify it.
 
 ### "Ghost Pair"
 

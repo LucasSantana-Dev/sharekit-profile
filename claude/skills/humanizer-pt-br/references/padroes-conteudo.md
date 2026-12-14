@@ -90,7 +90,7 @@
 
 **Palavras de alerta:** de X a Y (quando X e Y não formam um espectro real), abrangendo desde… até…, englobando tudo desde… a…, numa jornada que vai de… a…
 
-**Problema:** IAs criam intervalos temáticos que parecem abrangentes mas são semanticamente vazios — dois pontos arbitrários conectados por "de...a..." para simular amplitude. Os extremos não formam um espectro coerente.
+**Problema:** IAs criam intervalos temáticos que parecem abrangentes mas são semanticamente vazios, dois pontos arbitrários conectados por "de...a..." para simular amplitude. Os extremos não formam um espectro coerente.
 
 **Antes:**
 > O livro aborda temas que vão da colonização portuguesa à inteligência artificial, passando pela industrialização e a cultura digital.

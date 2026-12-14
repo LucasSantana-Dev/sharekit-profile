@@ -55,7 +55,7 @@ case "$cmd" in
     [[ -f "$TEMPLATE" ]] || { echo "install: template not found: $TEMPLATE" >&2; exit 1; }
     mkdir -p "$(dirname "$PLIST_DEST")"
     # Expand placeholders. Use python for cross-version sed safety on paths
-    # with spaces (the project lives under /Volumes/External HD/...).
+    # with spaces (the project lives under ${DEV_ROOT:-$HOME/dev}/...).
     python3 - "$TEMPLATE" "$PLIST_DEST" "$HOME" "$project_root" <<'PY'
 import sys
 src, dst, home, root = sys.argv[1:5]

@@ -1,4 +1,4 @@
-# Phase 6 — Handoff and Reconciliation Template
+# Phase 6, Handoff and Reconciliation Template
 
 1. List all 6 output files with their paths
 2. Show the user exactly how to invoke the loop
@@ -9,7 +9,7 @@
 Write a reconciliation block template that the loop outputs on every run:
 
 ```
-LOOP RUN — <loop-name> @ <timestamp>
+LOOP RUN, <loop-name> @ <timestamp>
   Trigger:      <what started this run>
   Goal:         <one-line goal>
   Cycle:        <N iterations run>

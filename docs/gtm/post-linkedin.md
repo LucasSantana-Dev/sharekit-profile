@@ -9,7 +9,7 @@ accountability answer. No emoji, no thread format, one clean post.
 Most teams adopting AI coding agents get stuck on one question that isn't
 about the AI at all: **who's responsible when it does something wrong?**
 
-Not "will it break something" — every team assumes it eventually will. The
+Not "will it break something", every team assumes it eventually will. The
 real blocker is that nobody can answer who gets paged, who debugs it, or who
 approved it being able to do that in the first place.
 
@@ -30,7 +30,7 @@ you install on top of whatever agent workflow your team already runs.
 If your team has an AI agent workflow and no good answer to "who owns this
 when it goes wrong," that's exactly the gap this closes.
 
-`npx @lucassantana/sharekit install <your-repo>` — or reply/DM, happy to walk
+`npx @lucassantana/sharekit install <your-repo>`, or reply/DM, happy to walk
 through the eval gate live.
 
 [link]

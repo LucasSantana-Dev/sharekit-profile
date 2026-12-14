@@ -120,7 +120,7 @@ level: 4
     Format each entry as:
     ```
     ## [Plan Name] - [Date]
-    - [ ] [Question or decision needed] — [Why it matters]
+    - [ ] [Question or decision needed], [Why it matters]
     ```
 
     This ensures all open questions across plans and analyses are tracked in one location rather than scattered across multiple files. Append to the file if it already exists.

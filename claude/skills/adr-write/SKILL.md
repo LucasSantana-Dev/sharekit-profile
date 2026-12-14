@@ -58,15 +58,14 @@ Decide the fidelity before writing anything:
 
 - The decision is afternoon-reversible: no record at all, not even a log line
 - The decision is obvious from the code (e.g., used the standard library function)
-- The decision is captured in an existing PR description, design doc, or skill — link
+- The decision is captured in an existing PR description, design doc, or skill, link
   to it instead of duplicating
 - The work is throwaway (spike, prototype, experiment that won't ship)
 
 ## Inputs / Prereqs
 
 - Active repo with write access
-- A clear statement of what was decided (you, the operator, must already know this —
-  the skill records, it does not decide)
+- A clear statement of what was decided (you, the operator, must already know this, the skill records, it does not decide)
 - Optional `<short title>` arg; otherwise the skill will ask
 
 ---
@@ -121,12 +120,12 @@ imperative Y-statement, and a one-line why (plus re-open trigger for DEFERRED).
 For a full ADR, if the user did not provide all of these in the prompt, ask once
 (one combined question, not one at a time):
 
-- **Title** — short, imperative ("Use Drizzle instead of Prisma")
-- **Context** — what situation forced this decision (1–3 sentences)
-- **Decision** — what was decided (1–2 sentences, declarative)
-- **Alternatives considered** — at least one, with one-line reason rejected
-- **Consequences** — what changes because of this (positive and negative)
-- **Revisit when** — concrete trigger that would re-open this decision
+- **Title**, short, imperative ("Use Drizzle instead of Prisma")
+- **Context**, what situation forced this decision (1-3 sentences)
+- **Decision**, what was decided (1-2 sentences, declarative)
+- **Alternatives considered**, at least one, with one-line reason rejected
+- **Consequences**, what changes because of this (positive and negative)
+- **Revisit when**, concrete trigger that would re-open this decision
 
 If the user gave a free-form statement, extract these fields from it; only ask for
 fields that are genuinely missing. Do not interrogate them with one question per field.
@@ -180,20 +179,20 @@ Write this template (one per ADR, no skipped sections):
 
 ## Context
 
-<1–3 sentences. What problem or pressure forced a choice. Include any constraints
-the reader needs to know — performance budget, team size, deadline, vendor lock-in
+<1-3 sentences. What problem or pressure forced a choice. Include any constraints
+the reader needs to know, performance budget, team size, deadline, vendor lock-in
 risk, prior art in the codebase.>
 
 ## Decision
 
-<1–2 sentences, declarative. "We will use X to do Y." Specific enough that someone
+<1-2 sentences, declarative. "We will use X to do Y." Specific enough that someone
 unfamiliar with the project can act on it.>
 
 ## Alternatives considered
 
-- **<Alternative A>** — <one-line reason rejected>
-- **<Alternative B>** — <one-line reason rejected>
-- (At least one alternative; preferably 2–3.)
+- **<Alternative A>**, <one-line reason rejected>
+- **<Alternative B>**, <one-line reason rejected>
+- (At least one alternative; preferably 2-3.)
 
 ## Consequences
 
@@ -208,8 +207,8 @@ unfamiliar with the project can act on it.>
 
 ## Revisit when
 
-- <Concrete trigger 1 — e.g., "Drizzle drops support for PostgreSQL JSON ops">
-- <Concrete trigger 2 — e.g., "Team grows past 8 backend devs and migration friction
+- <Concrete trigger 1, e.g., "Drizzle drops support for PostgreSQL JSON ops">
+- <Concrete trigger 2, e.g., "Team grows past 8 backend devs and migration friction
   becomes the bottleneck">
 - (Without a revisit trigger, the ADR becomes permanent law it shouldn't be.)
 
@@ -261,7 +260,7 @@ git diff --quiet -- DECISIONS.md 2>/dev/null && DECISIONS_CLEAN=1
 [ -n "$WROTE_DECISIONS" ] && [ -n "$DECISIONS_CLEAN" ] && git add DECISIONS.md
 ```
 
-Do not auto-commit. The record usually accompanies the change it documents — let the
+Do not auto-commit. The record usually accompanies the change it documents, let the
 user include both in the same commit.
 
 ```

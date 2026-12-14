@@ -1,4 +1,4 @@
-# Reddit — r/ClaudeAI (Day 2 script)
+# Reddit, r/ClaudeAI (Day 2 script)
 
 Self-promo-friendly flair. Lead with the eval-gate demo, not the catalog. Reply
 to every comment within 12h (launch-week discipline, launch-plan.md § Day 5-7).
@@ -42,4 +42,4 @@ regression, or the MCP policy format. Repo: [link]
 - [ ] Cross-post to OpenCode Discord same day
 - [ ] Reply to every comment within 12h
 - [ ] Win signal: "how does the eval gate work" / "what does the constitution check"
-- [ ] Loss signal: "cool collection" / "nice skills" — if this dominates, positioning failed, don't iterate the product
+- [ ] Loss signal: "cool collection" / "nice skills", if this dominates, positioning failed, don't iterate the product

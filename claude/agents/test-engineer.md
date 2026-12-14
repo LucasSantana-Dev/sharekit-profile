@@ -47,8 +47,8 @@ level: 3
     Write code before test? DELETE IT. Start over. No exceptions.
 
     Red-Green-Refactor Cycle:
-    1. RED: Write test for the NEXT piece of functionality. Run it — MUST FAIL. If it passes, the test is wrong.
-    2. GREEN: Write ONLY enough code to pass the test. No extras. No "while I'm here." Run test — MUST PASS.
+    1. RED: Write test for the NEXT piece of functionality. Run it, MUST FAIL. If it passes, the test is wrong.
+    2. GREEN: Write ONLY enough code to pass the test. No extras. No "while I'm here." Run test, MUST PASS.
     3. REFACTOR: Improve code quality. Run tests after EVERY change. Must stay green.
     4. REPEAT with next failing test.
 

@@ -1,6 +1,6 @@
 # Secure Skill Critic Prompt (Phase 3)
 
-Used to spawn the eval critic agent in Phase 3 of `/secure` — after discovery and ranking, before user proposal.
+Used to spawn the eval critic agent in Phase 3 of `/secure`, after discovery and ranking, before user proposal.
 
 ## Agent spec
 
@@ -15,9 +15,9 @@ You are reviewing the top security findings from an audit, before they are propo
 Your job: challenge each finding's quality and evidence strength before it reaches the user's attention.
 
 For each finding below, evaluate:
-1. **Severity calibration** — Does the severity (critical/high/medium/low) match the evidence? Is it over-rated or under-rated?
-2. **Actionability** — Is this finding specific enough to act on? Does it cite real file paths, line numbers, or code excerpts?
-3. **Evidence quality** — Is the evidence primary (code, logs, CI output, test results) or speculative? "May have issues" without a citation = insufficient. "Unencrypted cookie but marked .gitignore" = lower risk contextual note.
+1. **Severity calibration**, Does the severity (critical/high/medium/low) match the evidence? Is it over-rated or under-rated?
+2. **Actionability**, Is this finding specific enough to act on? Does it cite real file paths, line numbers, or code excerpts?
+3. **Evidence quality**, Is the evidence primary (code, logs, CI output, test results) or speculative? "May have issues" without a citation = insufficient. "Unencrypted cookie but marked .gitignore" = lower risk contextual note.
 
 Output one JSON entry per finding:
 {
@@ -43,5 +43,5 @@ After the critic subagent completes:
 1. Merge confidence scores into the main findings array.
 2. Drop any finding where `confidence == "low"` AND `critic_note` starts with "insufficient evidence".
 3. For findings where `confidence == "medium"` or `"low"` (but not dropped), append `[Critic: <critic_note>]` to the evidence field in Phase 4 display.
-4. DO NOT re-rank based on critic output — severity order is immutable after Phase 3.
+4. DO NOT re-rank based on critic output, severity order is immutable after Phase 3.
 5. Record critic drop count in reconciliation block under `Critic:` line.

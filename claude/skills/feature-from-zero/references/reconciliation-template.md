@@ -3,7 +3,7 @@
 Output after all 8 phases complete:
 
 ```
-FEATURE FROM ZERO — <feature name>
+FEATURE FROM ZERO, <feature name>
 
 Phase 1 Decide:      ADR-NNNN <decision> ✅ DONE
 Phase 2 Plan:        <plan path, N phases, M files in scope> ✅ DONE
@@ -16,7 +16,7 @@ Phase 8 Captured:    memory + RAG indexed, handoff if session-ending ✅ DONE
 
 Total commits: N
 Total time: H hours wall-clock
-Snapshot:            <handoff path | (none — feature shipped and live)>
+Snapshot:            <handoff path | (none, feature shipped and live)>
 Open watch:          (none) | <e.g. "monitor feature metrics in production">
 ```
 

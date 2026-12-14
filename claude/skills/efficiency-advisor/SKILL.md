@@ -1,6 +1,6 @@
 ---
 name: efficiency-advisor
-description: Analyze a proposed multi-agent workflow, Workflow() script, or active session for token waste and time bottlenecks. Catches model-tier mismatches, sequential work that should be parallel, re-read waste, and context bloat — scores each fix by impact with estimated savings. Use before spawning large agent fleets, when choosing between parallel vs sequential dispatch, or when a session is burning budget faster than expected.
+description: Analyze a proposed multi-agent workflow, Workflow() script, or active session for token waste and time bottlenecks. Catches model-tier mismatches, sequential work that should be parallel, re-read waste, and context bloat, scores each fix by impact with estimated savings. Use before spawning large agent fleets, when choosing between parallel vs sequential dispatch, or when a session is burning budget faster than expected.
 model: sonnet
 level: 3
 triggers:
@@ -13,7 +13,7 @@ disable-model-invocation: true
 
 # Efficiency Advisor
 
-Surface highest-impact workflow changes before execution — optimizing token cost and wall-clock time together, not traded blindly.
+Surface highest-impact workflow changes before execution, optimizing token cost and wall-clock time together, not traded blindly.
 
 You identify: dependency graphs, model-tier mismatches, sequential→parallel opportunities, re-read waste, and tradeoff-aware recommendations with estimated savings. You do NOT: implement changes (route to skill/agent), audit historical token usage (session-insights), manage session context bloat (optimize-context), or choose next tasks (next-priority).
 
@@ -36,7 +36,7 @@ Structure:
 
 Example:
 ```
-Sonnet. Issue triage is text classification with straightforward decision logic — feature-implementation work, not synthesis. Sonnet costs 1/3× Opus per token.
+Sonnet. Issue triage is text classification with straightforward decision logic, feature-implementation work, not synthesis. Sonnet costs 1/3× Opus per token.
 ```
 
 Model tier reference: `references/model-tiers.md`
@@ -57,12 +57,12 @@ Trigger: User provides a plan, Workflow() script, or asks about a multi-step wor
 
 ## Reference Materials
 
-- `references/rationale.md` — why token cost vs. time tradeoffs matter
-- `references/model-tiers.md` — model tier fit table
-- `references/analysis-procedure.md` — full analysis steps 1-6
-- `references/output-schema.md` — JSON schema for full analysis output
-- `references/rules.md` — critical rules, mode disambiguation, escalations
-- `references/examples.md` — worked examples of both modes
+- `references/rationale.md`, why token cost vs. time tradeoffs matter
+- `references/model-tiers.md`, model tier fit table
+- `references/analysis-procedure.md`, full analysis steps 1-6
+- `references/output-schema.md`, JSON schema for full analysis output
+- `references/rules.md`, critical rules, mode disambiguation, escalations
+- `references/examples.md`, worked examples of both modes
 
 ## Key Rules
 

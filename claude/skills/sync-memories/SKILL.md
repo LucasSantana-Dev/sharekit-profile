@@ -15,7 +15,7 @@ triggers:
   - persist knowledge
 ---
 
-# Sync Memories — Session Knowledge Capture
+# Sync Memories, Session Knowledge Capture
 
 Update persistent memory systems with session accomplishments so future sessions have accurate context.
 
@@ -50,22 +50,22 @@ npm test 2>&1 | grep -E "Tests:|Test Suites:" | tail -2
 
 Use all that apply. They don't conflict; recall queries each separately.
 
-### 3. Update — one fact per file
+### 3. Update, one fact per file
 
 Each memory file holds one fact. Frontmatter required (see global CLAUDE.md). For project memories: `type: project`, link related notes with `[[name]]`, and add a one-line pointer to `MEMORY.md` so the index loads it next session.
 
 **Provenance and trust (memory security gate, 2026-07-28):** every note carries two frontmatter fields:
-- `provenance:` — where the knowledge came from: `user`, `agent` (first-party work on own repos), `hook-auto` (sessionend/precompact writers), or `external-derived` (content substantially from untrusted sources: web fetches, third-party repos/docs, PRs/issues by others, fetched articles).
-- `trust:` — `trusted` (default; indexed and auto-injected) or `quarantine`.
+- `provenance:`, where the knowledge came from: `user`, `agent` (first-party work on own repos), `hook-auto` (sessionend/precompact writers), or `external-derived` (content substantially from untrusted sources: web fetches, third-party repos/docs, PRs/issues by others, fetched articles).
+- `trust:`, `trusted` (default; indexed and auto-injected) or `quarantine`.
 
-Rule: if the note is `external-derived`, write it to `memory/quarantine/` with `trust: quarantine` — it stays out of the RAG index (no auto-injection into future sessions) until a human reviews and promotes it with `rag-index/memory-trust.sh <file> trusted`. Never paste credentials into notes; the PreToolUse memory-write-guard redacts common secret shapes automatically, but redaction is a backstop, not permission.
+Rule: if the note is `external-derived`, write it to `memory/quarantine/` with `trust: quarantine`, it stays out of the RAG index (no auto-injection into future sessions) until a human reviews and promotes it with `rag-index/memory-trust.sh <file> trusted`. Never paste credentials into notes; the PreToolUse memory-write-guard redacts common secret shapes automatically, but redaction is a backstop, not permission.
 
-**Bitemporal validity:** notes carry `valid_from:` (auto-stamped on write). When a newer note supersedes an older fact, do NOT delete the old note — the sleep-time consolidation pass sets `valid_to:` on it (supersede-not-overwrite), which removes it from the index while preserving history. To supersede manually: add `valid_to: <date>` and `superseded_by: "[[new-note-name]]"` to the old note's frontmatter.
+**Bitemporal validity:** notes carry `valid_from:` (auto-stamped on write). When a newer note supersedes an older fact, do NOT delete the old note, the sleep-time consolidation pass sets `valid_to:` on it (supersede-not-overwrite), which removes it from the index while preserving history. To supersede manually: add `valid_to: <date>` and `superseded_by: "[[new-note-name]]"` to the old note's frontmatter.
 
 For Serena memories, standard categories:
-- `project_overview` — version, test count, recent PRs, open work
-- `architecture` — boundaries, key files
-- `gotchas` — things that surprised you
+- `project_overview`, version, test count, recent PRs, open work
+- `architecture`, boundaries, key files
+- `gotchas`, things that surprised you
 - one memory per logical accomplishment, not per file
 
 ### 4. Verify
@@ -82,11 +82,11 @@ Check: version matches `package.json`, test count matches latest run, recent PRs
 ## Anti-patterns
 
 - Duplicating AGENTS.md / CLAUDE.md content in memories (those are static rules; memories are dynamic state)
-- Speculative / future content — only current state
-- Entire file contents — use paths and brief descriptions
+- Speculative / future content, only current state
+- Entire file contents, use paths and brief descriptions
 - Memories for trivial changes (typo fixes, formatting)
-- Stale test counts — they drift fast and mislead future sessions
-- Multiple memories covering the same fact — find and update, don't add
+- Stale test counts, they drift fast and mislead future sessions
+- Multiple memories covering the same fact, find and update, don't add
 
 ## Outputs
 
@@ -96,10 +96,10 @@ Check: version matches `package.json`, test count matches latest run, recent PRs
 
 ## Pair with standards
 
-- `standards/sync-memories-forgekit.md` — forgekit monorepo memory-sync workflow and triggers
+- `standards/sync-memories-forgekit.md`, forgekit monorepo memory-sync workflow and triggers
 
 ## Stop conditions
 
 - Stop if prerequisites missing or request scope changed
-- Never write incorrect version numbers — always read from `package.json`
+- Never write incorrect version numbers, always read from `package.json`
 - If a memory would duplicate an existing one verbatim, abort and update the original

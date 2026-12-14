@@ -1,4 +1,4 @@
-# Phase 5 — Push to Brain: Routing & Stop Conditions
+# Phase 5, Push to Brain: Routing & Stop Conditions
 
 **When to run Phase 5:**
 - Memory or graph changed this session (not pure recall).
@@ -13,7 +13,7 @@ Note: the SessionEnd `sync push` hook mirrors the claude-env harness, skills and
 
 **What changes**
 - **Memory**: Any file written to the active project's `~/.claude/projects/<slug>/memory/`. `push-protocol.sh` copies it into `$BRAIN/memory/` (index as `INDEX_<project>.md`) before staging; without that copy the push reports "nothing to push". A same-named note with other content goes through `collision.py`: consolidation metadata only (brain newer) copies brain to project, a later `modified:` in the project copies project to brain, anything else BLOCKs with every such note listed.
-- **Graph**: `graphify` ran a full build (`--update` or new graph) this session — snapshot at `graphify-out/graph.json`.
+- **Graph**: `graphify` ran a full build (`--update` or new graph) this session, snapshot at `graphify-out/graph.json`.
 
 **How to detect a change**
 - Memory: `git -C "$BRAIN" status memory/` shows modified/untracked.
@@ -24,4 +24,4 @@ See `references/push-protocol.sh`: fail loud if mount guard blocks; never retry 
 
 ## Idempotency safeguard
 
-If memory write happened in Phase 2 AND rag-curate ran in Phase 3 on the same file, use `git -C "$BRAIN" diff --cached` to check if Phase 2 and Phase 3 are touching overlapping regions. If so, reconcile — only push once with combined changeset (don't do redundant commits).
+If memory write happened in Phase 2 AND rag-curate ran in Phase 3 on the same file, use `git -C "$BRAIN" diff --cached` to check if Phase 2 and Phase 3 are touching overlapping regions. If so, reconcile, only push once with combined changeset (don't do redundant commits).

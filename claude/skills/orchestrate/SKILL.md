@@ -85,7 +85,7 @@ Use for larger delivery flows and multi-agent coordination.
 
 ## Dispatcher ≠ executor boundary
 
-This skill coordinates; sub-agents implement. If, while orchestrating, you find yourself writing logic (adding conditions, changing data flow, modifying retry behavior) — stop. Surface the decision as a blocker in the reconciliation output. Do not silently implement. Trivial inline edits (string constants, log labels, comment fixes) are allowed in orchestration scaffolding — log them as "inline edit — not logic-bearing."
+This skill coordinates; sub-agents implement. If, while orchestrating, you find yourself writing logic (adding conditions, changing data flow, modifying retry behavior), stop. Surface the decision as a blocker in the reconciliation output. Do not silently implement. Trivial inline edits (string constants, log labels, comment fixes) are allowed in orchestration scaffolding, log them as "inline edit, not logic-bearing."
 
 ## Failure / Stop Conditions
 
@@ -96,4 +96,4 @@ This skill coordinates; sub-agents implement. If, while orchestrating, you find 
 
 ## See also
 
-- `standards/prompting-discipline.md` — 4-block Goal/Method/Constraints/Validation structure for subagent briefs (step 4)
+- `standards/prompting-discipline.md`, 4-block Goal/Method/Constraints/Validation structure for subagent briefs (step 4)

@@ -30,7 +30,7 @@ Add missing docs or rewrite weak chunks after a diagnostic (`adt-rag`, `adt-rag-
 ### A. Missing doc → write + incremental reindex
 
 ```bash
-mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External HD unmounted — RAG index unreachable"; exit 1; }
+mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External disk unmounted, RAG index unreachable"; exit 1; }
 
 cat > ~/.claude/standards/new-pattern.md <<'EOF'
 # New Pattern Name
@@ -44,12 +44,12 @@ sqlite3 index.sqlite "SELECT COUNT(*) FROM chunks WHERE path LIKE '%new-pattern.
 
 **Done when:** SELECT COUNT confirms >0 chunks indexed for the new doc.
 
-**Stop if:** chunks count returns 0 — reindex failed or doc was filtered.
+**Stop if:** chunks count returns 0, reindex failed or doc was filtered.
 
 ### B. Weak retrieval (cos <0.40) → rewrite
 
 ```bash
-mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External HD unmounted — RAG index unreachable"; exit 1; }
+mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External disk unmounted, RAG index unreachable"; exit 1; }
 
 cd ~/.claude/rag-index
 venv/bin/python query.py "your weak query" --top 3
@@ -60,12 +60,12 @@ venv/bin/python query.py "your weak query" --top 3   # cosine should rise
 
 **Done when:** cosine score ≥0.40 for the weak query in top 3 results.
 
-**Stop if:** score remains <0.40 after rewrite — content may not address the gap.
+**Stop if:** score remains <0.40 after rewrite, content may not address the gap.
 
 ### C. Undercovered repo → widen globs in build.py
 
 ```bash
-mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External HD unmounted — RAG index unreachable"; exit 1; }
+mount | grep -q "${DEV_ROOT:-$HOME/dev}" || { echo "BLOCKED: External disk unmounted, RAG index unreachable"; exit 1; }
 
 sqlite3 ~/.claude/rag-index/index.sqlite \
   "SELECT repo, COUNT(*) FROM chunks WHERE repo='your-repo' GROUP BY repo;"
@@ -75,7 +75,7 @@ grep -n "your-repo" ~/.claude/rag-index/build.py
 
 **Done when:** chunk count for the repo increased; verify with `SELECT COUNT` after reindex.
 
-**Stop if:** >100 chunks missing detected — use full rebuild via `~/.claude/rag-index/build.py` (full run) instead.
+**Stop if:** >100 chunks missing detected, use full rebuild via `~/.claude/rag-index/build.py` (full run) instead.
 
 ## Gap-filling cheatsheet
 
@@ -89,7 +89,7 @@ grep -n "your-repo" ~/.claude/rag-index/build.py
 
 ## When to stop and rebuild instead
 
-**Stop if** any of these apply — curation is no longer the right tool:
+**Stop if** any of these apply, curation is no longer the right tool:
 
 - **>100 chunks missing** (detected in Pattern C) → full rebuild via `~/.claude/rag-index/build.py` (full run)
 - **>20 stale chunks** (detected via `rag-drift`) → full rebuild
@@ -109,6 +109,6 @@ Commit any doc edits or new standards files to the appropriate repo.
 
 ## See also
 
-- `rag-evaluator` agent — confirm curation worked (Hit@5, MRR regression gate)
-- `adt-rag-drift` — detect stale chunks
-- `~/.claude/rag-index/build.py` (full run, no `--incremental`) — full rebuild fallback
+- `rag-evaluator` agent, confirm curation worked (Hit@5, MRR regression gate)
+- `adt-rag-drift`, detect stale chunks
+- `~/.claude/rag-index/build.py` (full run, no `--incremental`), full rebuild fallback

@@ -18,7 +18,7 @@ triggers:
 
 End-to-end backlog builder for a single repo. Turns "what's wrong or missing
 here?" into a curated, ROI-ranked, deduped set of GitHub issues on a Project
-board — with full specs for new features and a propose-then-confirm gate
+board, with full specs for new features and a propose-then-confirm gate
 before any GitHub write.
 
 Replaces: `/audit-deep`, `/repo-state-snapshot`, `/ecosystem-health`,
@@ -36,7 +36,7 @@ the full auto-invoke list.
 ## Eight-phase workflow
 
 Runs sequentially with parallel discovery in Phase 1. Each phase has explicit
-stop/skip conditions and a reconciliation line — never silently omit.
+stop/skip conditions and a reconciliation line, never silently omit.
 
 **Phase summary:**
 
@@ -48,9 +48,9 @@ stop/skip conditions and a reconciliation line — never silently omit.
   `repo-state-snapshot`. Collect code markers and git history. Abort if not
   in a git repo.
 
-- **Phase 2:** Normalize findings, assign `value_score` (1–5), compute ROI:
+- **Phase 2:** Normalize findings, assign `value_score` (1-5), compute ROI:
   `(severity × urgency × value_score) / effort`. Dedup against open issues.
-  Group into 3–6 themed bundles. See
+  Group into 3-6 themed bundles. See
   [references/workflow.md § Ranking](references/workflow.md#phase-2--categorize-dedup-rank).
 
 - **Phase 3:** Interactive propose gate. Display findings by theme with `Val`
@@ -66,7 +66,7 @@ stop/skip conditions and a reconciliation line — never silently omit.
 
 - **Phase 6:** Create GitHub issues via `plan-to-issues` + post-processing.
   Apply labels, link specs, comment on duplicates. Failed creations are NOT
-  rolled back — marked in reconcile, plan remains durable.
+  rolled back, marked in reconcile, plan remains durable.
 
 - **Phase 7:** Resolve "Active Backlog" Project board (or create with user
   confirmation). Add all created issues as cards in ROI order. Skip if user
@@ -80,7 +80,7 @@ stop/skip conditions and a reconciliation line — never silently omit.
 Every run prints a verbatim block with one line per phase (no silent omits):
 
 ```
-BACKLOG — <owner>/<repo>
+BACKLOG, <owner>/<repo>
   Pre-flight: <snapshot date or none> · <approval history loaded or none>
   Discover:   <N findings>
   Rank:       <M ranked, K deduped>

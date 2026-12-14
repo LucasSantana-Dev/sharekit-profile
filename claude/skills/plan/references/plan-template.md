@@ -27,8 +27,8 @@
 1. [Concrete step]
 2. [Concrete step]
 
-**Files Touched:** [exact paths, e.g., `src/utils/auth.ts`, `tests/auth.test.ts` — agents execute paths, not prose]
-**Verify:** [runnable command, e.g., `npm test -- auth.test.ts` — not a description of testing]
+**Files Touched:** [exact paths, e.g., `src/utils/auth.ts`, `tests/auth.test.ts`, agents execute paths, not prose]
+**Verify:** [runnable command, e.g., `npm test -- auth.test.ts`, not a description of testing]
 **Done When:** [Checkable condition the Verify command proves; e.g., "test suite passes", "config deployed"]
 **Time:** [Estimate, e.g., "4h"]
 

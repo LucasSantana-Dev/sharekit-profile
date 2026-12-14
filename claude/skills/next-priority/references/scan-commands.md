@@ -25,7 +25,7 @@ files  = glob.glob(os.path.expanduser('~/.claude/handoffs/**/latest.md'), recurs
 files += glob.glob(os.path.expanduser('~/.claude/projects/*/memory/MEMORY.md'))
 iso  = re.compile(r'\b(20\d{2})-(\d{2})-(\d{2})\b')
 mmdd = re.compile(r'\b(\d{2})-(\d{2})\b')
-# dates embedded in filenames/paths/links are NOT due dates — strip those tokens first
+# dates embedded in filenames/paths/links are NOT due dates, strip those tokens first
 fname = re.compile(r'[\w./_-]*20\d{2}-\d{2}-\d{2}[\w./_-]*\.(md|json|log|txt)|\([^)]*\)')
 KEYS = ('re-check','recheck','re-measure','revisit','watch','due','overdue','by 20','re-test','re-run')
 seen = set()
@@ -51,7 +51,7 @@ EOF
 ## Evidence staleness check (advisory)
 
 ```bash
-# Evidence gathered before the last commit may be stale — flag, don't auto-rerun.
+# Evidence gathered before the last commit may be stale, flag, don't auto-rerun.
 echo "last commit: $(git log -1 --format='%ci %h' 2>/dev/null)"
 ```
 
@@ -103,14 +103,14 @@ DEFAULT_BRANCH=$(gh repo view "$REPO_SLUG" --json defaultBranchRef --jq .default
 gh pr list --repo "$REPO_SLUG" --state open --limit 20 --json number,title,mergeStateStatus,statusCheckRollup
 ```
 
-## Quick health check (Node.js repos ONLY — guard first)
+## Quick health check (Node.js repos ONLY, guard first)
 
 Stack-conditional: these fail silently or misleadingly on Python/Rust/Go repos.
 Guard every block; on non-Node repos use the ecosystem equivalent (pytest/ruff,
 cargo check/test/clippy, go build/test/vet) or skip and say so in the evidence.
 
 ```bash
-[ -f package.json ] || { echo "skip: not a Node repo — use ecosystem equivalent"; }
+[ -f package.json ] || { echo "skip: not a Node repo, use ecosystem equivalent"; }
 [ -f package.json ] && npm run build 2>&1 | tail -2            # tsc compilation
 npm test 2>&1 | tail -5                 # test count + pass/fail
 npm run validate 2>&1 | tail -5         # lint + format + validation
@@ -120,7 +120,7 @@ npm run lint:check 2>&1 | grep -c "error\b"        # error count
 npm run check:cycles 2>&1 | tail -3    # circular deps
 ```
 
-## Documentation & test gap scan (forge-space/core ONLY — requires patterns/ dir)
+## Documentation & test gap scan (forge-space/core ONLY, requires patterns/ dir)
 
 ```bash
 [ -d patterns ] || echo "skip: no patterns/ dir (forge-space-specific scan)"

@@ -35,7 +35,7 @@
 **Problema:** Estruturas do tipo "não é apenas sobre X, mas sobre Y" são usadas em excesso.
 
 **Antes:**
-> Não se trata apenas do ritmo correndo sob a voz; é parte da agressividade e da atmosfera. Não é apenas uma música — é uma declaração.
+> Não se trata apenas do ritmo correndo sob a voz; é parte da agressividade e da atmosfera. Não é apenas uma música, é uma declaração.
 
 **Depois:**
 > A batida pesada amplifica o tom agressivo da letra.

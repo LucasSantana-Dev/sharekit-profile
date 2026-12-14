@@ -5,7 +5,7 @@
 
 ## Problem
 
-Models exhibit "lost-in-the-middle" degradation (Liu et al. 2024): information placed in the center of the context window is recalled less reliably than information at the start and end. This creates model-dependent variance — models with smaller effective attention windows produce inconsistent results when critical context lands mid-window.
+Models exhibit "lost-in-the-middle" degradation (Liu et al. 2024): information placed in the center of the context window is recalled less reliably than information at the start and end. This creates model-dependent variance, models with smaller effective attention windows produce inconsistent results when critical context lands mid-window.
 
 ## Mechanism
 
@@ -21,7 +21,7 @@ This guarantees the two highest-scoring chunks occupy positions 0 and N-1 (the a
 
 **File:** `hooks/reorder-context.sh`
 **Trigger:** PostToolUse on retrieval-augmented tool calls (`rag_query`, `recall`, `context-pack`, `mcp__rag-index__*`)
-**Behavior:** Reads the tool's JSON output, extracts chunks, reorders them, writes a sidecar digest to `.harness/runtime/reordered-chunks/`. Advisory — never blocks (exit 0).
+**Behavior:** Reads the tool's JSON output, extracts chunks, reorders them, writes a sidecar digest to `.harness/runtime/reordered-chunks/`. Advisory, never blocks (exit 0).
 
 ### Edge cases
 
@@ -38,7 +38,7 @@ The hook writes reordered chunks to a sidecar digest file. The distill/diagnose 
 
 ## Model Independence
 
-This mechanism is deterministic and model-agnostic. It enforces the same context positioning regardless of which model is running. The harness shape — not the model's attention pattern — determines where critical context lands.
+This mechanism is deterministic and model-agnostic. It enforces the same context positioning regardless of which model is running. The harness shape, not the model's attention pattern, determines where critical context lands.
 
 ## Validation
 
@@ -65,5 +65,5 @@ Add to `claude/settings.json` PostToolUse array:
 
 ## Related
 
-- [Context Guard](../hooks/context-guard.sh) — existing lost-in-the-middle audit (advisory constraint recap)
-- [Hook Firing Order](hook-firing-order.md) — PostToolUse position 5a
+- [Context Guard](../hooks/context-guard.sh), existing lost-in-the-middle audit (advisory constraint recap)
+- [Hook Firing Order](hook-firing-order.md), PostToolUse position 5a

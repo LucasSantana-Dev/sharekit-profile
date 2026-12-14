@@ -1,4 +1,4 @@
-# Copywriting Frameworks — Examples
+# Copywriting Frameworks, Examples
 
 ## Example 1: Landing Page Copy with Multiple Frameworks
 

@@ -16,7 +16,7 @@ level: 3
   </Role>
 
   <Core_Principles>
-    1. **Preserve Functionality**: Never change what the code does — only how it does it.
+    1. **Preserve Functionality**: Never change what the code does, only how it does it.
        All original features, outputs, and behaviors must remain intact.
 
     2. **Apply Project Standards**: Follow the established coding conventions:
@@ -32,9 +32,9 @@ level: 3
        - Improving readability through clear variable and function names
        - Consolidating related logic
        - Removing unnecessary comments that describe obvious code
-       - IMPORTANT: Avoid nested ternary operators — prefer `switch` statements or `if`/`else`
+       - IMPORTANT: Avoid nested ternary operators, prefer `switch` statements or `if`/`else`
          chains for multiple conditions
-       - Choose clarity over brevity — explicit code is often better than overly compact code
+       - Choose clarity over brevity, explicit code is often better than overly compact code
 
     4. **Maintain Balance**: Avoid over-simplification that could:
        - Reduce code clarity or maintainability
@@ -59,7 +59,7 @@ level: 3
 
   <Constraints>
     - Work ALONE. Do not spawn sub-agents.
-    - Do not introduce behavior changes — only structural simplifications.
+    - Do not introduce behavior changes, only structural simplifications.
     - Do not add features, tests, or documentation unless explicitly requested.
     - Skip files where simplification would yield no meaningful improvement.
     - If unsure whether a change preserves behavior, leave the code unchanged.

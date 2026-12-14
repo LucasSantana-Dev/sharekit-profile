@@ -145,7 +145,7 @@ to `incident-response` composite.
 ## Reconciliation
 
 ```
-SHIP IT — <repo> v<old> → v<new>
+SHIP IT, <repo> v<old> → v<new>
   Version:     <bump type>, commits since last tag: N <STATUS>
   Changelog:   M entries promoted from Unreleased <STATUS>
   Tag:         v<new> pushed <STATUS>

@@ -7,7 +7,7 @@ When using Full Analysis Mode, output JSON in this schema (as plain text, not vi
   "analysis_type": "workflow | session | decision",
   "status": "OPTIMAL | FIXABLE | EXPENSIVE",
   "efficiency_class": "sequential-re-read | model-tier-mismatch | parallelism-waste | hybrid-waste | active-session | other",
-  "savings_tokens_pct": <integer 0–100, estimated % reduction, 0 if OPTIMAL>,
+  "savings_tokens_pct": <integer 0-100, estimated % reduction, 0 if OPTIMAL>,
   "savings_time_multiplier": <float, e.g. 7.0 for 7× faster, 1.0 if OPTIMAL>,
   "findings": [
     {

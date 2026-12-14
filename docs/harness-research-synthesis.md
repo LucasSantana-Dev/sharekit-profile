@@ -45,11 +45,10 @@ scaffolds*, and *checklist-style pre-completion gates*.
   (`autorecall-hook.sh` / the RAG recall path) that reorders injected context
   before injection.
 - **Why it fits**: direct improvement to lever 4; models attend better to
-  start/end of context. sharekit already injects `# Knowledge graph context`
-  — this just reorders it.
+  start/end of context. sharekit already injects `# Knowledge graph context`, this just reorders it.
 - **Effort**: 1-2 days.
 
-### 3. Smart Approvals prefix-rule learning (lever 2) — SHIPPED in P9.1
+### 3. Smart Approvals prefix-rule learning (lever 2), SHIPPED in P9.1
 - **From**: OpenAI Codex CLI
 - **Mechanism**: when a command is escalated for approval, the system
   proposes a `prefix_rule` pattern that persists so similar commands
@@ -58,15 +57,15 @@ scaffolds*, and *checklist-style pre-completion gates*.
   rules file that learns from approval decisions (ALLOW/DENY/REQUIRE_APPROVAL
   verdicts already exist there).
 - **Why it fits**: reduces approval friction over time without compromising
-  safety — builds on the existing tamper-evident ledger.
+  safety, builds on the existing tamper-evident ledger.
 - **Effort**: 2-3 days.
 
-### 4. Inline retry-with-reflection (lever 6) — SHIPPED in P9.2
+### 4. Inline retry-with-reflection (lever 6), SHIPPED in P9.2
 - **From**: Reflexion (NeurIPS 2023)
 - **Mechanism**: on eval failure, generate a self-reflection (what went
   wrong), store in episodic memory, retry with the reflection as context.
 - **sharekit integration**: add a reflection step to the agent execution
-  loop after eval failure — generate a reflection, store in trajectory +
+  loop after eval failure, generate a reflection, store in trajectory +
   memory, retry up to N times. Distinct from the batch flywheel
   (`propose.sh`); this is per-task.
 - **Why it fits**: immediate quality improvement on failed tasks without
@@ -109,19 +108,19 @@ scaffolds*, and *checklist-style pre-completion gates*.
 - **Mechanism**: background subagents review recent trajectories and write
   lessons into memory.
 - **sharekit integration**: new `hooks/dream.sh` launched by `cycle.sh` after
-  compaction events — a background pass that reviews recent trajectory logs
+  compaction events, a background pass that reviews recent trajectory logs
   and writes insights to memory. Distinct from the nightly `distill.sh`
   (which mines candidates for the proposer); this writes lessons directly to
   memory.
 - **Why it fits**: inline learning between flywheel cycles.
 - **Effort**: 3-4 days.
 
-### 9. Textual gradient descent for prompt optimization (levers 6+7) — SHIPPED in P9.3
+### 9. Textual gradient descent for prompt optimization (levers 6+7), SHIPPED in P9.3
 - **From**: TextGrad (Nature, March 2025)
 - **Mechanism**: forward pass (agent execution) → loss (eval failure) →
   backward pass (LLM-generated criticism) → step (update prompt).
 - **sharekit integration**: add a TextGrad-style optimization pass to the
-  flywheel's distill/propose phase — use eval failures as loss, generate
+  flywheel's distill/propose phase, use eval failures as loss, generate
   textual gradients, update prompts.
 - **Why it fits**: automatic prompt improvement; complements (does not
   replace) the existing evolutionary proposer.
@@ -140,45 +139,45 @@ scaffolds*, and *checklist-style pre-completion gates*.
 
 ## Resolved contradictions
 
-1. **Reflection vs forward-only** — adopt reflection for eval-gated tasks
+1. **Reflection vs forward-only**, adopt reflection for eval-gated tasks
    (failure clearly detectable), NOT for open-ended exploration. Make it
    opt-in per task type (recommendation #4 honors this).
-2. **Code-as-action vs tool-call-as-action** — keep structured tool calls as
+2. **Code-as-action vs tool-call-as-action**, keep structured tool calls as
    the default (safety-first); allow code-as-action ONLY in a sandboxed mode
    behind the Codex-CLI two-axis safety model (sandbox × approval). Do NOT
    adopt code-as-action as default.
-3. **Holistic vs component-level optimization** — component-level (DSPy/
+3. **Holistic vs component-level optimization**, component-level (DSPy/
    promptfoo style) for the regular flywheel cycle (tractable, debuggable);
    periodic holistic optimization (Symbolic Learning style) as a deeper, less
    frequent pass.
-4. **Always-visible memory blocks vs retrieval-based memory** — hybrid:
+4. **Always-visible memory blocks vs retrieval-based memory**, hybrid:
    always-visible blocks for critical, frequently-needed info (with char
    budgets), retrieval-based for the long tail (CPU cache vs RAM).
-5. **Automatic curriculum vs fixed eval catalog** — keep the fixed catalog
+5. **Automatic curriculum vs fixed eval catalog**, keep the fixed catalog
    (seen/heldout split) for regression testing; ADD an auto-curriculum
    generator that proposes new eval tasks. Auto-generated tasks go into the
    seen set after validation.
 
 ## Do-not-adopt list
 
-1. **ADAS Meta Agent Search as a runtime** — requires executing untrusted
+1. **ADAS Meta Agent Search as a runtime**, requires executing untrusted
    model-generated code; violates the read-only/security posture; $300-500
    per run. Use only as inspiration for a constrained search space.
-2. **Reflexion for all tasks** — fails on diverse/creative tasks; adds
+2. **Reflexion for all tasks**, fails on diverse/creative tasks; adds
    latency and tokens. Keep opt-in per task type with a max retry count.
-3. **LangFuse/Phoenix as runtime dependencies** — breaks portability;
+3. **LangFuse/Phoenix as runtime dependencies**, breaks portability;
    conflicts with the no-external-runtime-dependencies posture. Adopt the
    PATTERNS (OTel-native tracing, observation-level evals) as native hooks,
    not as dependencies.
-4. **Full graph-based memory (GraphRAG) as primary memory** — graph
+4. **Full graph-based memory (GraphRAG) as primary memory**, graph
    construction is compute-heavy and model-dependent. Use lightweight graph
    retrieval (LightRAG-style) for the temporal-KG; community detection only
    as an optional offline pass.
-5. **Code-as-action as the default action space** — violates the security
+5. **Code-as-action as the default action space**, violates the security
    posture; validation is harder. Keep structured tool calls default.
-6. **Voyager's automatic curriculum as the sole task source** — breaks
+6. **Voyager's automatic curriculum as the sole task source**, breaks
    reproducibility. Use as a SUPPLEMENT to the fixed catalog.
-7. **promptfoo's `optimize` as the sole optimization method** — use an
+7. **promptfoo's `optimize` as the sole optimization method**, use an
    ensemble (TextGrad + DSPy + ExpeL). Adopt promptfoo's `--validation-split`
    pattern and red-team generation, not its single-method optimizer.
 
@@ -187,11 +186,11 @@ scaffolds*, and *checklist-style pre-completion gates*.
 P8 should target the three highest-leverage, lowest-risk recommendations that
 build directly on existing hooks:
 
-- **P8.1 — LongContextReorder postprocessor** (#2): 1-2 days, pure addition
+- **P8.1, LongContextReorder postprocessor** (#2): 1-2 days, pure addition
   to the recall path, no new subsystem.
-- **P8.2 — Binary-checklist verification gates** (#1): 2-3 days, new hook,
+- **P8.2, Binary-checklist verification gates** (#1): 2-3 days, new hook,
   lever 8 made concrete.
-- **P8.3 — Transcript scanners** (#5): 3-4 days, builds on the existing
+- **P8.3, Transcript scanners** (#5): 3-4 days, builds on the existing
   trajectory log.
 
 Recommendations #4 (inline reflection), #3 (smart approvals), and #9

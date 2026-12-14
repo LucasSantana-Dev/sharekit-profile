@@ -21,7 +21,7 @@ metadata:
 
 Split independent work into ≥2 concurrent agent tracks, or invoke a remote agent-box task/prompt.
 
-## Preamble — RAG pre-flight
+## Preamble, RAG pre-flight
 
 Before planning dispatch, query prior dispatch runs for this task domain:
 
@@ -60,7 +60,7 @@ For each track, name:
 
 ### Step 2a: Critic gate (after agent plan is drafted)
 
-Dispatch ONE `Explore` agentType critic — read-only, never edits — with:
+Dispatch ONE `Explore` agentType critic, read-only, never edits, with:
 
 > "Challenge this dispatch plan: Which agent assignments are wrong for the task type? Which tasks are under-specified (agent will hit NEEDS_CONTEXT)? What dependency between tasks was missed? What should be sequential that was marked parallel?"
 
@@ -132,7 +132,7 @@ See [references/remote-tasks.md](references/remote-tasks.md) for the complete ta
 | "This task is simple enough to skip the critic check" | Simple tasks dispatched to the wrong agent type produce NEEDS_CONTEXT failures that waste an entire agent run |
 | "I'll run these in parallel to save time" | Parallel dispatch of tasks with hidden dependencies produces merge conflicts and state corruption |
 | "The agent can figure out the missing context" | Agents cannot figure out what they don't know they're missing. Under-specified tasks guarantee NEEDS_CONTEXT |
-| "I'll skip the RAG pre-flight — this dispatch is unique" | Dispatch plans for similar tasks reuse the same agent assignments. 300 tokens can save 50,000 |
+| "I'll skip the RAG pre-flight, this dispatch is unique" | Dispatch plans for similar tasks reuse the same agent assignments. 300 tokens can save 50,000 |
 
 ## Stop conditions
 

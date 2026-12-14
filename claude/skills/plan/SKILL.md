@@ -25,7 +25,7 @@ Use planning only when it actually reduces risk.
 2. Pull only the context needed for the task.
 3. State goal, in-scope, and out-of-scope.
 4. Break work into short phases.
-5. Give each phase exact file paths (**Files Touched**) and a runnable **Verify** command — agents execute paths and commands, not prose.
+5. Give each phase exact file paths (**Files Touched**) and a runnable **Verify** command, agents execute paths and commands, not prose.
 6. Write the plan to `.claude/plans/` or `.agents/plans/`.
 
 ## Rules
@@ -34,7 +34,7 @@ Use planning only when it actually reduces risk.
 - Note what would cause replanning.
 - If work is already partly done, document the current state before planning the rest.
 - Prefer the provided plan template (`references/plan-template.md`).
-- Don't over-specify: too much detail buries priorities. File paths, scope, verification — then stop.
+- Don't over-specify: too much detail buries priorities. File paths, scope, verification, then stop.
 
 ## Extend vs new plan
 
@@ -48,13 +48,13 @@ When extending, update the status header to reflect partial completion (e.g. "Ph
 
 ## Parallel execution
 
-If the plan's tasks will fan out to ≥2 parallel agents, the executor is `/parallel-phases` and it ingests a task-level schema (`### T1` blocks with specialist/model/scope_in/scope_out/depends_on/acceptance — see `parallel-phases/references/plan-format.md`). Write sequential plans with this skill's template; write fan-out plans directly in that schema.
+If the plan's tasks will fan out to ≥2 parallel agents, the executor is `/parallel-phases` and it ingests a task-level schema (`### T1` blocks with specialist/model/scope_in/scope_out/depends_on/acceptance, see `parallel-phases/references/plan-format.md`). Write sequential plans with this skill's template; write fan-out plans directly in that schema.
 
 ## No big-bang rewrite gate
 
 When the task scope is a rewrite (replacing an existing module, service, or significant subsystem), add an explicit Phase 0 before all implementation phases:
 
-**Phase 0 — Prototype gate (1 hour max)**
+**Phase 0, Prototype gate (1 hour max)**
 - Implement the first incremental unit only
 - Validate: does it expose >3 friction points? Does it require >2 temporary shims?
 - If yes → stop, invoke `/research-and-decide` to evaluate whether big-bang is justified
@@ -71,7 +71,7 @@ Do not skip Phase 0 for perceived urgency. The gate exists because "incremental 
 - Plan needs visual review (diagrams, mockups, annotated code) → use `/visual-plan`
 - Strategic/product planning needing a user interview → dispatch the `planner` agent
 
-## Worked example — extend
+## Worked example, extend
 
 User: "add WoL panel + tabs to dashboard."
 Existing: `homepage-customization-2026-05-13.md` (5 phases, 1 day old).

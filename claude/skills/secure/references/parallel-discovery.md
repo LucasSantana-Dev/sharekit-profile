@@ -1,6 +1,6 @@
 # Parallel Discovery Execution (Phase 1)
 
-Reference for Phase 1 of `/secure` — dispatching 4 independent read-only discovery agents in parallel.
+Reference for Phase 1 of `/secure`, dispatching 4 independent read-only discovery agents in parallel.
 
 ## When this fires
 
@@ -36,7 +36,7 @@ All 4 agents must be spawned in a single message with concurrent tool calls (not
 
 ## Read-only enforcement (Explore agent type)
 
-Each agent MUST use `agentType: "Explore"` — this is not advisory, it is structural:
+Each agent MUST use `agentType: "Explore"`, this is not advisory, it is structural:
 - Explore agents do NOT have Write/Edit tools
 - They cannot modify code or files
 - They can only Read, Bash (for safe queries like git diff, npm audit, git log), and search
@@ -69,7 +69,7 @@ All agents output findings in the same schema for Phase 3 consolidation:
 ```json
 {
   "source": "credential|code|config|supply-chain",
-  "title": "string (50–80 chars)",
+  "title": "string (50-80 chars)",
   "severity": "critical|high|medium|low",
   "file": "path/to/file",
   "line": "number or range",

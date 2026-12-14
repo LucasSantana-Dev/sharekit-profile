@@ -4,12 +4,12 @@ After shipping a PR in the forgekit monorepo, run `/sync-memories` to persist se
 
 ## What to update
 
-1. **Local `.agents/memory/in-progress.md`** — rewrite with current session state:
+1. **Local `.agents/memory/in-progress.md`**, rewrite with current session state:
    - What completed (PR numbers, commit hashes)
    - What's open (outstanding issues, version discrepancies)
    - Current branch and clean working tree status
 
-2. **`project_web_ui_state.md`** in `~/.claude/projects/.../memory/` — update when web UI changes shipped
+2. **`project_web_ui_state.md`** in `~/.claude/projects/.../memory/`, update when web UI changes shipped
 
 ## Forgekit-specific triggers
 
@@ -27,6 +27,6 @@ After shipping a PR in the forgekit monorepo, run `/sync-memories` to persist se
 
 ## Common gotchas in forgekit
 
-- `v0.18.0` tag pattern: tag gets cut before `package.json` bump — check both match
-- Local `main` diverges after squash-merge PRs — use `git reset --hard origin/main`
-- No Serena in this project — skip Serena memory steps entirely
+- `v0.18.0` tag pattern: tag gets cut before `package.json` bump, check both match
+- Local `main` diverges after squash-merge PRs, use `git reset --hard origin/main`
+- No Serena in this project, skip Serena memory steps entirely

@@ -5,7 +5,7 @@
 All signals passing or skipped. No action needed.
 
 ```
-PR #1234 — Fix: update checkout retry logic
+PR #1234, Fix: update checkout retry logic
 Branch: fix/checkout-retry → main  |  Author: @lucas  |  Updated: 2h ago
 
 SIGNALS
@@ -31,7 +31,7 @@ Suggested next action:
 Warnings present but no failures. Merge is possible; warnings should be understood first.
 
 ```
-PR #1234 — Add payment webhook handler
+PR #1234, Add payment webhook handler
 Branch: feat/payment-webhook → main  |  Author: @lucas  |  Updated: 6h ago
 
 SIGNALS
@@ -47,8 +47,8 @@ SIGNALS
 VERDICT: WAIT
 
 Reason:
-  1. CodeRabbit has 2 unresolved suggestions — address or dismiss before merging.
-  2. Branch 75 commits behind base — rebase recommended before final merge.
+  1. CodeRabbit has 2 unresolved suggestions, address or dismiss before merging.
+  2. Branch 75 commits behind base, rebase recommended before final merge.
 
 Suggested next actions:
   /gh-address-comments  (review third-party feedback)
@@ -63,7 +63,7 @@ Suggested next actions:
 One or more failures. Do not merge. Surface blockers and suggest corrective actions.
 
 ```
-PR #1234 — Enable experimental caching layer
+PR #1234, Enable experimental caching layer
 Branch: feat/cache-layer → main  |  Author: @lucas  |  Updated: 2d ago
 
 SIGNALS
@@ -83,11 +83,11 @@ SIGNALS
 VERDICT: FIX
 
 Blockers (required):
-  1. Merge conflicts in src/cache.ts and src/index.ts — resolve conflicts, commit, push
-  2. CI failing on test-backend (3 failures) and lint-style — fix tests/lint, push
+  1. Merge conflicts in src/cache.ts and src/index.ts, resolve conflicts, commit, push
+  2. CI failing on test-backend (3 failures) and lint-style, fix tests/lint, push
 
 Warnings (address before merge):
-  1. PR is very large (1247 LOC, 28 files) — verify scope is intentional
+  1. PR is very large (1247 LOC, 28 files), verify scope is intentional
 
 Suggested next actions:
   /gh-fix-ci  (troubleshoot + fix failing checks)
@@ -102,16 +102,16 @@ Suggested next actions:
 
 ## Network failure (transient)
 
-If any signal cannot be queried due to network failure, mark that signal as `WARN` ("could not check — connectivity issue") and continue. Never silently treat unknown as PASS.
+If any signal cannot be queried due to network failure, mark that signal as `WARN` ("could not check, connectivity issue") and continue. Never silently treat unknown as PASS.
 
 ```
-PR #1234 — Update API schema validation
+PR #1234, Update API schema validation
 Branch: feat/schema-validation → main  |  Author: @lucas  |  Updated: 1h ago
 
 SIGNALS
   ✓ Not draft
   ✓ Mergeable (clean)
-  ⚠ CI: could not fetch checks (network error) — will retry
+  ⚠ CI: could not fetch checks (network error), will retry
   ✓ Reviews: APPROVED by @reviewer
   ✓ Branch: 0 commits behind base
   ✓ CodeRabbit: no unresolved comments

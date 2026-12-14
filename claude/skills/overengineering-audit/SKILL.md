@@ -1,7 +1,7 @@
 ---
 name: overengineering-audit
 description: >-
-  Flag over-engineering — speculative abstractions, premature generalization, single-use "flexibility", unnecessary indirection, config for things that never vary, and patterns heavier than the project needs. Scope-tightenable by design — audit a path, the current diff, specific categories, or a severity floor (default narrow, never whole-repo unprompted). Read-only / advisory: proposes the simpler alternative with its cost, never rewrites. Use in review, before merge, or when a module "feels" too clever for what it does.
+  Flag over-engineering, speculative abstractions, premature generalization, single-use "flexibility", unnecessary indirection, config for things that never vary, and patterns heavier than the project needs. Scope-tightenable by design, audit a path, the current diff, specific categories, or a severity floor (default narrow, never whole-repo unprompted). Read-only / advisory: proposes the simpler alternative with its cost, never rewrites. Use in review, before merge, or when a module "feels" too clever for what it does.
 user-invocable: true
 argument-hint: "[<path> | --changed] [--category abstraction,indirection,config,generalization,premature-opt,types] [--severity low|med|high] [--budget N]"
 metadata:
@@ -12,12 +12,12 @@ disable-model-invocation: true
 
 # Overengineering Audit
 
-Find code that's heavier than the problem it solves — abstraction without a second
+Find code that's heavier than the problem it solves, abstraction without a second
 caller, flexibility nobody asked for, indirection that only adds hops. Report the
 **simpler thing** and what the current complexity costs. **Read-only**: this audits and
 proposes; it never rewrites (hand confirmed findings to `/refactor` or a fixer).
 
-The failure mode of this audit is noise — every codebase has *some* abstraction, and
+The failure mode of this audit is noise, every codebase has *some* abstraction, and
 "could be simpler" is infinite. So **scope first, always.**
 
 ## Auto-invocation triggers
@@ -26,10 +26,10 @@ The failure mode of this audit is noise — every codebase has *some* abstractio
 abstraction/layer/interface", "simplify this", a reviewer asking "why isn't this just a
 function", or `/overengineering-audit [scope]`. In a PR review, default to `--changed`.
 
-## Scope — tighten before auditing (the whole point)
+## Scope, tighten before auditing (the whole point)
 
 Pick the narrowest scope that answers the question. **Never audit the whole repo unless
-explicitly asked** — surface the default and proceed:
+explicitly asked**, surface the default and proceed:
 
 | Option | Effect | Use when |
 | --- | --- | --- |
@@ -39,8 +39,7 @@ explicitly asked** — surface the default and proceed:
 | `--severity high` | Drop everything below the floor | high-signal pass; tired of nitpicks |
 | `--budget N` | Cap at the top-N findings by severity×reach | quick triage; remote/limited bandwidth |
 
-Default when no scope is given: **`--changed` if there's a diff, else ask for a path** —
-do not silently sweep the repo. State the chosen scope in one line before reporting.
+Default when no scope is given: **`--changed` if there's a diff, else ask for a path**, do not silently sweep the repo. State the chosen scope in one line before reporting.
 
 ## Detection catalog (smell → simpler alternative)
 
@@ -55,7 +54,7 @@ do not silently sweep the repo. State the chosen scope in one line before report
 | **lifecycle** | Init/teardown/registry seams retained "in case"; no-op hooks kept for symmetry | Delete dead seams; git history is the rollback |
 
 Rule of thumb: **one caller = not an abstraction, it's indirection.** Flexibility is a
-cost paid now for an option used later — flag it when the "later" isn't on the roadmap.
+cost paid now for an option used later, flag it when the "later" isn't on the roadmap.
 
 ## What is NOT over-engineering (don't flag)
 
@@ -79,13 +78,13 @@ Severity-ranked, evidence-first. Per finding:
 
 Severity = harm × reach: **HIGH** = abstraction on a hot path / core module that misleads
 every reader; **MED** = local cleverness; **LOW** = cosmetic. Lead with a one-line verdict
-(`Over-engineered: 2 HIGH, 3 MED in <scope>` or `Proportional — nothing above the floor`).
-Signal-first: if >3 non-critical findings, show top 3 then "N more — ask for the full list."
+(`Over-engineered: 2 HIGH, 3 MED in <scope>` or `Proportional, nothing above the floor`).
+Signal-first: if >3 non-critical findings, show top 3 then "N more, ask for the full list."
 
 ## Stop / negative rules
 
-- Scope first — refuse a whole-repo sweep unless explicitly requested; default to `--changed`.
-- Verify each claim before reporting (grep the caller/implementor count) — "feels complex"
+- Scope first, refuse a whole-repo sweep unless explicitly requested; default to `--changed`.
+- Verify each claim before reporting (grep the caller/implementor count), "feels complex"
   is not evidence. Don't fabricate a single-use claim you didn't check.
 - Read-only. Propose; never edit. Route accepted findings to `/refactor`.
 - Don't flag a seam with a real near-term second use, or framework-mandated structure.

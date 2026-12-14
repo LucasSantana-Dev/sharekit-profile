@@ -2,9 +2,9 @@
 
 The backend slop dictionary. Each entry: name → why it's a tell → how to detect → the fix → severity → who to hand off to for a deep dive.
 
-This file is the source of truth that `backend-slop-audit` reads when linting server-side code. It is **language-agnostic** — the heuristics describe shapes to look for, not regexes for one framework. Translate them to the stack in front of you (the call named `fetch` in Node is `requests.get` in Python, `http.Get` in Go; a "catch" is an `except`/`rescue`/`recover`).
+This file is the source of truth that `backend-slop-audit` reads when linting server-side code. It is **language-agnostic**, the heuristics describe shapes to look for, not regexes for one framework. Translate them to the stack in front of you (the call named `fetch` in Node is `requests.get` in Python, `http.Get` in Go; a "catch" is an `except`/`rescue`/`recover`).
 
-The goal is to catch the *tells* that code was generated quickly without thinking about the failure modes — and route anything that needs real analysis to the specialist skill named in each entry. This lint finds the smell fast; it does not replace a security or performance audit.
+The goal is to catch the *tells* that code was generated quickly without thinking about the failure modes, and route anything that needs real analysis to the specialist skill named in each entry. This lint finds the smell fast; it does not replace a security or performance audit.
 
 ---
 
@@ -22,9 +22,9 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 ### 1. Swallowed error
 
-**Pattern**: a `catch` (or `except`/`rescue`) that logs and continues, returns `null`/`[]`/`undefined`, or is empty — turning a failure into a silent success. The caller can't tell the difference between "no data" and "the call blew up."
+**Pattern**: a `catch` (or `except`/`rescue`) that logs and continues, returns `null`/`[]`/`undefined`, or is empty, turning a failure into a silent success. The caller can't tell the difference between "no data" and "the call blew up."
 
-**Why it's a tell**: the fast way to make a red squiggle go away is to wrap it and move on. It produces code that *looks* robust and is the opposite — failures vanish, and the operator debugs from nothing (this catalogue exists because exactly this cost a multi-hour prod debug).
+**Why it's a tell**: the fast way to make a red squiggle go away is to wrap it and move on. It produces code that *looks* robust and is the opposite, failures vanish, and the operator debugs from nothing (this catalogue exists because exactly this cost a multi-hour prod debug).
 
 **Detect**: catch blocks whose body only logs, returns a falsy/empty default, or is empty; `catch {}`; `.catch(() => null)`; broad catches around large blocks where the recovery doesn't actually recover.
 
@@ -34,17 +34,17 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 ### 2. Catch-all that erases the error type
 
-**Pattern**: one `catch (e)` around a large try that handles every failure mode identically — a validation error, a network timeout, and a bug all become the same generic 500/log line.
+**Pattern**: one `catch (e)` around a large try that handles every failure mode identically, a validation error, a network timeout, and a bug all become the same generic 500/log line.
 
 **Why it's a tell**: thinking about *which* things fail and how each should be handled takes effort; one catch around everything skips it.
 
 **Detect**: try blocks spanning many statements with a single catch; no branching on error type/code; rethrow-vs-handle decisions collapsed.
 
-**Fix**: narrow the try to the call that can fail, or branch on error type. Distinguish *expected* failures (validation, not-found) from *unexpected* (bugs, infra) — they want different status codes and different logging.
+**Fix**: narrow the try to the call that can fail, or branch on error type. Distinguish *expected* failures (validation, not-found) from *unexpected* (bugs, infra), they want different status codes and different logging.
 
 ### 3. Trusting input at a boundary
 
-**Pattern**: request body / query params / message payload / external API response used directly — indexed, passed to a query, spread into an object — without validation or shape-checking.
+**Pattern**: request body / query params / message payload / external API response used directly, indexed, passed to a query, spread into an object, without validation or shape-checking.
 
 **Why it's a tell**: the happy path is what gets written; the adversarial/garbage path is what gets skipped.
 
@@ -68,17 +68,17 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 ### 5. Read-check-write race
 
-**Pattern**: read a value, check it in app code, then write based on the check — with no atomicity. Between the read and the write, another request changes the world (double-spend, duplicate insert, lost update).
+**Pattern**: read a value, check it in app code, then write based on the check, with no atomicity. Between the read and the write, another request changes the world (double-spend, duplicate insert, lost update).
 
 **Why it's a tell**: it reads naturally top-to-bottom and works in every single-threaded test; the concurrent case is invisible until prod.
 
 **Detect**: `findX(); if (!x) createX()`; get-then-set without a transaction; check-then-act on shared state.
 
-**Fix**: make it atomic — upsert, conditional/compare-and-set write, unique constraint + handle the conflict, or a transaction with the right isolation.
+**Fix**: make it atomic, upsert, conditional/compare-and-set write, unique constraint + handle the conflict, or a transaction with the right isolation.
 
 ### 6. Resource leak
 
-**Pattern**: a connection, file handle, stream, lock, or cursor opened and not reliably closed — released only on the happy path, not in a `finally`/`defer`/`using`, so an early return or throw leaks it.
+**Pattern**: a connection, file handle, stream, lock, or cursor opened and not reliably closed, released only on the happy path, not in a `finally`/`defer`/`using`, so an early return or throw leaks it.
 
 **Why it's a tell**: the open is obvious; the guaranteed close is the part that requires thinking about every exit.
 
@@ -88,7 +88,7 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 ### 7. Dead or duplicate code path
 
-**Pattern**: two implementations/handlers for the same responsibility, one of them unused — or an edit made to the copy that isn't wired up. New behavior added to the dead one silently does nothing.
+**Pattern**: two implementations/handlers for the same responsibility, one of them unused, or an edit made to the copy that isn't wired up. New behavior added to the dead one silently does nothing.
 
 **Why it's a tell**: when there are two plausible files, the wrong one gets edited; nobody deletes the loser. (This catalogue's home repo lost hours to routing added to a dead handler while the live one was elsewhere.)
 
@@ -106,7 +106,7 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 **Detect**: `try { real() } catch { return DEFAULT }`; degraded paths with no metric/log/flag marking that they fired.
 
-**Fix**: fall back if the product needs it, but make it *observable* — log/metric the fallback, and surface degraded state where it matters. A fallback nobody can see is a failure nobody can fix.
+**Fix**: fall back if the product needs it, but make it *observable*, log/metric the fallback, and surface degraded state where it matters. A fallback nobody can see is a failure nobody can fix.
 
 ---
 
@@ -120,11 +120,11 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 **Detect**: error branches that return success codes; catch-alls returning 500 for validation; `{ error }` bodies with 2xx status.
 
-**Fix**: map outcomes to status families — 2xx success, 4xx caller's fault (400/401/403/404/409/422), 5xx server's fault. Clients and infra (retries, alerts, caches) depend on this being honest.
+**Fix**: map outcomes to status families, 2xx success, 4xx caller's fault (400/401/403/404/409/422), 5xx server's fault. Clients and infra (retries, alerts, caches) depend on this being honest.
 
 ### 10. Inconsistent error shape
 
-**Pattern**: every endpoint invents its own error format — `{error}` here, `{message}` there, a bare string somewhere else.
+**Pattern**: every endpoint invents its own error format, `{error}` here, `{message}` there, a bare string somewhere else.
 
 **Why it's a tell**: each handler written in isolation, no shared contract.
 
@@ -134,13 +134,13 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 ### 11. Unbounded result set / missing pagination
 
-**Pattern**: a list endpoint or query that returns everything — no limit, no pagination — so it's fine with 10 rows and falls over at 10 million.
+**Pattern**: a list endpoint or query that returns everything, no limit, no pagination, so it's fine with 10 rows and falls over at 10 million.
 
 **Why it's a tell**: `findAll()` is shorter than designing pagination.
 
 **Detect**: list endpoints/queries with no limit/cursor/page; `SELECT *` with no `LIMIT`; returning a full collection to the client.
 
-**Fix**: bound every list — limit + cursor/offset pagination, and a sane default page size. Apply the same to internal fan-out queries.
+**Fix**: bound every list, limit + cursor/offset pagination, and a sane default page size. Apply the same to internal fan-out queries.
 
 **Defer**: query cost → `performance-audit`.
 
@@ -158,13 +158,13 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 ### 13. Non-idempotent retryable write
 
-**Pattern**: a POST/handler that creates or charges with no idempotency guard, on a path that will be retried (network blips, at-least-once queues) — so a retry duplicates the effect.
+**Pattern**: a POST/handler that creates or charges with no idempotency guard, on a path that will be retried (network blips, at-least-once queues), so a retry duplicates the effect.
 
 **Why it's a tell**: idempotency is invisible until a retry doubles an order.
 
 **Detect**: create/charge/send operations reachable from retried callers or queues with no idempotency key, unique constraint, or dedup.
 
-**Fix**: make the write idempotent — idempotency key, natural unique constraint + conflict handling, or dedup window. (If the project has decided idempotency is out of scope, respect that — check for a decision record before flagging.)
+**Fix**: make the write idempotent, idempotency key, natural unique constraint + conflict handling, or dedup window. (If the project has decided idempotency is out of scope, respect that, check for a decision record before flagging.)
 
 ---
 
@@ -178,13 +178,13 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 **Detect**: an `await`/query inside a `for`/`map` over a result set; ORM lazy-loads in a loop; per-item external calls.
 
-**Fix**: batch — one query with `IN (...)`/join, a bulk endpoint, or a dataloader. Where independent, gather concurrently (see #15).
+**Fix**: batch, one query with `IN (...)`/join, a bulk endpoint, or a dataloader. Where independent, gather concurrently (see #15).
 
 **Defer**: `performance-audit`.
 
 ### 15. Sequential awaits that are independent
 
-**Pattern**: `const a = await f(); const b = await g();` where `f` and `g` don't depend on each other — paying the sum of latencies instead of the max.
+**Pattern**: `const a = await f(); const b = await g();` where `f` and `g` don't depend on each other, paying the sum of latencies instead of the max.
 
 **Why it's a tell**: writing them in sequence is the default; noticing they're independent takes a beat.
 
@@ -206,25 +206,25 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 ### 17. Cache/pool/memo with no measured hotspot
 
-**Pattern**: a cache, connection pool tuning, batching, or memoization added speculatively — complexity and a staleness/invalidation surface for a hotspot nobody measured.
+**Pattern**: a cache, connection pool tuning, batching, or memoization added speculatively, complexity and a staleness/invalidation surface for a hotspot nobody measured.
 
 **Why it's a tell**: caching feels like "doing performance" and is easy to add; knowing it's needed requires a profile.
 
 **Detect**: caches/memos on cold or cheap paths; invalidation logic guarding something never shown to be slow.
 
-**Fix**: remove it until a profile justifies it; the simplest correct version first. (Don't strip a cache that's load-bearing — confirm it isn't first.)
+**Fix**: remove it until a profile justifies it; the simplest correct version first. (Don't strip a cache that's load-bearing, confirm it isn't first.)
 
 **Defer**: `overengineering-audit`; before removing, `performance-audit` to confirm it isn't load-bearing.
 
 ### 18. Blocking work on the hot path
 
-**Pattern**: heavy synchronous CPU work, sync IO, or a long unbatched operation inside a request handler / event loop tick — stalling everything else on the thread.
+**Pattern**: heavy synchronous CPU work, sync IO, or a long unbatched operation inside a request handler / event loop tick, stalling everything else on the thread.
 
 **Why it's a tell**: doing the work inline is simpler than offloading it; the contention only shows under concurrency.
 
 **Detect**: sync file/crypto/parse/compress in a handler; large synchronous loops on the request path; blocking calls on an async runtime.
 
-**Fix**: move it off the hot path — async IO, a worker/queue, streaming, or precomputation.
+**Fix**: move it off the hot path, async IO, a worker/queue, streaming, or precomputation.
 
 ---
 
@@ -232,7 +232,7 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 ### 19. Unparameterized / string-built query
 
-**Pattern**: a query assembled by string concatenation/interpolation with untrusted input — SQL/NoSQL/command injection.
+**Pattern**: a query assembled by string concatenation/interpolation with untrusted input, SQL/NoSQL/command injection.
 
 **Why it's a tell**: string-building a query is the most direct way to express it and the most dangerous.
 
@@ -240,11 +240,11 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 **Fix**: parameterized queries / prepared statements / the ORM's safe API; never interpolate input into a query or command.
 
-**Defer**: `security-review` (this is a vulnerability, not just a smell — escalate it).
+**Defer**: `security-review` (this is a vulnerability, not just a smell, escalate it).
 
 ### 20. Missing transaction across a multi-write invariant
 
-**Pattern**: two+ writes that must both succeed (debit + credit, order + line items) done as separate statements with no transaction — a crash between them leaves the data inconsistent.
+**Pattern**: two+ writes that must both succeed (debit + credit, order + line items) done as separate statements with no transaction, a crash between them leaves the data inconsistent.
 
 **Why it's a tell**: writing the statements in sequence is natural; wrapping them in a transaction is the deliberate step.
 
@@ -254,7 +254,7 @@ A finding's *reach* can raise its severity: a Minor pattern on a hot path or a c
 
 ### 21. Missing constraint behind a uniqueness/shape assumption
 
-**Pattern**: code assumes a column is unique / a relation exists, but the schema doesn't enforce it — the invariant lives only in app code that races (see #5).
+**Pattern**: code assumes a column is unique / a relation exists, but the schema doesn't enforce it, the invariant lives only in app code that races (see #5).
 
 **Detect**: app-level uniqueness checks with no DB unique index; FK relationships not enforced; nullable columns the code treats as required.
 

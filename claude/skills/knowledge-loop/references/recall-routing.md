@@ -1,4 +1,4 @@
-# Recall Routing — Which Query to Use
+# Recall Routing, Which Query to Use
 
 The `recall` skill documents three knowledge sources + their decision table. Rather than duplicate that guide here, **use `recall` as the canonical routing source**.
 
@@ -13,5 +13,5 @@ The `recall` skill documents three knowledge sources + their decision table. Rat
 
 ## See also
 
-- `~/.claude/skills/recall/SKILL.md` — full decision table + parallel fan-out patterns.
-- `standards/knowledge-brain.md §5` — when RAGLight lands, this routing may shift.
+- `~/.claude/skills/recall/SKILL.md`, full decision table + parallel fan-out patterns.
+- `standards/knowledge-brain.md §5`, when RAGLight lands, this routing may shift.

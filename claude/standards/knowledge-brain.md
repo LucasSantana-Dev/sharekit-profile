@@ -13,7 +13,7 @@ Related: [[adr_0029_cross_project_shared_brain]], [[homelab_dashboard_audit_2026
 BRAIN="${DEV_ROOT:-$HOME/dev}/knowledge-brain"   # vault root
 $BRAIN/memory/                       # memory .md files + MEMORY.md index
 $BRAIN/graphs/<project>/graph.json   # per-project graph snapshots
-SYM="$HOME/.claude/projects/-Volumes-External-HD-Desenvolvimento/memory"  # -> $BRAIN/memory
+SYM="$HOME/.claude/projects/-home-user-dev/memory"  # -> $BRAIN/memory
 ```
 
 GitHub remote: `<github-user>/knowledge-brain`.

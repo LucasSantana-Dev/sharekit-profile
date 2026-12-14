@@ -32,31 +32,31 @@ Replaces the manual `/resume --brief` → `/next-priority` → `/pr-merge-readin
 
 ## Workflow
 
-### Phase 1 — Brief (always)
+### Phase 1, Brief (always)
 Invoke `resume --brief` for the compact 600-900 token bootstrap:
 - Open handoff via `handoffs list` (not only legacy latest.md): picks and states why in one line when several are open
 - Top 3 RAG hits scoped to current repo
 - Git status one-liner
 - Most recent memory note
 
-### Phase 2 — Decide priority (always)
+### Phase 2, Decide priority (always)
 Invoke `next-priority` to rank the highest-value safe action:
 - Open PRs awaiting your action
 - Failing CI on your branches
 - Recently committed work that needs verification
 - Drafted plans that haven't started
 
-### Phase 3 — PR queue (always — quick, batched)
+### Phase 3, PR queue (always, quick, batched)
 Invoke `pr-merge-readiness --batch --quick` for a table across all my open PRs:
 - Provisional MERGE / WAIT / FIX verdict per PR (base signals only)
 - State, CI and age (days since update) per PR
 
-### Phase 4 — Context pack (conditional)
+### Phase 4, Context pack (conditional)
 If `next-priority` returned a work item AND prompt mentions implement/refactor/fix:
 - Invoke `context-pack` (or note that `auto-context-pack` already fired this prompt)
 to load relevant code, standards, prior decisions
 
-### Phase 5 — Recommend the first action
+### Phase 5, Recommend the first action
 Synthesize Phase 1-4 into one recommendation:
 ```
 Today's first move: <specific action>
@@ -69,7 +69,7 @@ Today's first move: <specific action>
 
 Single one-page brief:
 ```
-SESSION BOOTSTRAP — <date>
+SESSION BOOTSTRAP, <date>
 
 Where you left off (resume --brief):
   Last handoff: <path, age> ✅ DONE
@@ -87,7 +87,7 @@ PR queue (pr-merge-readiness --batch --quick):
 Recommended first action:
   <specific concrete action> ✅ DONE
   Suggested skill: </skill-name>
-  Snapshot:              (none — bootstrap is orientation only)
+  Snapshot:              (none, bootstrap is orientation only)
   Open watch:            (none)
 ```
 
@@ -95,13 +95,13 @@ Recommended first action:
 
 - One-page bootstrap brief (target ≤1500 tokens including embedded RAG hits)
 - Specific recommended next action with skill suggestion
-- No commits, no edits, no merges — purely orientation
+- No commits, no edits, no merges, purely orientation
 
 ## Failure / Stop Conditions
 
 - No active repo / project detected → minimal brief with "no context to bootstrap"
 - All sub-skills error → fall back to bare git status + git log -5
-- Never invoke any work-doing skill from inside session-bootstrap — it's
+- Never invoke any work-doing skill from inside session-bootstrap, it's
   recommendation-only; user (or auto-chain follow-up) drives execution
 
 Snapshot:

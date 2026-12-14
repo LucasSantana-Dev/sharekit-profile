@@ -1,6 +1,6 @@
 # Backlog Skill Workflow Details
 
-## Phase 1 — Discover (parallel)
+## Phase 1, Discover (parallel)
 
 ### Discovery Shell Script
 
@@ -33,10 +33,10 @@ This script collects:
   - everything else → bug (conservative default)
 
 - `ecosystem-health` `dirty_status=⚠️` for the active repo → MEDIUM tech-debt finding ("uncommitted changes on tracked branch")
-- TODO/FIXME hotspots from `discover.sh` → LOW tech-debt findings (top 10 by clustering — group same-file markers into one finding)
+- TODO/FIXME hotspots from `discover.sh` → LOW tech-debt findings (top 10 by clustering, group same-file markers into one finding)
 - "Closed without fix" pattern (closed with `not_planned` AND mentioned in recent commit/PR) → MEDIUM bug finding
 
-## Phase 2 — Categorize, dedup, rank
+## Phase 2, Categorize, dedup, rank
 
 ### Finding Normalization Schema
 
@@ -51,13 +51,13 @@ This script collects:
   "acceptance_criteria": ["criterion 1", "criterion 2"],
   "dedup_key": "audit-deep:<root-cause>:<scope> | code-marker:<file>:<line>",
   "value_score": "integer 1-5 (see Value Scoring Rubric below)",
-  "value_justification": "string — one sentence explaining the user/business impact of completing this"
+  "value_justification": "string, one sentence explaining the user/business impact of completing this"
 }
 ```
 
 ### Value Scoring Rubric
 
-`value_score` measures the concrete benefit delivered when this item is **done** — independent of how severe or urgent the problem is. Score it honestly:
+`value_score` measures the concrete benefit delivered when this item is **done**, independent of how severe or urgent the problem is. Score it honestly:
 
 | Score | Meaning | Examples |
 |-------|---------|---------|
@@ -67,7 +67,7 @@ This script collects:
 | 2 | Internal DX / developer-only improvement | Faster CI, cleaner code, better logs |
 | 1 | Cosmetic or nice-to-have, no clear user impact | README nit, comment typo, unused import |
 
-The value score is **not** the same as severity — a critical security vuln with no users yet might score 2; a medium UX bug that 500 users hit daily scores 5. Think: "If this ships, who benefits and how much?"
+The value score is **not** the same as severity, a critical security vuln with no users yet might score 2; a medium UX bug that 500 users hit daily scores 5. Think: "If this ships, who benefits and how much?"
 
 ### Effort Estimation Rules
 
@@ -87,9 +87,9 @@ Run via:
 ```
 
 Verdict per finding:
-- `skip` — exact dedup_key match in an open issue body (silent skip; link as "previously surfaced as #N" in reconcile)
-- `duplicate-of` — fuzzy title match (Levenshtein ≥ 0.85) against an open issue without our `backlog-skill` label. Flagged with `[DUP? #N]` in Phase 3 for user confirmation.
-- `new` — propose normally
+- `skip`, exact dedup_key match in an open issue body (silent skip; link as "previously surfaced as #N" in reconcile)
+- `duplicate-of`, fuzzy title match (Levenshtein ≥ 0.85) against an open issue without our `backlog-skill` label. Flagged with `[DUP? #N]` in Phase 3 for user confirmation.
+- `new`, propose normally
 
 ### ROI Score Formula
 
@@ -105,12 +105,12 @@ urgency:          base=1.0
                   +0.3 if finding is in a reverted area (from discover.sh PR revert scan)
                   +0.2 if the finding matches a deferred item from Phase 0 prior snapshot
                   −0.3 per run this category was rejected in Phase 0 approval history
-                       (floor 0.5; never fully suppresses a finding — user still sees it)
+                       (floor 0.5; never fully suppresses a finding, user still sees it)
 ```
 
 The `value_score` multiplier is the most powerful lever in the formula: a finding with value=5 scores 5× more than the same finding with value=1, regardless of severity. This intentionally biases the list toward things users will actually notice.
 
-**Category penalty from approval history:** Phase 0 loads prior approval decisions (see memory-integration.md). For each category where the user rejected ≥60% of proposals across ≥2 prior runs, apply −0.3/run urgency penalty. Cap at −0.9 total (never fully suppress). Surface the penalty visibly in Phase 3: *"Note: 'docs' has 100% rejection rate across 3 runs — items shown but deprioritized. Add 'docs' to Phase 3 response to override."*
+**Category penalty from approval history:** Phase 0 loads prior approval decisions (see memory-integration.md). For each category where the user rejected ≥60% of proposals across ≥2 prior runs, apply −0.3/run urgency penalty. Cap at −0.9 total (never fully suppress). Surface the penalty visibly in Phase 3: *"Note: 'docs' has 100% rejection rate across 3 runs, items shown but deprioritized. Add 'docs' to Phase 3 response to override."*
 
 Quick win threshold: `effort == xs AND severity >= medium AND value_score >= 3`.
 Quick wins float to the top of the Phase 3 proposal table regardless of absolute ROI score.
@@ -119,7 +119,7 @@ Sort findings descending by ROI. Apply `max_findings_per_run` cap (default 25).
 
 ### Theme Grouping (Phase 3 display)
 
-Before rendering the proposal table, cluster findings into 3–6 named themes based on category + file-path prefix + semantic similarity of titles. Themes make it easier to plan sprint focus — you can approve a whole theme rather than individual rows.
+Before rendering the proposal table, cluster findings into 3-6 named themes based on category + file-path prefix + semantic similarity of titles. Themes make it easier to plan sprint focus, you can approve a whole theme rather than individual rows.
 
 **Clustering heuristic (lightweight, no embeddings needed):**
 1. Group by category first (security → "Security hardening", perf → "Performance", test → "Test coverage", etc.)
@@ -133,7 +133,7 @@ Before rendering the proposal table, cluster findings into 3–6 named themes ba
 
 Show items within each theme sorted by ROI descending. Global numbering (#1, #2…) is preserved across themes so user can still approve by number.
 
-## Phase 3 — Propose (interactive, gated)
+## Phase 3, Propose (interactive, gated)
 
 ### Proposal Table Format
 
@@ -156,11 +156,11 @@ Render as themed sections (see Theme Grouping above). Within each theme, one row
  4 |  2.0 |  2  | Remove unused lodash dep from bundle        | perf     | medium   | xs  | src/utils/format.ts:1
      Value: Shrinks bundle by ~25kB; marginal improvement, mainly internal quality
 
-━━━ ⚠️  Docs [deprioritized — 100% rejection rate, 3 runs] ━━━
+━━━ ⚠️  Docs [deprioritized, 100% rejection rate, 3 runs] ━━━
  …
 ```
 
-The `Val` column (1-5) lets you scan delivery value at a glance. The `Value:` line answers "so what?" — what changes for users when this ships.
+The `Val` column (1-5) lets you scan delivery value at a glance. The `Value:` line answers "so what?", what changes for users when this ships.
 
 ### Sprint budget selection (if `--budget` or budget phrase detected)
 
@@ -189,26 +189,26 @@ If no budget was specified, skip this block entirely.
 ```
 Approve which? Reply with:
   • a list like "1,3,5-8"
-  • "all"           — approve every row
-  • "none"          — abort cleanly
-  • "cat:feature"   — approve every row in that category
-  • "sev:high+"     — approve critical & high only
-  • "top:N"         — approve the top N by ROI
-  • "theme:<name>"  — approve all items in a named theme
+  • "all", approve every row
+  • "none", abort cleanly
+  • "cat:feature", approve every row in that category
+  • "sev:high+", approve critical & high only
+  • "top:N", approve the top N by ROI
+  • "theme:<name>", approve all items in a named theme
 
 For budget mode, additionally:
-  • "budget: ok"    — confirm the suggested subset
-  • "budget: 1,4,5" — override with specific items
+  • "budget: ok", confirm the suggested subset
+  • "budget: 1,4,5", override with specific items
 
 For any [DUP? #N] row included in your approval, reply also with one of:
-  • "keep dup"      — create new issue anyway
-  • "skip dup"      — drop those rows
-  • "comment dup"   — leave a comment on the existing issue instead (no new issue)
+  • "keep dup", create new issue anyway
+  • "skip dup", drop those rows
+  • "comment dup", leave a comment on the existing issue instead (no new issue)
 ```
 
 Block until response. No GitHub writes happen before this gate.
 
-## Phase 4 — Spec generation (features only, conditional)
+## Phase 4, Spec generation (features only, conditional)
 
 For each approved finding where `category == feature`:
 
@@ -222,15 +222,15 @@ For each approved finding where `category == feature`:
    ```
 3. Capture returned spec folder: `docs/specs/YYYY-MM-DD-<slug>/`
 4. Append finding-specific content into `docs/specs/YYYY-MM-DD-<slug>/spec.md` under:
-   - `## Goal` — from finding's title + suggested_approach
-   - `## Context` — from evidence list
-   - `## Approach` — expand suggested_approach into bullets
-   - `## Verification` — from acceptance_criteria
+   - `## Goal`, from finding's title + suggested_approach
+   - `## Context`, from evidence list
+   - `## Approach`, expand suggested_approach into bullets
+   - `## Verification`, from acceptance_criteria
 5. Stash mapping `slug → spec_path` for Phase 6 post-processing
 
 Skip condition: if no features in approved set, mark `Spec: (skipped: no features approved)` in reconcile.
 
-## Phase 5 — Write plan file
+## Phase 5, Write plan file
 
 Generate `.claude/backlog/<YYYY-MM-DD>.md`. See `output-patterns.md` for plan file template structure.
 
@@ -239,9 +239,9 @@ Tier-to-phase mapping:
 - Phase 2 = `severity == medium`
 - Phase 3 = `severity == low`
 
-## Phase 6 — Create issues (via plan-to-issues + post-processing)
+## Phase 6, Create issues (via plan-to-issues + post-processing)
 
-### Step 6a — Idempotent label creation
+### Step 6a, Idempotent label creation
 
 ```bash
 for label in backlog-skill \
@@ -257,7 +257,7 @@ Label colors:
 - Category: neutral grey (AAAAAA)
 - Effort: xs=C2E0C6, s=BFD4F2, m=FBCA04, l=D93F0B
 
-### Step 6b — Issue creation
+### Step 6b, Issue creation
 
 Invoke via Skill tool:
 ```
@@ -266,7 +266,7 @@ Invoke via Skill tool:
 
 Captures mapping file: `~/.claude/plans/<basename>.issues.md` (Task | Issue URL | Title).
 
-### Step 6c — Per-issue post-processing
+### Step 6c, Per-issue post-processing
 
 For each created issue:
 
@@ -287,7 +287,7 @@ Also append dedup metadata footer:
 <sub>Surfaced by `/backlog` on YYYY-MM-DD. Dedup key: `<dedup_key>`.</sub>
 ```
 
-Failed creations are NOT rolled back — marked `(failed: <reason>)` in reconciliation. Plan file remains as durable artifact for manual recovery.
+Failed creations are NOT rolled back, marked `(failed: <reason>)` in reconciliation. Plan file remains as durable artifact for manual recovery.
 
 ### Comment-on-existing handling
 
@@ -297,9 +297,9 @@ From Phase 3 `comment dup` choices:
 gh issue comment <existing-num> --body "Re-surfaced by /backlog YYYY-MM-DD with new evidence: ..."
 ```
 
-## Phase 7 — Add to Project board
+## Phase 7, Add to Project board
 
-### Step 7a — Resolve target board
+### Step 7a, Resolve target board
 
 ```bash
 BOARD_JSON=$(~/.claude/skills/backlog/scripts/board.sh resolve)
@@ -310,7 +310,7 @@ BOARD_SOURCE=$(echo "$BOARD_JSON" | jq -r '.source')
 
 If `BOARD_SOURCE == "missing"`: ask user to create board. On `y`: create via `gh project create --owner @me --title 'Active Backlog'`, save URL to `.claude/backlog-config.json`.
 
-### Step 7b — Ensure fields exist
+### Step 7b, Ensure fields exist
 
 ```bash
 ~/.claude/skills/backlog/scripts/board.sh ensure-fields "$BOARD_NUM"
@@ -318,7 +318,7 @@ If `BOARD_SOURCE == "missing"`: ask user to create board. On `y`: create via `gh
 
 Idempotently creates: Priority (P0, P1, P2, P3), Effort (XS, S, M, L), Repo (TEXT).
 
-### Step 7c — Add each created issue as a card
+### Step 7c, Add each created issue as a card
 
 ```bash
 for finding in $approved_findings_sorted_by_roi_desc; do
@@ -329,9 +329,9 @@ done
 
 Returns each item-id on success. Failures logged and marked in reconcile.
 
-## Phase 8 — Snapshot, memory, queue
+## Phase 8, Snapshot, memory, queue
 
-### Step 8a — Append run summary
+### Step 8a, Append run summary
 
 Append to `.claude/backlog/<YYYY-MM-DD>.md`:
 
@@ -345,11 +345,11 @@ Append to `.claude/backlog/<YYYY-MM-DD>.md`:
 - Specs: <S> features → <list of paths>
 ```
 
-### Step 8b — Save run memory
+### Step 8b, Save run memory
 
 Write to `~/.claude/projects/-Users-<github-user>/memory/backlog_<repo-slug>_<YYYY-MM-DD>.md`.
 
-### Step 8c — Queue `/next-priority`
+### Step 8c, Queue `/next-priority`
 
 Suggest invoking `/next-priority` to pick top-ROI item. Per composite-contract.md: declared explicitly, NOT silently invoked.
 

@@ -13,7 +13,7 @@ Plan: Draft change plan (files to touch, approach, tests to write/update)
   ↓
 Execute: Write code changes (maker agent, worktree isolated if parallel)
   ↓
-Verify: Run test suite — pass = done; fail = read error
+Verify: Run test suite, pass = done; fail = read error
   ↓ fail
 Iterate: Read error, patch code, re-test (max 3 retries)
   ↓ pass (or escalate after 3 failures)
@@ -98,11 +98,11 @@ Parallel specialists (fleet):
   - Test health checker (Explore agent)
   - Dependency auditor (Explore agent)
   ↓
-Critic: Challenges top findings — severity calibration, accepted risks
+Critic: Challenges top findings, severity calibration, accepted risks
   ↓
 Verify: Any P0/P1 findings? → alert human immediately
   ↓ no critical findings
-Iterate: (not applicable — audit is one-pass)
+Iterate: (not applicable, audit is one-pass)
   ↓
 DONE: Write audit snapshot to memory, post summary to Slack/Linear
 ```

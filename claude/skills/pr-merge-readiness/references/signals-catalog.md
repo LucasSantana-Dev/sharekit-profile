@@ -36,7 +36,7 @@ gh pr checks "$PR" --json name,state,conclusion,detailsUrl
 
 | State | Status |
 |---|---|
-| Any `FAILURE` | `FAIL` — list failing check names and details URL |
+| Any `FAILURE` | `FAIL`, list failing check names and details URL |
 | Any `IN_PROGRESS`/`PENDING` | `WARN` ("CI still running") |
 | All `SUCCESS` | `PASS` |
 
@@ -55,8 +55,8 @@ gh pr view "$PR" --json reviewDecision,reviewRequests
 | Decision | Status |
 |---|---|
 | `APPROVED` | `PASS` |
-| `CHANGES_REQUESTED` | `FAIL` — list reviewer names + summary of requested changes |
-| `REVIEW_REQUIRED` | `WARN` — list reviewers awaiting response |
+| `CHANGES_REQUESTED` | `FAIL`, list reviewer names + summary of requested changes |
+| `REVIEW_REQUIRED` | `WARN`, list reviewers awaiting response |
 | No required reviewers | `SKIP` |
 
 ---
@@ -71,8 +71,8 @@ BEHIND=$(git rev-list --count \
 
 | Commits behind | Status |
 |---|---|
-| >200 | `FAIL` — "very stale; rebase required" |
-| >50 | `WARN` — "rebase recommended" |
+| >200 | `FAIL`, "very stale; rebase required" |
+| >50 | `WARN`, "rebase recommended" |
 | ≤50 | `PASS` |
 
 ---
@@ -112,7 +112,7 @@ gh pr view "$PR" --json additions,deletions,changedFiles
 | Lines of code | Files | --strict=false | --strict=true |
 |---|---|---|---|
 | <300 LOC | <10 | `PASS` | `PASS` |
-| 300–1000 LOC | 10–25 | `WARN` ("large — verify scope") | `FAIL` |
+| 300-1000 LOC | 10-25 | `WARN` ("large, verify scope") | `FAIL` |
 | >1000 LOC | >25 | `WARN` | `FAIL` |
 
 ---

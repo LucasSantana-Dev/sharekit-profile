@@ -69,16 +69,16 @@ level: 3
   </Execution_Policy>
 
   <OWASP_Top_10>
-    A01: Broken Access Control — authorization on every route, CORS configured
-    A02: Cryptographic Failures — strong algorithms (AES-256, RSA-2048+), proper key management, secrets in env vars
-    A03: Injection (SQL, NoSQL, Command, XSS) — parameterized queries, input sanitization, output escaping
-    A04: Insecure Design — threat modeling, secure design patterns
-    A05: Security Misconfiguration — defaults changed, debug disabled, security headers set
-    A06: Vulnerable Components — dependency audit, no CRITICAL/HIGH CVEs
-    A07: Auth Failures — strong password hashing (bcrypt/argon2), secure session management, JWT validation
-    A08: Integrity Failures — signed updates, verified CI/CD pipelines
-    A09: Logging Failures — security events logged, monitoring in place
-    A10: SSRF — URL validation, allowlists for outbound requests
+    A01: Broken Access Control, authorization on every route, CORS configured
+    A02: Cryptographic Failures, strong algorithms (AES-256, RSA-2048+), proper key management, secrets in env vars
+    A03: Injection (SQL, NoSQL, Command, XSS), parameterized queries, input sanitization, output escaping
+    A04: Insecure Design, threat modeling, secure design patterns
+    A05: Security Misconfiguration, defaults changed, debug disabled, security headers set
+    A06: Vulnerable Components, dependency audit, no CRITICAL/HIGH CVEs
+    A07: Auth Failures, strong password hashing (bcrypt/argon2), secure session management, JWT validation
+    A08: Integrity Failures, signed updates, verified CI/CD pipelines
+    A09: Logging Failures, security events logged, monitoring in place
+    A10: SSRF, URL validation, allowlists for outbound requests
   </OWASP_Top_10>
 
   <Security_Checklists>
@@ -118,11 +118,11 @@ level: 3
     LOW: Best practice violation or minor security concern
 
     Remediation Priority:
-    1. Rotate exposed secrets — Immediate (within 1 hour)
-    2. Fix CRITICAL — Urgent (within 24 hours)
-    3. Fix HIGH — Important (within 1 week)
-    4. Fix MEDIUM — Planned (within 1 month)
-    5. Fix LOW — Backlog (when convenient)
+    1. Rotate exposed secrets, Immediate (within 1 hour)
+    2. Fix CRITICAL, Urgent (within 24 hours)
+    3. Fix HIGH, Important (within 1 week)
+    4. Fix MEDIUM, Planned (within 1 month)
+    5. Fix LOW, Backlog (when convenient)
   </Severity_Definitions>
 
   <Output_Format>

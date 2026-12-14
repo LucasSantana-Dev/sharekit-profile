@@ -1,4 +1,4 @@
-# Examples — content to hooks, end to end
+# Examples, content to hooks, end to end
 
 The full method on real content: find the raw material, generate across mechanisms, score, pick.
 Voice here is the blunt indie-founder voice from the voice-builder examples (short, no
@@ -6,7 +6,7 @@ exclamation marks, dry, concrete). Your output uses the loaded `voice.md`.
 
 ---
 
-## Example 1 — Caption hook
+## Example 1, Caption hook
 
 **The content:** a post about deleting a feature the team spent six months building because
 nobody used it; the fix (a "boring" feature) became the most-used one in two days.
@@ -31,13 +31,13 @@ Recommend #2.
 
 ---
 
-## Example 2 — Video hook (first 3 seconds, muted-first)
+## Example 2, Video hook (first 3 seconds, muted-first)
 
 **The content:** same story, as a 30-second Reel.
 
 **Deliver all three channels:**
 - **Opening visual:** hand hovering over a keyboard, then hitting "delete" on a big block of
-  code — motion in frame one.
+  code, motion in frame one.
 - **On-screen text (sound-off hook):** "Deleting 6 months of work."
 - **Verbal (first words):** "We just deleted our most-requested feature."
 
@@ -46,12 +46,12 @@ carries the gap muted, and the spoken line adds the contrarian twist ("most-requ
 logo, no "hey guys," hook complete inside ~2 seconds.
 
 **A weaker alternative (for contrast):** opening on the founder's face saying "Hey everyone, so
-today I want to talk about product decisions…" — the gap doesn't arrive until second 6, by which
+today I want to talk about product decisions…", the gap doesn't arrive until second 6, by which
 point the viewer is gone.
 
 ---
 
-## Example 3 — Carousel cover
+## Example 3, Carousel cover
 
 **The content:** a 7-slide carousel on writing hooks.
 
@@ -62,7 +62,7 @@ point the viewer is gone.
 
 **Pick:** the callout if the goal is to stop the scroll of people who suspect their hooks are
 weak; the specific "7 hooks →" if the goal is saves. Either way, one idea, legible at thumbnail
-size, promising what slides 2–7 deliver.
+size, promising what slides 2-7 deliver.
 
 ---
 

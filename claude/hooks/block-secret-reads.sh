@@ -88,7 +88,7 @@ def s(v): return CTRL.sub(' ', v if isinstance(v,str) else '')
 
 # TOKENISE RESPECTING QUOTES, NOT BY SPLITTING ON SPACES. Splitting on spaces cut
 #   cat "${DEV_ROOT:-$HOME/dev}/x/<long name>"
-# into `/Volumes/External` and `HD/x/<long name>`; the second fragment does not start with a
+# into two fragments at the space; the second fragment does not start with a
 # slash, does not exist relative to the cwd, so the existence exemption never applied and an
 # ordinary read of this machine's own working directory was refused as a credential. On this
 # machine nearly every path carries that space.
@@ -347,7 +347,7 @@ mask_script="${CLAUDE_PLUGIN_ROOT:-$HOME/.claude}/scripts/omniroute-mask-secrets
 # maskSecret's LONG_TOKEN rule is /\b[A-Za-z0-9_-]{40,}\b/, which also matches a long
 # FILENAME or path component. A memory note named
 # gotcha_rag_nightly_regression_false_positive_launchd_fda_2026-08-15.md and a session dir
-# named -Volumes-External-HD-Desenvolvimento-<project-a> were each refused as a pasted
+# named -home-user-dev-<project-a> were each refused as a pasted
 # credential. Only that ONE rule misfires on paths; sk-/ak-/pk-/Bearer/header shapes never
 # do. So the exemption below neutralises long runs inside a path and leaves everything else
 # in the word scannable. The secret-bearing PATH rules above are untouched.

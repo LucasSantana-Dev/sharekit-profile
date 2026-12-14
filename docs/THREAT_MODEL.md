@@ -1,4 +1,4 @@
-# Threat Model — sharekit-profile
+# Threat Model, sharekit-profile
 
 > Committed security artifact. Covers the primary attack surfaces of the operator harness: credential exposure, shell injection, SSRF, path traversal, MCP scope creep, AI attribution leakage, and PR automation bypass.
 
@@ -18,7 +18,7 @@
 - `PreToolUse` hook blocks reads to `~/.ssh`, `~/.aws`, `/etc` protected paths
 - `.gitignore` excludes `.env`, `*.pem`, `credentials.json`, and similar patterns
 - RAG indexer excludes secret-pattern files (`.env`, `secrets/`, `credentials/`)
-- `mcp-policy.json` sets `defaultDeny: true` — MCP servers must be explicitly approved
+- `mcp-policy.json` sets `defaultDeny: true`, MCP servers must be explicitly approved
 - Dangerous pattern regex in `mcp-policy.json` catches `curl` with inline tokens
 
 **Severity:** Critical
@@ -37,7 +37,7 @@
 **Mitigation:**
 - All hook scripts use `"$variable"` quoting (never unquoted interpolation)
 - Hooks live in `~/.claude/hooks/` (user-owned, not world-writable)
-- Hook timeout enforced at 3-5s — limits blast radius of runaway scripts
+- Hook timeout enforced at 3-5s, limits blast radius of runaway scripts
 - `PreToolUse` dangerous pattern filter blocks `curl|bash`, `sudo rm`, and similar before they execute
 - `mcp-policy.json` sets `allowShell: false` by default
 
@@ -55,7 +55,7 @@
 - MCP `fetch` server used to probe `localhost:*` ports
 
 **Mitigation:**
-- `mcp-policy.json` sets `allowNetwork: false` by default — network access governed at tool layer
+- `mcp-policy.json` sets `allowNetwork: false` by default, network access governed at tool layer
 - `fetch` MCP server is in `approvedServers` but subject to `defaultDeny: true` policy
 - `PreToolUse` hook can block URLs matching internal IP ranges (`10.*`, `172.16.*`, `192.168.*`, `169.254.*`)
 - Agent instructions explicitly forbid fetching cloud metadata endpoints
@@ -74,8 +74,8 @@
 - MCP `filesystem` server used to access files outside allowed directories
 
 **Mitigation:**
-- `mcp-policy.json` sets `allowFileWrite: false` by default — write access governed at tool layer
-- `filesystem` MCP server removed 2026-07-30 (CLI-first policy) — native Read/Write/Edit tools plus `PreToolUse` hooks are the only file path, all path-guarded
+- `mcp-policy.json` sets `allowFileWrite: false` by default, write access governed at tool layer
+- `filesystem` MCP server removed 2026-07-30 (CLI-first policy), native Read/Write/Edit tools plus `PreToolUse` hooks are the only file path, all path-guarded
 - Storage policy invariant constrains new file creation to `${DEV_ROOT}/`
 - `PreToolUse` hook blocks writes to protected paths (`~/.ssh`, `/etc`, system directories)
 
@@ -93,7 +93,7 @@
 - Tool permissions drift from documented policy as servers are reconfigured
 
 **Mitigation:**
-- `mcp-policy.json` uses `defaultDeny: true` — every server must be explicitly approved
+- `mcp-policy.json` uses `defaultDeny: true`, every server must be explicitly approved
 - `approvedServers` list is version-controlled and reviewed in PRs
 - `maxToolCallsPerTurn: 80` limits blast radius per session turn
 - `toolTimeoutMs: 300000` (5 min) prevents runaway tool chains
@@ -117,7 +117,7 @@
 - Constitution invariant `no-ai-attribution` is a protected invariant (rank 1)
 - Agent instructions explicitly forbid AI attribution in all git/GitHub artifacts
 - Commit message hooks can be configured to reject commits containing known AI attribution patterns
-- Author of record is always the operator — agents are tools, not contributors
+- Author of record is always the operator, agents are tools, not contributors
 
 **Severity:** Medium (integrity/reputation risk, not data loss)
 
@@ -125,7 +125,7 @@
 
 ## 7. PR Automation Bypass
 
-**Threat:** Agent automates actions on PRs that should require human review — merging PRs with human comments, acting on another person's PR, or bypassing review requirements.
+**Threat:** Agent automates actions on PRs that should require human review, merging PRs with human comments, acting on another person's PR, or bypassing review requirements.
 
 **Attack Vector:**
 - Agent squash-merges a PR that has unresolved review comments from a human reviewer
@@ -154,12 +154,12 @@ permissions (policy).
 
 | OWASP item | Threat | Control (existing) | Layer | Status |
 |------------|--------|--------------------|-------|--------|
-| ASI01 Agent Goal Hijack — Direct | User prompt injection redirects agent goals (user input directly influences behavior) | `transcript-scanner.sh` (6 injection tells), prompt structure (role-based isolation), instruction layering | hooks | Covered: advisory detection, no sandbox |
-| ASI01 Agent Goal Hijack — Indirect | Malicious content in RAG-ingested docs, web fetches, or MCP tool output redirects goals | None (architectural gap) | N/A | Gap: static regex scanners (like `transcript-scanner.sh`) cannot catch feedback-optimized or adversarially-tuned payloads (see IterInject research); indirect injection accounts for 85%+ of real-world 2026 agentic attacks per OWASP Q1 2026 assessment |
+| ASI01 Agent Goal Hijack, Direct | User prompt injection redirects agent goals (user input directly influences behavior) | `transcript-scanner.sh` (6 injection tells), prompt structure (role-based isolation), instruction layering | hooks | Covered: advisory detection, no sandbox |
+| ASI01 Agent Goal Hijack, Indirect | Malicious content in RAG-ingested docs, web fetches, or MCP tool output redirects goals | None (architectural gap) | N/A | Gap: static regex scanners (like `transcript-scanner.sh`) cannot catch feedback-optimized or adversarially-tuned payloads (see IterInject research); indirect injection accounts for 85%+ of real-world 2026 agentic attacks per OWASP Q1 2026 assessment |
 | ASI02 Tool Misuse & Exploitation | Dangerous tool invocation (rm -rf, force-push, SQL drops) | `mcp-policy.json` dangerousPatterns, `policy-gate.sh` deterministic deny, `maxToolCallsPerTurn: 80` | policy + hooks | Covered |
 | ASI03 Identity & Privilege Abuse | Wrong-identity commits, token misuse | `check-identity.sh` (`.harness/identity.json`), per-repo git identity guidance | hooks | Covered (2026-07-31) |
-| ASI04 Agentic Supply Chain | Malicious skills/hooks/MCP servers (executable code) | `manifest.json` sha256 fingerprints (CI-checked), `hooks/skill-validate.sh` security pass, `mcp-policy.json` defaultDeny + routingContract, branch protection on all changes | policy + CI | Covered; ahead of GitHub Copilot's name-matching-only MCP allowlist. Gap: no signed manifest, no third-party scanner (SkillSpector-style) — see issue #74 |
-| ASI04 Configuration Injection (CVE-2025-59536) | Malicious `.claude/settings.json` (the active project-level hook config; `claude/settings.json` is its manifest-tracked shipping-artifact copy) loaded without integrity check, altering agent behavior at runtime (CVSS 8.7) | `.harness/mcp-policy.json` gates MCP tool *invocation*, NOT hook definitions or settings integrity; `.harness/manifest.json` fingerprints `claude/settings.json` (the shipping copy) but not the live `.claude/settings.json` | policy | Gap: hook/settings integrity not gated by MCP policy — a compromised or malicious `.claude/settings.json` can register arbitrary hooks without going through MCP allowlist, and isn't covered by the manifest fingerprint since that only checks the shipping copy; fix requires hook-code signing or extending manifest integrity enforcement to the live settings file (related: issue #72 hook-source validation) |
+| ASI04 Agentic Supply Chain | Malicious skills/hooks/MCP servers (executable code) | `manifest.json` sha256 fingerprints (CI-checked), `hooks/skill-validate.sh` security pass, `mcp-policy.json` defaultDeny + routingContract, branch protection on all changes | policy + CI | Covered; ahead of GitHub Copilot's name-matching-only MCP allowlist. Gap: no signed manifest, no third-party scanner (SkillSpector-style), see issue #74 |
+| ASI04 Configuration Injection (CVE-2025-59536) | Malicious `.claude/settings.json` (the active project-level hook config; `claude/settings.json` is its manifest-tracked shipping-artifact copy) loaded without integrity check, altering agent behavior at runtime (CVSS 8.7) | `.harness/mcp-policy.json` gates MCP tool *invocation*, NOT hook definitions or settings integrity; `.harness/manifest.json` fingerprints `claude/settings.json` (the shipping copy) but not the live `.claude/settings.json` | policy | Gap: hook/settings integrity not gated by MCP policy, a compromised or malicious `.claude/settings.json` can register arbitrary hooks without going through MCP allowlist, and isn't covered by the manifest fingerprint since that only checks the shipping copy; fix requires hook-code signing or extending manifest integrity enforcement to the live settings file (related: issue #72 hook-source validation) |
 | ASI05 Unexpected Code Execution | `curl\|sh` installs, dynamic backtick injection in skills | `check-dangerous-patterns.sh`, skill-validate exfil patterns, security_exempt audit trail | hooks | Covered |
 | ASI06 Memory & Context Poisoning | Malicious/stale memory alters future behavior | `memory/` review cadence, `memory-prune` skill, cooperative-mode memory isolation (repo-scoped recall) | policy | Partial: no cross-user scope enforcement yet (issue #68) |
 | ASI07 Insecure Inter-Agent Communication | Subagent fan-out with forged results | Parallel-dispatch contract, verification-subagent pattern (claude-code#29181 mitigation) | policy | Partial: advisory only |

@@ -22,11 +22,11 @@ Drift is **silent.** Retrieval still works, but returns wrong or outdated info.
 
 ## Detect drift
 
-**BLOCKED if External HD unmounted** — report.py embedder cache unreachable; query local sqlite instead.
+**BLOCKED if external disk unmounted**, report.py embedder cache unreachable; query local sqlite instead.
 
 **Check stale count:** Read the drift summary to determine action:
 - <5 stale chunks: normal churn; can wait for next full rebuild
-- 5–20 chunks: fix incrementally today
+- 5-20 chunks: fix incrementally today
 - >20 chunks: full rebuild recommended (faster than 20+ incremental ops)
 
 Run the report script:
@@ -145,6 +145,6 @@ This marks the time drift was last resolved. The sessionstart hook checks this t
 
 ## See also
 
-- `adt-rag-index-rebuild` — full or incremental reindex after drift
-- `adt-rag-quality` — check retrieval quality; zero-hits may indicate drift
-- `adt-rag-inspect` — examine chunks in the database
+- `adt-rag-index-rebuild`, full or incremental reindex after drift
+- `adt-rag-quality`, check retrieval quality; zero-hits may indicate drift
+- `adt-rag-inspect`, examine chunks in the database
