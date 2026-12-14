@@ -1,6 +1,6 @@
 # Session Budget
 
-## Thresholds (absolute tokens, source of truth: `session-budget-guard.sh`)
+## Thresholds (absolute tokens, formula from the unwired `session-budget-guard.sh`)
 
 Measured against tokens still free in the window, not percent used. `session-budget-guard.sh` encodes the formula but is currently unwired, so apply the lines yourself from the statusline `ctx:N%` (percent used):
 

@@ -24,7 +24,6 @@ model-tier-router.sh
 py-resolve.sh
 pre-compact-summary.sh
 protect-files.sh
-rate-limit-watch.sh
 README.md
 reinject-compact.sh
 rtk-bypass.list
@@ -38,7 +37,6 @@ statusline.sh
 memory-extract.sh
 tool-logger.sh
 check-stuck-loop.sh
-check-read-only-subagent.sh
 memory-scope-gate.sh
 computer-use-guard.sh
 hooks.json

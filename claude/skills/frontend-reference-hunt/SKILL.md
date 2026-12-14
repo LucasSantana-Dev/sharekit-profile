@@ -25,14 +25,14 @@ training-data averages (the root cause of slop convergence).
 ## Use When
 
 - A frontend task needs visual direction and no reference board exists yet.
-- A build skill (repaint, frontend-craft) is about to run
+- A build skill (`repaint`) is about to run
   its reference-anchor phase and would otherwise anchor from memory.
 - User asks for UI/UX/motion references, a moodboard, or "what does good look like" for a surface.
 
 ## Do Not Use When
 
 - References already curated this session (reuse the existing board).
-- The task is building or restyling UI itself — hand the board to `repaint` / `frontend-craft`.
+- The task is building or restyling UI itself: hand the board to `repaint`.
 - Pure motion implementation questions — `repaint`'s motion archetypes may suffice without a hunt.
 
 ## Inputs / Prereqs
@@ -132,9 +132,8 @@ training-data averages (the root cause of slop convergence).
 
 ## Related Skills
 
-- `repaint`, `frontend-craft` — consumers of the board (build). `repaint`'s reference
-  library (§D slop) absorbed the retired `ui-expert`/`premium-frontend-ui`/`ai-slop-audit`
-  skills (2026-07-16) and shares the slop-cluster definition used here.
+- `repaint`: consumer of the board (build). Its reference library (§D slop) shares the
+  slop-cluster definition used here.
 - `use-my-browser` — the browsing layer this skill drives.
 
 ## Memory Hooks

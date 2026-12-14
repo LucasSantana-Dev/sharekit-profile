@@ -6,6 +6,11 @@
         "hooks": [
           {
             "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/mode-reminder.sh\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-length-guard.sh\"",
             "timeout": 5
           }
@@ -74,17 +79,6 @@
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/memory-scope-gate.sh\"",
             "timeout": 5,
             "onFailure": "block"
-          }
-        ]
-      }
-    ],
-    "SubagentStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/check-read-only-subagent.sh\"",
-            "timeout": 2
           }
         ]
       }

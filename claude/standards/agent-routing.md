@@ -17,7 +17,7 @@ This section governs WHEN you must dispatch subagents instead of working in the 
 | Trigger | Agent type | Worktree? |
 |---|---|---|
 | Search across N repos / N directories | `Explore` × N | No (read-only) |
-| Audit N repos for health / security / drift | `general-purpose` or domain-specialist × N | **Yes** — one per repo |
+| Audit N repos for health / security / drift | `Explore`, `critic` or `security-reviewer` × N | No (read-only) |
 | Apply same fix to N files in same repo | `general-purpose` × N | **Yes** — one per agent |
 | Review N PRs or N independent changes | `code-reviewer` × N | No (read-only) |
 | Multi-perspective review of one change | `critic` + `security-reviewer` + `code-reviewer` in parallel | No |
@@ -68,7 +68,7 @@ Anti-pattern registry (do not repeat): 8 thorough agents told to read a 5017-lin
 
 ## Model tier enforcement (ADR-0049)
 
-Every agent definition in `~/.claude/agents/*.md` frontmatter MUST set an explicit `model:` field, no agent inherits a model implicitly. This is the primary lever for model-tier cost control (subagent dispatch is the one place a model choice can be set programmatically; the main-session model can only be changed via `/model`, never by a hook). Tier per standards/model-tiering.md: Fable (apex, architecture/critic-of-critical/consequential ADRs), Opus (fallback, composite orchestration entrypoints, standard critic, routine ADR writing), Sonnet (execution and mechanical work, default); Haiku is retired (2026-09-17). When dispatching `Agent()`/`Workflow() agent()` calls, prefer omitting the `model` override so the call inherits the agent definition's frontmatter tier; only pass an explicit override for a genuine one-off exception, and note why.
+Every agent definition in `~/.claude/agents/*.md` frontmatter MUST set an explicit `model:` field, no agent inherits a model implicitly. This is the primary lever for model-tier cost control (subagent dispatch is the one place a model choice can be set programmatically; the main-session model can only be changed via `/model` or, in the desktop app, the Code-tab model picker, never by a hook). Tier per standards/model-tiering.md: Fable (apex, architecture/critic-of-critical/consequential ADRs), Opus (fallback, composite orchestration entrypoints, standard critic, routine ADR writing), Sonnet (execution and mechanical work, default); Haiku is retired (2026-09-17). When dispatching `Agent()`/`Workflow() agent()` calls, prefer omitting the `model` override so the call inherits the agent definition's frontmatter tier; only pass an explicit override for a genuine one-off exception, and note why.
 
 ### Downgrade-by-default (2026-08-04, from the router's background-task downgrade pattern)
 

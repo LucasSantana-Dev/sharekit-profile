@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Generate ~/.claude/CLAUDE.md from claude/CLAUDE.md on origin/main of this repo,
 # and install claude/rules/*.md and claude/scripts/* into ~/.claude.
-# The repo is the single source; this file only flows repo -> ~/.claude.
+# This profile publishes a sanitized copy of the operator's own config (the
+# operator keeps the working source elsewhere), so on a fresh machine the repo is
+# the starting point; this script only flows repo -> ~/.claude.
 #
 # Personal or machine-only rules go in ~/.claude/CLAUDE.local.md (never in this
 # public repo). When that file exists, the generated CLAUDE.md imports it with

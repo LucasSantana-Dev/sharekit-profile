@@ -37,8 +37,8 @@ so capture and retrieval stop being separate manual acts.
 ## Workflow
 
 **Mount guard (required before any RAG/brain op, `standards/skill-authoring.md §mount-guard`):**
-run [references/mount-guard.sh](references/mount-guard.sh). If External HD is unmounted,
-surface `BLOCKED: External HD unmounted, RAG/vault unreachable` and halt; do not return
+run [references/mount-guard.sh](references/mount-guard.sh). If external disk is unmounted,
+surface `BLOCKED: external disk unmounted, RAG/vault unreachable` and halt; do not return
 empty recall as if the index were searched. In close mode the guard is per phase, see Close mode.
 In a cloud session the guard passes when a knowledge-brain clone is present; see Cloud sessions.
 
@@ -145,7 +145,7 @@ asks to ship, commit or push. Order never changes: (0 only with ship) ship, memo
 push brain.
 
 Hard gates (inline on purpose):
-- **Mount guard first.** External HD unmounted: say `BLOCKED: External HD unmounted` for the
+- **Mount guard first.** external disk unmounted: say `BLOCKED: external disk unmounted` for the
   brain writes, halt that phase (no retry, no silent skip), offer local-only memory under
   `.agents/memory/`, state the brain push is deferred until remount, never claim it was pushed.
 - **Memory:** write only new items, skip what is already recorded (idempotent). Nothing new:

@@ -3,7 +3,7 @@
 # Source of truth: ~/.claude/rag-index/clients.json ({"<id>": {"roots": [...]}}, outside git).
 # stdout: "general" or "client:<id>". Exit 0 always; unreadable registry => "general" + warning on stderr.
 # The client's memory dir is the project memory dir, usually a symlink into the client repo
-# (e.g. rcc-brain/memoria-operador). Both are resolved with `pwd -P` so symlinks match.
+# (e.g. <project-a>/memoria-operador). Both are resolved with `pwd -P` so symlinks match.
 python3 - "${1:-$PWD}" <<'PY'
 import json, os, sys
 reg = os.path.expanduser("~/.claude/rag-index/clients.json")

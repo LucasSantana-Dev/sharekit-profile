@@ -121,13 +121,6 @@ Co-Authored-By: Jane Talbot <jane@example.com>"')"
   [[ "$output" == *"skip dp-rmrf-root: check-dangerous-patterns.sh not installed"* ]]
 }
 
-@test "check-read-only-subagent: reads tool_input.subagent_type (Explore + write perms blocks)" {
-  run hook check-read-only-subagent.sh '{"tool_name":"Agent","tool_input":{"subagent_type":"Explore","prompt":"look"},"permissions":"Write,Edit"}'
-  [ "$status" -eq 2 ]
-  run hook check-read-only-subagent.sh '{"agent_type":"code-reviewer","allowed_tools":"Read,Grep"}'
-  [ "$status" -eq 0 ]
-}
-
 # --- #193: DEV_ROOT unset (env -i in hook()) must not crash under set -u or build "/rag-index" paths ---
 
 @test "DEV_ROOT unset: harness-vitals, auto-context-pack, memory-extract, tool-logger, block-secret-reads exit 0 with no unbound variable" {

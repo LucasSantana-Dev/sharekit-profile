@@ -34,7 +34,7 @@ EOF
 @test "mount-guard: local without a clone is BLOCKED" {
   CLAUDE_CODE_REMOTE= run bash "$REFS/mount-guard.sh"
   [ "$status" -eq 1 ]
-  [[ "$output" == *"External HD"* ]]
+  [[ "$output" == *"external disk"* ]]
 }
 
 @test "mount-guard: cloud finds the sibling clone and notes RAG is local-only" {

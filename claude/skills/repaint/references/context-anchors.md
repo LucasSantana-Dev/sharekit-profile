@@ -154,6 +154,8 @@ Foundries to draw from (named, current): **Pangram Pangram, Grilli Type, Klim, C
 
 ## C. 2026 token defaults (when the project has none)
 
+When the project has no tokens (the case SKILL.md Gate 3 names), this section is the scale to choose from, and Gate 3's caps (at most 6 spacing steps, at most 3 radius values) decide how many of these values a surface actually uses.
+
 - **Spacing:** 8px grid for layout, 4px sub-grid for internal padding. Steps 4/8/12/16/24/32/48/80/120.
 - **Type scale:** 16px base, modular ratio ~1.25; line-height snapped to the 4px grid (e.g. 14/20, 16/24). Editorial body 1.5–1.65.
 - **Heading rhythm** (applies to every surface, also when a DESIGN.md owns the tokens; recurring failure across projects):
@@ -261,10 +263,10 @@ High-stakes text is the cheapest UX win and the model's most generic output. Be 
 | Interaction | Pattern | Example |
 |---|---|---|
 | Form-field error | name the field + the fix, inline | "Project name is required." |
-| API / submit / conflict error | what failed + recovery, persists until acted on | "That slug is taken — try another, or open the existing project." |
-| Loading (blocking) | name the work + progress, not a bare spinner | "Uploading report.pdf — 3s left" |
+| API / submit / conflict error | what failed + recovery, persists until acted on | "That slug is taken. Try another, or open the existing project." |
+| Loading (blocking) | name the work + progress, not a bare spinner | "Uploading report.pdf, 3s left" |
 | Loading (non-blocking) | transient, on the affected element | `Saving…` → `Saved` |
-| Empty state | reassure + value + a next action | "No items starred yet. Star anything to find it fast — browse the library." |
+| Empty state | reassure + value + a next action | "No items starred yet. Star anything to find it fast, or browse the library." |
 | Confirm (destructive) | name the exact action + named buttons | "Delete this conversation?" · `Cancel` / `Delete` |
 | Success (transient) | confirm + offer undo where it applies | "Invite sent. Undo." |
 | Disabled control | say *why*, near the control | "Add a card to continue." |

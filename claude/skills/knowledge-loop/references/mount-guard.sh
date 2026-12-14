@@ -17,7 +17,7 @@ if [ ! -d "$BRAIN/.git" ]; then
     echo "BLOCKED: knowledge-brain is not cloned in this cloud session." >&2
     echo "Attach the knowledge-brain repo to the session (or set KNOWLEDGE_BRAIN_DIR); skip push/curate until then." >&2
   else
-    echo "BLOCKED: External HD not mounted, knowledge-brain unreachable." >&2
+    echo "BLOCKED: external disk not mounted, knowledge-brain unreachable." >&2
     echo "RAG/vault queries will fail. Surface to user; skip push/curate phases." >&2
   fi
   exit 1

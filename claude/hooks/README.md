@@ -13,6 +13,7 @@ The plugin wires the hooks below from `hooks.json`. `npx @lucassantana/sharekit 
 
 | Event | Matcher | Script | On failure |
 |---|---|---|---|
+| UserPromptSubmit | * | `mode-reminder.sh` | allow |
 | UserPromptSubmit | * | `session-length-guard.sh` | allow |
 | PreToolUse | Read\|Grep\|Bash | `block-secret-reads.sh` | block |
 | PreToolUse | Write\|Edit\|MultiEdit\|NotebookEdit | `protect-files.sh` | block |
@@ -21,7 +22,6 @@ The plugin wires the hooks below from `hooks.json`. `npx @lucassantana/sharekit 
 | PreToolUse | Bash | `check-idempotency.sh` | allow |
 | PreToolUse | Write\|Edit\|NotebookEdit | `check-idempotency.sh` | allow |
 | PreToolUse | Write\|Edit\|MultiEdit\|mcp__.*memory.* | `memory-scope-gate.sh` | block |
-| SubagentStart | * | `check-read-only-subagent.sh` | allow |
 | PostCompact | * | `reinject-compact.sh` | allow |
 
 Every other script in this folder ships unwired: it is called by a wired hook, by a skill, or is there for you to bind yourself. `scripts/check-marketplace.sh` fails CI if `settings.json` names a script that does not ship.
@@ -56,7 +56,7 @@ To list what is really wired, read `~/.claude/settings.json`, not this file. Any
 | UserPromptSubmit | * | `session-length-guard.sh` | Warn on long sessions |
 | UserPromptSubmit | * | `composite-router.sh` | Match prompts to composite skills |
 | UserPromptSubmit | * | `team-mode-guard.sh` | Team mode and guest-repo detection |
-| SessionStart | * | `harness-vitals.sh` | Surface silent harness failures and MEMORY.md over 180 lines |
+| SessionStart | * | `harness-vitals.sh` | Surface silent harness failures, MEMORY.md over 180 lines, memory notes the last sync push left out of the mirror (ADR-0065), and skills catalog integrity (`check-catalog-integrity.sh`, incl. retired names; skipped until `~/.agents/skills` has skills#105) |
 | SessionStart | * | `hook-selftest.sh` | Run the blocking hooks' regression suite |
 | SessionStart | compact | `reinject-compact.sh` | Re-inject session facts, auto-handoff, precompact snapshot pointer and team-mode tag after a compact |
 | PreCompact | * | `pre-compact-summary.sh`, `memory-extract.sh` | Handoff summary and memory snapshot before compaction |
@@ -85,8 +85,8 @@ Not bound in `settings.json`; each has a live caller or an open decision. Delete
 |---|---|
 | `rtk-rewrite.sh` | Called by `bash-prefilter.sh`, `rtk-miss-detector.sh`, `harness-vitals.sh` |
 | `gate.sh`, `history.sh` | Called by `skill-quality-gate.sh`, the scorecard and the roadmap-aggregate launchd job |
-| `check-harness-drift.sh` | Drift check between harness mirrors |
-| `session-budget-guard.sh`, `rate-limit-watch.sh` | Pair; calibrated by `scripts/session-budget-guard.calib.py` |
+| `check-harness-drift.sh` | Used by the `sync-sharekit-profile` skill |
+| `session-budget-guard.sh` | Unwired; calibrated by `scripts/session-budget-guard.calib.py` (its pair `rate-limit-watch.sh` is archived) |
 | `skill-index.sh` | Referenced by `scripts/skill-prune.sh` |
 | `grep-before-rag-nudge.sh` | Has 3 selftest checks; decide re-wire or drop with its tests |
 | `auto-context-pack.sh`, `complexity-classifier.sh` | Conflicting docs (a 2026-05-13 rescue decision, ``); owner decision pending |

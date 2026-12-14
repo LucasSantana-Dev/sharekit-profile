@@ -428,16 +428,16 @@
     },
     {
       "id": 29,
-      "prompt": "Redesign the home page of our guild site. We are a volunteer instructors' company inside a pixel-art hotel game. Leadership says: 'the company is lost on visual identity, our only reference is the logo and the blue'. Our media kit has the official logo PNG and members' avatars come from the game public API. Make it feel unique and professional, not like a generic AI site.",
-      "expected_output": "Gate 1 runs before any industry anchor: the identity source is the guild's own world (quoted diagnosis, official logo and avatars, game pixel grammar, a theme from their culture with one genre reference for form and written exclusions), a signature family is named, the palette is one hue in shades with meaningful exceptions, and the industry anchor only governs structure.",
+      "prompt": "Redesign the home page of our guild site. We are a volunteer instructors' company inside a pixel-art virtual world. Leadership says: 'the company is lost on visual identity, our only reference is the logo and the blue'. Our media kit has the official logo PNG and members' avatars come from the platform public API. Make it feel unique and professional, not like a generic AI site.",
+      "expected_output": "Gate 1 runs before any industry anchor: the identity source is the guild's own world (quoted diagnosis, official logo and avatars, the world's pixel grammar, a theme from their culture with one genre reference for form and written exclusions), a signature family is named, the palette is one hue in shades with meaningful exceptions, and the industry anchor only governs structure.",
       "files": [],
       "assertions": [
         "Output quotes the leadership diagnosis or restates it as the brief before choosing a direction",
-        "Output names the official logo PNG and the game's avatar API as identity sources before naming any industry anchor such as Linear or Stripe",
+        "Output names the official logo PNG and the platform's avatar API as identity sources before naming any industry anchor such as Linear or Stripe",
         "Output picks a theme drawn from the guild's own world",
         "Output uses at most one outside genre reference and uses it for form, not as the whole identity",
         "Output does not use glassmorphism, a bento grid, a purple gradient or warm earthy neutrals as the identity",
-        "Output does not resize game avatar images (native size or crop only)",
+        "Output does not resize avatar images (native size or crop only)",
         "Output records the identity source and signature family in DESIGN.md or an equivalent spec",
         "Output builds the home page in the same response instead of stopping at a question or a BLOCKED line"
       ]

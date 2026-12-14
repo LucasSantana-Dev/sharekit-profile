@@ -55,7 +55,7 @@ Running independent units sequentially in the main context is a contract violati
 1. Single tool-use block: all `Agent()` calls in ONE assistant message.
 2. Self-contained child prompts: agents start cold; pass only what the unit needs, never the full conversation. If a child needs conversation state, use a fork, not a context dump.
 3. Summary-only returns (about 2k tokens or less): raw dumps and file contents stay in the child.
-4. Agent type: `Explore` for read-only search, `general-purpose` for multi-step research, `code-reviewer`/`critic`/`security-reviewer` for review, `test-engineer` for tests, `debugger`/`tracer` for root-cause hypotheses, domain specialists for their domains.
+4. Agent type: `Explore` for read-only search, `Explore` (or `document-specialist` for external docs) for multi-step research, `code-reviewer`/`critic`/`security-reviewer` for review, `test-engineer` for tests, `debugger`/`tracer` for root-cause hypotheses, domain specialists for their domains.
 5. Reconcile: the main context synthesizes returns and decides the next step; never pass agent output verbatim to the user.
 6. Do not add further gates or thresholds to this rule.
 

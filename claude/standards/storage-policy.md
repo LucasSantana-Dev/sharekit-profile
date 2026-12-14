@@ -16,7 +16,7 @@ snapshots. The operator moved three I/O-hot repos to the internal SSD for speed
 (measured 652 MB/s external vs 4.543 MB/s internal on the same 2.1GB sqlite;
 external runs stalled 2+ min in I/O wait under corespotlightd contention):
 
-- `~/Desenvolvimento/observatorio-rcc`, `~/Desenvolvimento/rcc-brain`,
+- `~/Desenvolvimento/observatorio-rcc`, `~/Desenvolvimento/<project-a>`,
   `~/Desenvolvimento/knowledge-brain` are now REAL directories on internal disk.
 - Their old paths under `${DEV_ROOT:-$HOME/dev}/` are symlinks
   pointing back at them (the REVERSE of the rule above). Do not "fix" these
