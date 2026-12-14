@@ -22,6 +22,7 @@ json.dump({k: entry[k] for k in keys if k in entry}, open(sys.argv[2], "w"), ind
 PY
 
 mkdir -p "$(dirname "$out")"
+out="$(cd "$(dirname "$out")" && pwd)/$(basename "$out")"  # zip runs from $pkg
 rm -f "$out"
 (cd "$pkg" && zip -qr "$out" .)
 echo "built $out"
