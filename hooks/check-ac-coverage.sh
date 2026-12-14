@@ -46,7 +46,7 @@ while IFS= read -r row; do
     continue
   fi
   for ref in $refs; do
-    if ! printf '%s\n' "$declared" | grep -qx "$ref"; then
+    if ! grep -qx "$ref" <<< "$declared"; then
       echo "UNKNOWN-REQ: $ref not declared in $REQS (row: ${row:0:80})"
       fails=$((fails + 1))
     fi

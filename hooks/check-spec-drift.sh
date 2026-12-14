@@ -34,7 +34,7 @@ fails=0
 # FAIL: requirements.md touched without tasks.md in the same spec dir.
 for req in $(printf '%s\n' "$CHANGED" | grep -E '^specs/[^/]+/requirements\.md$' || true); do
   specdir="$(dirname "$req")"
-  if ! printf '%s\n' "$CHANGED" | grep -q "^$specdir/tasks\.md$"; then
+  if ! grep -q "^$specdir/tasks\.md$" <<< "$CHANGED"; then
     echo "SPEC-DRIFT: $req changed but $specdir/tasks.md did not" >&2
     fails=$((fails + 1))
   fi

@@ -11,7 +11,7 @@ trap 'rm -rf "$work"' EXIT
 
 pkg="$work/sharekit"
 mkdir -p "$pkg/.claude-plugin"
-cp -r "$root/claude/skills" "$root/claude/agents" "$root/claude/hooks" "$pkg/"
+cp -R "$root/claude/skills" "$root/claude/agents" "$root/claude/hooks" "$pkg/"
 rm -rf "$pkg/skills/.archive"
 
 python3 - "$root/.claude-plugin/marketplace.json" "$pkg/.claude-plugin/plugin.json" <<'PY'

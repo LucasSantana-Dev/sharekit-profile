@@ -1,7 +1,7 @@
 {
   "schema": "https://json-schema.org/draft/2020-12/schema",
   "manifest_version": "1.0",
-  "generated_at": "2026-12-04T18:43:59.330245+00:00",
+  "generated_at": "2026-12-14T22:00:49.077969+00:00",
   "hosts": [
     "claude-code",
     "opencode",
