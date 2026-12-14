@@ -1,6 +1,6 @@
 # Sync & Documentation Skills
 
-`docs-sync` after editing any skill, standard, or hook — prevents silent drift across the three-location sync map. `dev-assets-sync` to back up Claude configs and memories. `graphify` to turn a codebase or docs folder into a queryable knowledge graph.
+`docs-sync` after editing any skill, standard, or hook, prevents silent drift across the three-location sync map. `dev-assets-sync` to back up Claude configs and memories. `graphify` to turn a codebase or docs folder into a queryable knowledge graph.
 
 ---
 
@@ -59,7 +59,7 @@ Sync files from EN canonical repo to PT mirror, inserting "Tradução pendente" 
 
 ## /dev-assets-sync
 
-Run the dev-assets backup sync — rsyncs Claude configs, memories, standards, hooks, and per-project files to dev-assets repo.
+Run the dev-assets backup sync, rsyncs Claude configs, memories, standards, hooks, and per-project files to dev-assets repo.
 
 **Backs up:**
 - ~/.claude/ (configs, memories, hooks)

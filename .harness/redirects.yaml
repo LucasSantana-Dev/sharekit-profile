@@ -111,10 +111,6 @@ redirects:
   # Wave 3 prune entries (2026-07-01) — evidence-based zero-use archival
   # per canonical commits 5cfe4da/87b220f (30d usage audit + fixpoint reference elimination)
 
-  - archived: ponytail
-    disposition: dropped
-    note: zero-use per canonical 30d audit (2026-07-01)
-
   - archived: quality-gates
     disposition: dropped
     note: zero-use per canonical 30d audit; replacements via composites.md (2026-07-01)

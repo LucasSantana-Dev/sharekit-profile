@@ -42,7 +42,7 @@ Deep research on a topic using web search, docs, and codebase analysis.
 
 ## /adt-plan-change
 
-Plan a code change before editing — identify files, sequence steps, set verification criteria.
+Plan a code change before editing, identify files, sequence steps, set verification criteria.
 
 **Plan:**
 - Files to modify + reason

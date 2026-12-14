@@ -12,7 +12,7 @@ Common problems and their solutions for the 50-skill consolidated catalog.
 | RAG recall not working | No `# Knowledge graph context` block | RAG chunks stale, sparse, or External HD unavailable | Run `/rag-curate` and verify mount guard first |
 | Composite not detected | Intent matches but no `🎯 Composite match` emitted | Keyword not registered or wrapper archived | Invoke the active equivalent from `docs/composites.md` |
 | Slow UserPromptSubmit | Hangs after prompt submit | RAG corpus too large or embedding slow | Run `/rag-curate` coverage/drift pass |
-| Model tier wrong | Haiku suggested for complex task | Complexity classifier miscalibrated | Follow model-tier policy in `AGENTS.md` |
+| Model tier wrong | Sonnet suggested for apex-level reasoning | Complexity classifier miscalibrated | Follow model-tier policy in `AGENTS.md` |
 | Context bloat warnings spam | Multiple compact warnings | Too many small tool outputs | Compact earlier and prefer targeted reads/searches |
 | Memory pull fails at SessionStart | Session hangs during memory sync | Network issue or malformed memory file | Inspect sync log and memory frontmatter |
 
@@ -139,4 +139,4 @@ Line endings: this repo ships a `.gitattributes` forcing LF so a Windows clone w
 
 ---
 
-**Last updated:** 2026-07-01
+**Last updated:** 2026-12-14

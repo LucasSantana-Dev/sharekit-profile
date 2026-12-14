@@ -6,7 +6,7 @@
 
 ## /adt-mcp-patterns
 
-Build robust MCP servers — tool schemas, stateful interactions, error handling, tool composition.
+Build robust MCP servers, tool schemas, stateful interactions, error handling, tool composition.
 
 **Patterns:**
 - **Tool schemas:** Zod for validation, clear descriptions
@@ -41,7 +41,7 @@ Guide for creating high-quality MCP servers from scratch.
 
 ## /mcp-audit
 
-Read-only diagnostic — scan session transcripts to surface which MCP servers/tools you actually use. Flag zero-use servers.
+Read-only diagnostic, scan session transcripts to surface which MCP servers/tools you actually use. Flag zero-use servers.
 
 **Finds:**
 - Active servers (tools used in session)
@@ -96,7 +96,7 @@ Diagnose and repair failing MCP servers. Captures real launch tracebacks, identi
 
 ## /adt-mcp-health
 
-Validate live MCP provider health — separate config issues from auth and connectivity failures.
+Validate live MCP provider health, separate config issues from auth and connectivity failures.
 
 **Checks:**
 - Configuration validity (JSON/YAML parse)
@@ -129,7 +129,7 @@ Check whether MCP-backed workflows are usable on this machine.
 
 ## /hook-development
 
-Create hooks for Claude Code plugins — hook events, config, exit codes, stdin/stdout contracts.
+Create hooks for Claude Code plugins, hook events, config, exit codes, stdin/stdout contracts.
 
 **Hook events:**
 - SessionStart (once per session)
@@ -152,7 +152,7 @@ Create hooks for Claude Code plugins — hook events, config, exit codes, stdin/
 
 ## /command-development
 
-Create, write, or organize slash commands — frontmatter, dynamic arguments, file references, bash execution.
+Create, write, or organize slash commands, frontmatter, dynamic arguments, file references, bash execution.
 
 **Frontmatter:**
 ```markdown

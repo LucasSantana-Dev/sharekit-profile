@@ -6,7 +6,7 @@
 
 ## /observe
 
-Unified entry point for observability + monitoring work — routes to the right family member.
+Unified entry point for observability + monitoring work, routes to the right family member.
 
 **Routes to:**
 - `observability-bootstrap` (new service, no instrumentation)
@@ -57,7 +57,7 @@ Audit observability of an existing service: analyze → debug → tune → imple
 
 ## /observability-implement
 
-Add observability to code that lacks it — structured logs, metrics, traces, error reporting.
+Add observability to code that lacks it, structured logs, metrics, traces, error reporting.
 
 **Technologies:**
 - **Logs:** Winston, Pino, structlog (structured JSON)
@@ -73,7 +73,7 @@ Add observability to code that lacks it — structured logs, metrics, traces, er
 
 ## /observability-debug
 
-Diagnose broken observability — flapping alerts, missing signals, broken trace propagation.
+Diagnose broken observability, flapping alerts, missing signals, broken trace propagation.
 
 **Diagnoses:**
 - Alerts firing too often (flapping)
@@ -90,7 +90,7 @@ Diagnose broken observability — flapping alerts, missing signals, broken trace
 
 ## /observability-analyze
 
-Investigate anomalies — read dashboards, build queries, correlate signals, surface root-cause hypotheses.
+Investigate anomalies, read dashboards, build queries, correlate signals, surface root-cause hypotheses.
 
 **Process:**
 1. Read dashboard + identify anomaly
@@ -107,7 +107,7 @@ Investigate anomalies — read dashboards, build queries, correlate signals, sur
 
 ## /observability-tune
 
-Reduce observability cost without losing signal — cardinality caps, sample-rate tuning, retention adjustments.
+Reduce observability cost without losing signal, cardinality caps, sample-rate tuning, retention adjustments.
 
 **Optimizations:**
 - **Cardinality:** Limit high-cardinality labels (user IDs, request IDs)
@@ -123,7 +123,7 @@ Reduce observability cost without losing signal — cardinality caps, sample-rat
 
 ## /monitoring-setup
 
-Set up the monitoring practice layer — alert rules, SLOs/SLIs, dashboards, on-call, synthetics.
+Set up the monitoring practice layer, alert rules, SLOs/SLIs, dashboards, on-call, synthetics.
 
 **Components:**
 - **Alerts:** Alert rules + severity (page, warn, info)

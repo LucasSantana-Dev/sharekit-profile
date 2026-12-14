@@ -164,7 +164,7 @@ Merge your own PR through a protected branch when self-approval is impossible.
 
 **When to use:** Your PR, no other reviewers available, protected branch requires approval
 
-**Gating:** Hard check — only your own PR (not others'), no human comments
+**Gating:** Hard check, only your own PR (not others'), no human comments
 
 **Output:** Force-merged PR
 

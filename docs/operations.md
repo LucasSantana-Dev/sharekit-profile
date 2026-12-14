@@ -1,4 +1,4 @@
-# Operations — running the flywheel in production
+# Operations, running the flywheel in production
 
 P6 makes the self-improvement loop actually operate: it schedules the cycle,
 seeds the trajectory for cold starts, and documents how to read a cycle report
@@ -15,7 +15,7 @@ to a warm start is:
    hooks/trajectory-seed.sh            # writes 8 representative events
    hooks/trajectory-seed.sh --status   # event counts by outcome
    ```
-   The seed refuses to overwrite a non-empty trajectory — real sessions replace
+   The seed refuses to overwrite a non-empty trajectory, real sessions replace
    it. Once `trajectory-log.sh` (PostToolUse) has written real events during a
    session, do not re-seed.
 
@@ -54,7 +54,7 @@ manually when you want the full sweep. The plist is a template
 (`scripts/launchd/flywheel.plist.template`); the install script expands
 `__HOME__` and `__ROOT__` and loads it. **The cycle writes to
 `.harness/runtime/` which is per-project, so install once per project you want
-the flywheel to improve — do not install globally.**
+the flywheel to improve, do not install globally.**
 
 ### Linux and Windows
 
@@ -89,13 +89,13 @@ schtasks /Delete /TN "sharekit-flywheel" /F
 
 `hooks/cycle.sh --status` re-prints the last report. Each report has:
 
-- **Summary** — steps passed / failed / skipped, the target, the eval set, the
+- **Summary**: steps passed / failed / skipped, the target, the eval set, the
   proposal id (if one was assembled).
-- **Step results** — a table of the 8 steps with status and a one-line note.
+- **Step results**: a table of the 8 steps with status and a one-line note.
   - `pass` = the step produced output.
   - `skip` = the step had nothing to act on (empty trajectory, no candidates).
   - `fail` = the step errored; read its log in `.harness/runtime/cycle-<ts>-<step>.log`.
-- **What to do next** — contextual instructions: review the proposal, pass
+- **What to do next**: contextual instructions: review the proposal, pass
   `merge_gate`, open a PR, or (on gate failure) read why the regression was
   recorded.
 
@@ -111,7 +111,7 @@ eval: PASS (lift=0.667, with=12/12, without=4/12)
   the target hooks on each task; `without` simulates the harness absent.
 - A positive lift means the harness is doing useful work. The `--admin` fix
   raised the held-out lift from 0.545 to 0.667.
-- A negative lift is a **regression** — the gate FAILS, the regression is
+- A negative lift is a **regression**, the gate FAILS, the regression is
   recorded in `history.sh` (non-Markovian), and the proposer reads WHY it
   failed next time.
 - The held-out set is one the proposer never sees (evaluator-not-agent). The
@@ -178,8 +178,8 @@ isolated-gating path end-to-end.
 The first end-to-end cycle ran against the `--admin` bypass fix (a real finding
 the eval bench surfaced in P3). Results:
 
-- **Track A (maintain):** memory-consolidate, skill-index (229 skills),
-  skill-prune — all pass.
+- **Track A (maintain):** memory-consolidate, skill-index (the skill catalog),
+  skill-prune, all pass.
 - **Track B (improve):** diagnose (wrote a diagnosis), distill (5 candidates
   staged), propose (targeted the fix), **gate PASS** (held-out lift=0.667,
   with=12/12, without=4/12).
@@ -206,3 +206,14 @@ gh pr merge <pr-number> --squash --delete-branch
 ```
 
 Do not use `--admin` to skip this. Observed on #219 (release 0.14.1).
+
+## Publishing: curation allowlist and sync gate
+
+What the public profile ships is decided by allowlists, not by what happens to exist on the operator machine.
+
+- **Curation allowlist.** `curated-skills.txt`, `curated-agents.txt`, `curated-hooks.txt` and `curated-standards.txt` list the only entries that get published. Adding one is a deliberate one-line edit. Anything not listed (including client-scoped or machine-local items) never leaves the private source. `scripts/check-marketplace.sh` checks the lists against the tree in CI.
+- **Sanitize before publish.** The sync step scrubs private project names from published text, scoped by content role (prose is rewritten, literal regex operands inside hooks are left alone so the hook keeps working).
+- **Sync gate for memory.** The operator-side sync copies memory notes into a repo and commits them. A note that fails the memory frontmatter check (no frontmatter, invalid YAML, missing name or description, typically an unquoted `: ` inside a `description:`) is left out of that commit and reported, so one broken note cannot turn the main branch red. Quote the description and the next sync picks the note up.
+- **Catalog counts.** `scripts/check-catalog.sh index.html` fails CI when the numbers shown on the site (meta tags, install demo, terminal status, grid caption) disagree with the SKILLS array.
+
+**Last updated:** 2026-12-14

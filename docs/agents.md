@@ -1,6 +1,6 @@
 # Agents: Specialized Worker Types
 
-~33 agent types for different tasks. You rarely invoke agents directly — skills dispatch them and reconcile results. This is the reference guide.
+33 agent types for different tasks. You rarely invoke agents directly, skills dispatch them and reconcile results. This is the reference guide.
 
 ---
 
@@ -21,13 +21,13 @@ These agents perform investigation, design, and review work. They **cannot write
 - **Output:** Findings organized by severity (bugs > regressions > security > style)
 
 ### critic
-- **Purpose:** Work plan and code review expert — thorough, structured, multi-perspective (Opus-tier)
+- **Purpose:** Work plan and code review expert, thorough, structured, multi-perspective (Opus-tier)
 - **Use when:** Complex decisions requiring ≥5-step reasoning chains or architectural choices
 - **Output:** Structured critique with recommendations
 
 ### decision-critic
 - **Purpose:** Adversarial reviewer for decisions and analysis (Opus)
-- **Constraint:** Has **no evidence-gathering tools** — reasons solely on provided artifacts
+- **Constraint:** Has **no evidence-gathering tools**, reasons solely on provided artifacts
 - **Use when:** Research-and-decide Phase 2 after analysis subagents complete
 - **Output:** Challenge to proposed decision + alternative framings
 
@@ -148,7 +148,7 @@ These agents implement changes, write code, and run builds. They have full tool 
 ### tdd-practitioner
 - **Purpose:** Enforce test-driven development discipline
 - **Cycle:** Red (write failing test) → Green (minimal code) → Refactor (improve under green)
-- **Use when:** Writing production code — blocks implementation until failing test exists
+- **Use when:** Writing production code, blocks implementation until failing test exists
 - **Output:** Tested implementation
 
 ### test-engineer
@@ -163,7 +163,7 @@ These agents implement changes, write code, and run builds. They have full tool 
 - **Output:** Causal hypothesis ranked by evidence
 
 ### writer
-- **Purpose:** Technical documentation writer for README, API docs, and comments (Haiku-tier)
+- **Purpose:** Technical documentation writer for README, API docs, and comments (Sonnet-tier)
 - **Use when:** Writing or improving documentation
 - **Output:** Written documentation
 
@@ -189,11 +189,11 @@ Specialized agents for the Forge Space ecosystem and UIForge infrastructure.
 - **Focus:** Pattern library, shared configurations, MCP context server, security framework, ecosystem standards
 
 ### mcp-gateway-specialist
-- **Purpose:** Expert for forge-mcp-gateway — central hub for MCP aggregation
+- **Purpose:** Expert for forge-mcp-gateway, central hub for MCP aggregation
 - **Focus:** Routing, authentication, API management
 
 ### uiforge-mcp-architect
-- **Purpose:** Expert for uiforge-mcp — specialized MCP server for UI generation
+- **Purpose:** Expert for uiforge-mcp, specialized MCP server for UI generation
 - **Focus:** Template management, AI-powered component creation
 
 ---
@@ -214,4 +214,4 @@ Use regular subagent (fresh agent) when:
 
 ---
 
-**Last updated:** 2026-06-25
+**Last updated:** 2026-12-14
