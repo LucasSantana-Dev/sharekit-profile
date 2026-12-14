@@ -32,6 +32,22 @@ canon=$(fd -L -t d -d 1 . "$CANON" -x basename {} | sort -u)
 
 stale=$(comm -23 <(printf '%s\n' "$page") <(printf '%s\n' "$canon"))
 
+# Published-name aliases (canonical-aliases.txt): a page name is not stale when it
+# maps to an existing canonical name, or is repo-only and authored in this repo.
+# An alias whose target is missing stays stale.
+ALIASES="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/canonical-aliases.txt"
+if [ -f "$ALIASES" ] && [ -n "$stale" ]; then
+  root=$(dirname "$ALIASES")
+  kept=""
+  while IFS= read -r name; do
+    target=$(awk -v n="$name" '$1==n && $1 !~ /^#/ {print $2; exit}' "$ALIASES")
+    if [ "$target" = "repo-only" ] && [ -f "$root/claude/skills/$name/SKILL.md" ]; then continue; fi
+    if [ -n "$target" ] && [ "$target" != "repo-only" ] && grep -qx "$target" <<< "$canon"; then continue; fi
+    kept="$kept$name"$'\n'
+  done <<< "$stale"
+  stale=$(printf '%s' "$kept" | sed '/^$/d')
+fi
+
 if [ -n "$stale" ]; then
   echo "STALE showcase entries (listed on page, absent from canonical $CANON):"
   printf '%s\n' "$stale" | sed 's/^/  - /'
