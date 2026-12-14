@@ -2,41 +2,19 @@
 
 Composite behavior now lives mostly inside active skills rather than many standalone wrapper commands. Prefer the active entry point that owns the workflow; archived wrappers should not be documented as active slash commands. `claude/skills/.archive/` currently holds only 1 skill (`skill-maintainer`); the other archived wrappers were dropped from the tracked tree in commit `cb4ba0d` and remain recoverable from git history pre-consolidation.
 
-> **Note (external targets):** several replacement targets referenced below (`repaint`, `scope-and-execute`, `improve-codebase-architecture`, `onboard-new-repo`, `test-health`, `security-audit`, `refactor-pipeline`, …) are **not shipped in this repo** — they live in the operator's machine-local `~/.agents/skills`. A fresh install of this profile will not have them; treat those rows as operator-machine routing notes.
+> **Note (external targets):** several replacement targets referenced below (`repaint`, `scope-and-execute`, `improve-codebase-architecture`, `onboard-new-repo`, `test-health`, `security-audit`, `refactor-pipeline`, …) are **not shipped in this repo**, they live in the operator's machine-local `~/.agents/skills`. A fresh install of this profile will not have them; treat those rows as operator-machine routing notes.
 
-
-| `ponytail` | archived — zero-use per canonical 30d audit (2026-07-01) |
-| `quality-gates` | archived — zero-use per canonical 30d audit; use `verify` + `test-health` + `security-audit` (2026-07-01) |
-| `quality-assurance` | archived — zero-use per canonical 30d audit; use `test-health` + `security-audit` (2026-07-01) |
-| `rag-maintenance` | archived — consolidated into `rag-curate` + `adt-rag-drift` (2026-07-01) |
-| `scope-it` | archived — superseded by `scope-and-execute` (2026-07-01) |
-| `architecture-patterns` | archived — zero-use per canonical 30d audit; use `improve-codebase-architecture` (2026-07-01) |
-| `codebase-design` | archived — zero-use per canonical 30d audit; see `repaint` for design review (`impeccable`, its prior redirect target, was itself retired into `repaint` 2026-07-16) |
-| `context-save` | archived — zero-use per canonical 30d audit; use `sync-memories` or `handoff` (2026-07-01) |
-| `domain-modeling` | archived — zero-use per canonical 30d audit (2026-07-01) |
-| `request-refactor-plan` | archived — zero-use per canonical 30d audit; use `refactor-pipeline` directly (2026-07-01) |
-| `setup-pre-commit` | archived — zero-use per canonical 30d audit; pre-commit setup in `onboard-new-repo` or `session-bootstrap` (2026-07-01) |
-| `skill-creator-plugin` | archived — plugin-injected at runtime, never a repo skill; removed from showcase page (2026-07-01) |
 ---
 
 ## Composite-first rule
 
 When routing suggests a composite workflow, invoke the active composite or skill sequence. Do not manually skip phases such as scope, validation, review, or memory capture.
 
+The default entry for non-trivial build, add, fix or refactor work is `spec-driven-develop` (specify, plan, tasks, implement, verify). A narrower composite (for example `hotfix`) wins when it fits. Trivial edits (under 3 files, mechanical) skip it.
 
-| `ponytail` | archived — zero-use per canonical 30d audit (2026-07-01) |
-| `quality-gates` | archived — zero-use per canonical 30d audit; use `verify` + `test-health` + `security-audit` (2026-07-01) |
-| `quality-assurance` | archived — zero-use per canonical 30d audit; use `test-health` + `security-audit` (2026-07-01) |
-| `rag-maintenance` | archived — consolidated into `rag-curate` + `adt-rag-drift` (2026-07-01) |
-| `scope-it` | archived — superseded by `scope-and-execute` (2026-07-01) |
-| `architecture-patterns` | archived — zero-use per canonical 30d audit; use `improve-codebase-architecture` (2026-07-01) |
-| `codebase-design` | archived — zero-use per canonical 30d audit; see `repaint` for design review (`impeccable`, its prior redirect target, was itself retired into `repaint` 2026-07-16) |
-| `context-save` | archived — zero-use per canonical 30d audit; use `sync-memories` or `handoff` (2026-07-01) |
-| `domain-modeling` | archived — zero-use per canonical 30d audit (2026-07-01) |
-| `request-refactor-plan` | archived — zero-use per canonical 30d audit; use `refactor-pipeline` directly (2026-07-01) |
-| `setup-pre-commit` | archived — zero-use per canonical 30d audit; pre-commit setup in `onboard-new-repo` or `session-bootstrap` (2026-07-01) |
-| `skill-creator-plugin` | archived — plugin-injected at runtime, never a repo skill; removed from showcase page (2026-07-01) |
+`ponytail` is not a composite or an archived skill. It is a default-on coding-discipline mode switched by the `mode-reminder` hook, alongside `caveman` and `agent-econ` (see [`configuration.md`](configuration.md)).
 ---
+
 
 ## Active composite/workflow entry points
 
@@ -104,23 +82,22 @@ Safe broad-refactor setup.
 | `rag-quality`, `rag-curate`, `adt-rag-coverage`, `adt-rag-drift` | Now `rag-curate` + `adt-rag-drift` (internal chain via `knowledge-loop`) |
 | `route` | `/plan` or `/fallback`, depending on whether the problem is ambiguous or blocked |
 | `smart-model-select` | model-tier policy in `AGENTS.md` |
-| `ads` | moved to its client project (private) — client-scoped skills don't ship in the public catalog |
-| `ponytail` | archived — zero-use per canonical 30d audit (2026-07-01) |
-| `quality-gates` | archived — zero-use per canonical 30d audit; use `verify` + `test-health` + `security-audit` (2026-07-01) |
-| `quality-assurance` | archived — zero-use per canonical 30d audit; use `test-health` + `security-audit` (2026-07-01) |
-| `rag-maintenance` | archived — consolidated into `rag-curate` + `adt-rag-drift` (2026-07-01) |
-| `scope-it` | archived — superseded by `scope-and-execute` (2026-07-01) |
-| `architecture-patterns` | archived — zero-use per canonical 30d audit; use `improve-codebase-architecture` (2026-07-01) |
-| `codebase-design` | archived — zero-use per canonical 30d audit; see `repaint` for design review (`impeccable`, its prior redirect target, was itself retired into `repaint` 2026-07-16) |
-| `context-save` | archived — zero-use per canonical 30d audit; use `sync-memories` or `handoff` (2026-07-01) |
-| `domain-modeling` | archived — zero-use per canonical 30d audit (2026-07-01) |
-| `request-refactor-plan` | archived — zero-use per canonical 30d audit; use `refactor-pipeline` directly (2026-07-01) |
-| `setup-pre-commit` | archived — zero-use per canonical 30d audit; pre-commit setup in `onboard-new-repo` or `session-bootstrap` (2026-07-01) |
-| `skill-creator-plugin` | archived — plugin-injected at runtime, never a repo skill; removed from showcase page (2026-07-01) |
+| `ads` | moved to its client project (private), client-scoped skills don't ship in the public catalog |
+| `quality-gates` | archived, zero-use per canonical 30d audit; use `verify` + `test-health` + `security-audit` (2026-07-01) |
+| `quality-assurance` | archived, zero-use per canonical 30d audit; use `test-health` + `security-audit` (2026-07-01) |
+| `rag-maintenance` | archived, consolidated into `rag-curate` + `adt-rag-drift` (2026-07-01) |
+| `scope-it` | archived, superseded by `scope-and-execute` (2026-07-01) |
+| `architecture-patterns` | archived, zero-use per canonical 30d audit; use `improve-codebase-architecture` (2026-07-01) |
+| `codebase-design` | archived, zero-use per canonical 30d audit; see `repaint` for design review (`impeccable`, its prior redirect target, was itself retired into `repaint` 2026-07-16) |
+| `context-save` | archived, zero-use per canonical 30d audit; use `sync-memories` or `handoff` (2026-07-01) |
+| `domain-modeling` | archived, zero-use per canonical 30d audit (2026-07-01) |
+| `request-refactor-plan` | archived, zero-use per canonical 30d audit; use `refactor-pipeline` directly (2026-07-01) |
+| `setup-pre-commit` | archived, zero-use per canonical 30d audit; pre-commit setup in `onboard-new-repo` or `session-bootstrap` (2026-07-01) |
+| `skill-creator-plugin` | archived, plugin-injected at runtime, never a repo skill; removed from showcase page (2026-07-01) |
 ---
 
 ## Bail-out rule
 
 If a composite cannot complete a phase, output the blocker and mark that phase incomplete. Do not silently switch to a sub-skill or pretend the gate passed.
 
-**Last updated:** 2026-07-01
+**Last updated:** 2026-12-14

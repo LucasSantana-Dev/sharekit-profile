@@ -40,7 +40,7 @@ Batch-process open Dependabot/Renovate PRs: group by risk → auto-merge safe �
 
 ## /adt-schedule
 
-Define and manage recurring automated agent runs — CI monitoring, dep updates, security scans.
+Define and manage recurring automated agent runs, CI monitoring, dep updates, security scans.
 
 **Defines:**
 - Cron schedule (daily, weekly, etc.)

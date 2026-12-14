@@ -1,13 +1,13 @@
-# sharekit-profile — governed agent harness for Claude Code
+# sharekit-profile, governed agent harness for Claude Code
 
-**A portable, governance-first harness profile: enforced constitution, committed threat model, MCP deny-by-default policy, and a behavioral eval gate that fails CI when agent routing regresses. Plus the full operator toolkit — 49 catalog skills (47 tracked skill folders), 55 agents, 78 lifecycle hooks, 61 standards, RAG retrieval, and memory persistence.**
+**A portable, governance-first harness profile: enforced constitution, committed threat model, MCP deny-by-default policy, and a behavioral eval gate that fails CI when agent routing regresses. Plus the full operator toolkit: 65 published skills, 33 agents, 40 hooks, 41 standards, RAG retrieval, and memory persistence.**
 
-This is a **profile, not a framework**: an installable, forkable, opinionated baseline you stay in control of — the home-manager for your agent config. What sets it apart from skill catalogs and agent frameworks:
+This is a **profile, not a framework**: an installable, forkable, opinionated baseline you stay in control of, the home-manager for your agent config. What sets it apart from skill catalogs and agent frameworks:
 
-- **Governance-as-code** — invariants live in `.harness/constitution.json`, enforced by hooks and CI, auditable by anyone. Agent permissions are artifacts, not vibes.
-- **Behavioral eval gates** — 40 frozen routing tasks; a >5pp accuracy drop vs the fingerprinted baseline blocks the merge. Config changes are tested against measured agent behavior.
-- **Security-first hooks** — gitleaks, dangerous-pattern, injection-tell, and secret-read scanners in the pre-tool-use pipeline.
-- **Harness-portable** — one source of truth installed into `~/.claude/`, with drift detection between runtime copies.
+- **Governance-as-code**: invariants live in `.harness/constitution.json`, enforced by hooks and CI, auditable by anyone. Agent permissions are artifacts, not vibes.
+- **Behavioral eval gates**: 40 frozen routing tasks; a >5pp accuracy drop vs the fingerprinted baseline blocks the merge. Config changes are tested against measured agent behavior.
+- **Security-first hooks**: gitleaks, dangerous-pattern, injection-tell, and secret-read scanners in the pre-tool-use pipeline.
+- **Harness-portable**: one source of truth installed into `~/.claude/`, with drift detection between runtime copies.
 
 > **Harness:** Claude Code is the supported harness (npm package, marketplace listing). The skill/agent/hook library is plain files (Markdown, shell, JSON). OpenCode support is archived under `archive/opencode/`.
 
@@ -84,10 +84,10 @@ The session start hook chain fires automatically:
 ### Processing your first prompt
 Every user prompt triggers `UserPromptSubmit` hooks (0-overhead):
 
-1. **Auto-recall** — `autorecall-hook.sh` injects relevant docs as `# Knowledge graph context` block
-2. **Model routing** — `model-tier-router.sh` routes to Haiku/Sonnet/Opus based on complexity
-3. **Composite detection** — `composite-router.sh` emits `🎯 Composite match: /<name>` if your intent matches a composite skill
-4. **Auto-context-pack** — if context >85%, automatically compacts context
+1. **Auto-recall**: `autorecall-hook.sh` injects relevant docs as `# Knowledge graph context` block
+2. **Model routing**: `model-tier-router.sh` suggests Fable (apex), Opus (fallback) or Sonnet (default) based on complexity
+3. **Composite detection**: `composite-router.sh` emits `🎯 Composite match: /<name>` if your intent matches a composite skill
+4. **Auto-context-pack**: if context >85%, automatically compacts context
 
 ### Most common daily patterns
 
@@ -118,7 +118,7 @@ Example: User says "refactor this module."
 
 Local pre-commit checks (manifest fingerprint verify, harness-boundary check,
 skill-validate, catalog-canonical, shellcheck, co-author-trailer scan) live in
-`.husky/pre-commit` but aren't wired to git by default — clone + commit alone won't run
+`.husky/pre-commit` but aren't wired to git by default, clone + commit alone won't run
 them, only CI will. Wire them locally once per clone:
 
 ```bash
@@ -132,7 +132,7 @@ No npm/husky package needed; `.husky/pre-commit` is a plain executable script an
 
 ## Repository Structure
 
-What you actually see when you clone this repo (for anyone submitting a PR — the
+What you actually see when you clone this repo (for anyone submitting a PR, the
 next section, "What lands where," describes the *installed* layout on an end
 user's machine instead, which is a different thing):
 
@@ -141,7 +141,7 @@ sharekit-profile/
 ├── hooks/                    # This repo's OWN dev-time governance: .husky/pre-commit
 │                             #   and .harness/manifest.json run these when YOU commit
 │                             #   here. Can assume maintainer-machine tools (e.g. rg).
-├── claude/                   # THE PRODUCT — installs into ~/.claude/ via
+├── claude/                   # THE PRODUCT, installs into ~/.claude/ via
 │   ├── hooks/                #   `npx sharekit install`. Must work with zero assumed
 │   ├── skills/                #   deps (grep/cat, no rg) since it runs on machines
 │   ├── agents/                #   this repo doesn't control.
@@ -153,7 +153,7 @@ sharekit-profile/
 │                             #   claude/skills/, added separately (#2)
 ├── docs/                     # Reference docs (overview, configuration, hooks,
 │                             #   agents, composites, threat model)
-├── tests/                    # bats test suite — `bats tests/` in CI
+├── tests/                    # bats test suite, `bats tests/` in CI
 ├── scripts/                  # Repo maintenance scripts (catalog checks, manifest
 │                             #   regen, harness-boundary checks)
 ├── evals/                    # Behavioral routing eval gate (40 frozen tasks)
@@ -176,7 +176,7 @@ sharekit-profile/
 ### What lands where (installed layout)
 
 `npx sharekit install` copies `claude/` into `~/.claude/` on the *installing*
-machine — this is what an end user's runtime looks like after install, not this
+machine, this is what an end user's runtime looks like after install, not this
 repo's own tree:
 
 ```
@@ -214,7 +214,7 @@ Hooks are shell scripts wired to tool events. They are zero-overhead on success 
 ### UserPromptSubmit (fires on every prompt)
 1. Auto-recall: semantic search, inject `# Knowledge graph context`
 2. Classify prompt complexity (simple/moderate/complex/xcomplex)
-3. Emit model tier hint (Haiku → Sonnet → Opus)
+3. Emit model tier hint (Fable for apex reasoning, Opus fallback, Sonnet default)
 4. Log turn count
 5. Warn if context >85%, suggest `/compact`
 6. If intent matches composite: emit `🎯 Composite match: /<name>`
@@ -242,113 +242,113 @@ Hooks are shell scripts wired to tool events. They are zero-overhead on success 
 
 Hooks are registered to lifecycle events in [`claude/settings.json`](claude/settings.json). Before that file existed, the `hooks/` scripts were orphan artifacts and 9 of 15 `RULES.md` "Must Always" rules were advisory-only. The registered events now enforce the protected invariants at runtime:
 
-- `SessionStart` — `session-start-load.sh` runs the harness drift check (live `~/.claude` vs tracked `~/.claude-env`), warns if the self-improvement flywheel has gone silent, and loads CORE memory into the session. Fails open (non-blocking warnings).
+- `SessionStart`: `session-start-load.sh` runs the harness drift check (live `~/.claude` vs tracked `~/.claude-env`), warns if the self-improvement flywheel has gone silent, and loads CORE memory into the session. Fails open (non-blocking warnings).
 - `PreToolUse` (Bash): `check-pr-automation-halt.sh` (no force-push, no push to main, no AI-attribution in commits, halt on human-commented PRs), `check-stuck-loop.sh` (Stuck protocol), `check-idempotency.sh` (state-check-before-mutation hint). Exit 2 blocks.
-- `PreToolUse` (Write/Edit) — idempotency hint (logged to trajectory).
-- `SubagentStart` — `check-read-only-subagent.sh` blocks analysis subagents spawned with write tools (read-only-by-construction).
-- `PostToolUse` — `context-guard.sh` writes compact digests for >2KB responses (tool-result firewall) + surfaces buried constraints (lost-in-the-middle audit).
-- `PreCompact` / `PostCompact` — snapshot pre-compaction state + re-inject CORE memory so hard rules survive compaction.
-- `SessionEnd` — `session-end-flush.sh` writes a session record and queues it for the nightly distill.
+- `PreToolUse` (Write/Edit): idempotency hint (logged to trajectory).
+- Analysis subagents are read-only by agent type (the hard rule is enforced through agent definitions, not prose).
+- `PostToolUse`: `context-guard.sh` writes compact digests for >2KB responses (tool-result firewall) + surfaces buried constraints (lost-in-the-middle audit).
+- `PreCompact` / `PostCompact`, snapshot pre-compaction state + re-inject CORE memory so hard rules survive compaction.
+- `SessionEnd`: `session-end-flush.sh` writes a session record and queues it for the nightly distill.
 
-The runtime log directory (`.harness/runtime/`) is gitignored — it is append-only fuel for the self-improvement loop, not source of truth. See [`docs/flywheel.md`](docs/flywheel.md) for the full observe → evaluate → optimize loop and [`claude/memory-structure/SELF_IMPROVEMENT.md`](claude/memory-structure/SELF_IMPROVEMENT.md) for the memory promotion ladder, staleness scoring, and nightly distill protocol.
+The runtime log directory (`.harness/runtime/`) is gitignored, it is append-only fuel for the self-improvement loop, not source of truth. See [`docs/flywheel.md`](docs/flywheel.md) for the full observe → evaluate → optimize loop and [`claude/memory-structure/SELF_IMPROVEMENT.md`](claude/memory-structure/SELF_IMPROVEMENT.md) for the memory promotion ladder, staleness scoring, and nightly distill protocol.
 
 > **Experimental, opt-in.** The flywheel sections below describe an experiment, not a default feature. `trajectory-log.sh` (the observe hook) is not registered by default: it was retired from the runtime in Wave B, and telemetry now lives in the global `tool-logger`. The scheduler is not installed unless you run `scripts/install-scheduler.sh`. Nothing feeds the loop until you wire it yourself.
 
-### Self-improvement flywheel (evaluate half — P1)
+### Self-improvement flywheel (evaluate half, P1)
 
-The evaluate/optimize scripts that consume the trajectory log. They are run on-demand (or nightly via cron); none auto-mutate semantic memory — graduation is always host-agent-reviewed with required rationale.
+The evaluate/optimize scripts that consume the trajectory log. They are run on-demand (or nightly via cron); none auto-mutate semantic memory, graduation is always host-agent-reviewed with required rationale.
 
-- `hooks/distill.sh` — nightly distill: mines the trajectory log + pending queue, applies a heuristic prefilter and confidence-scoring (failure 1.0, learning 0.9, decision 0.8, pattern 0.7), stages candidates to `.harness/forge/`. Supports `--status`.
-- `hooks/review.sh` — host-agent review CLI: `list`, `show <date>`, `graduate <id> --rationale "..."`, `reject <id> --reason "..."`, `reopen`, `decisions`. Graduation requires a rationale (no rubber-stamping) and writes staleness frontmatter.
-- `hooks/eval-baseline.sh` — with-skill vs no-skill baseline gate: `init`, `record`, `compare`, `gate <name> <threshold>`. Gates on measurable lift (selftune `baseline` pattern).
-- `hooks/diagnose.sh` — self-diagnosis: clusters failures in the trajectory log, detects repeated errors / tool overuse / blind retries / token-waste patterns (SkillForge + AHE Agent Debugger). Writes a digest + machine-readable clusters.
-- `hooks/transcript-scanner.sh` (P8.3) — post-hoc transcript scanners (inspect-ai): scans the trajectory for systemic patterns per-task evals miss — refusals, evaluation-awareness, environment-drift, hallucination signals, excessive-agency, prompt-injection tells. Complements `diagnose.sh` (failure clustering). Stages findings to `.harness/forge/`; never blocks. CLI: `--since <iso>`, `--status`.
-- `hooks/observe-otel.sh` — two-knob observability (pdhoolia): level (off/metrics/trace) + destination (jsonl/stderr/otel). GenAI semantic span names, context-breach scanning, idempotent ±1 feedback scores. Local JSONL by default. Opt-in: not wired in the shipped settings, add it to a hook event to enable.
+- `hooks/distill.sh`: nightly distill: mines the trajectory log + pending queue, applies a heuristic prefilter and confidence-scoring (failure 1.0, learning 0.9, decision 0.8, pattern 0.7), stages candidates to `.harness/forge/`. Supports `--status`.
+- `hooks/review.sh`: host-agent review CLI: `list`, `show <date>`, `graduate <id> --rationale "..."`, `reject <id> --reason "..."`, `reopen`, `decisions`. Graduation requires a rationale (no rubber-stamping) and writes staleness frontmatter.
+- `hooks/eval-baseline.sh`: with-skill vs no-skill baseline gate: `init`, `record`, `compare`, `gate <name> <threshold>`. Gates on measurable lift (selftune `baseline` pattern).
+- `hooks/diagnose.sh`: self-diagnosis: clusters failures in the trajectory log, detects repeated errors / tool overuse / blind retries / token-waste patterns (SkillForge + AHE Agent Debugger). Writes a digest + machine-readable clusters.
+- `hooks/transcript-scanner.sh` (P8.3): post-hoc transcript scanners (inspect-ai): scans the trajectory for systemic patterns per-task evals miss, refusals, evaluation-awareness, environment-drift, hallucination signals, excessive-agency, prompt-injection tells. Complements `diagnose.sh` (failure clustering). Stages findings to `.harness/forge/`; never blocks. CLI: `--since <iso>`, `--status`.
+- `hooks/observe-otel.sh`: two-knob observability (pdhoolia): level (off/metrics/trace) + destination (jsonl/stderr/otel). GenAI semantic span names, context-breach scanning, idempotent ±1 feedback scores. Local JSONL by default. Opt-in: not wired in the shipped settings, add it to a hook event to enable.
 
-### Self-improvement flywheel (optimize half — P2)
+### Self-improvement flywheel (optimize half, P2)
 
-The optimize half closes the loop: a proposer reads the full non-Markovian iteration history, proposes evidence-backed edits, is gated, deployed, watched, and auto-reverted on regression. Contract copied from meta-agent / harness-evolver / hermes-evolution — NOT a dependency (no DSPy/GEPA/LangSmith).
+The optimize half closes the loop: a proposer reads the full non-Markovian iteration history, proposes evidence-backed edits, is gated, deployed, watched, and auto-reverted on regression. Contract copied from meta-agent / harness-evolver / hermes-evolution, NOT a dependency (no DSPy/GEPA/LangSmith).
 
-- `hooks/history.sh` — the #1 lever: append-only iteration history store. Every proposal + eval result + WHY it failed is preserved so the proposer reads WHY prior attempts failed (non-Markovian full-history search beats best-of-N, per the meta-harness result). NEVER prunes. `why <target>` surfaces failure reasons.
-- `hooks/propose.sh` — evolutionary proposer: assembles a non-Markovian proposal context (iteration history + diagnosis + distill candidates + current file content + gate checklist) for the proposing model to fill in. NEVER commits directly.
-- `hooks/gate.sh` — constraint gate: tests pass, skill size ≤15KB, cache compatibility, semantic preservation (held-out eval lift ≥ 0), Pareto selection. The gate auto-runs the held-out bench via `eval-run.sh --gate-authority` before reading the lift, so it populates its own results — the proposer never authors the held-out runs (evaluator-not-agent invariant).
-- `hooks/deploy-watch.sh` — auto-rollback: monitors post-deploy metrics, auto-backs-up before any revert, reverts to git HEAD on regression, records the regression in history so the proposer learns from it.
-- `hooks/repo-map.sh` — bounded, cache-stable structural map (file tree + symbol index, ≤8KB) so the proposer targets edits without flooding context. Opt-in: not wired in the shipped settings, add it to a hook event to enable.
+- `hooks/history.sh`: the #1 lever: append-only iteration history store. Every proposal + eval result + WHY it failed is preserved so the proposer reads WHY prior attempts failed (non-Markovian full-history search beats best-of-N, per the meta-harness result). NEVER prunes. `why <target>` surfaces failure reasons.
+- `hooks/propose.sh`: evolutionary proposer: assembles a non-Markovian proposal context (iteration history + diagnosis + distill candidates + current file content + gate checklist) for the proposing model to fill in. NEVER commits directly.
+- `hooks/gate.sh`: constraint gate: tests pass, skill size ≤15KB, cache compatibility, semantic preservation (held-out eval lift ≥ 0), Pareto selection. The gate auto-runs the held-out bench via `eval-run.sh --gate-authority` before reading the lift, so it populates its own results, the proposer never authors the held-out runs (evaluator-not-agent invariant).
+- `hooks/deploy-watch.sh`: auto-rollback: monitors post-deploy metrics, auto-backs-up before any revert, reverts to git HEAD on regression, records the regression in history so the proposer learns from it.
+- `hooks/repo-map.sh`: bounded, cache-stable structural map (file tree + symbol index, ≤8KB) so the proposer targets edits without flooding context. Opt-in: not wired in the shipped settings, add it to a hook event to enable.
 
-### Self-improvement flywheel (exercise the loop — P3)
+### Self-improvement flywheel (exercise the loop, P3)
 
-P3 makes the loop runnable as one command, ships the last two context-engineering defenses (both advisory — they never block), and ships the concrete eval bench that turns the gate from a recording mechanism into a real measurement.
+P3 makes the loop runnable as one command, ships the last two context-engineering defenses (both advisory, they never block), and ships the concrete eval bench that turns the gate from a recording mechanism into a real measurement.
 
-- `hooks/cycle.sh` — end-to-end cycle runner: chains diagnose → distill → propose → gate → report in a single command, skipping steps gracefully from a cold start. NEVER commits — it writes a cycle report the host agent reviews. `--dry-run` previews, `--status` re-reads the last report, `--target <file>` anchors the proposal. This is the command that makes the flywheel exercisable on demand or on a schedule.
-- `hooks/tool-shortlist.sh` (UserPromptSubmit) — surfaces only the tools whose keywords match the prompt instead of the full catalog, cutting system-prompt context (contextweaver 92.2% route-prompt reduction, agentforge deferred-tools 60-70% cut). CLI: `suggest "<prompt>"`, `--status`.
-- `hooks/model-cache-guard.sh` (UserPromptSubmit + PostCompact) — flags mid-conversation model switches as cache-unsafe (switching mid-stream discards the cached prompt prefix). The only cache-safe switch boundaries are first-turn and post-compaction (Copilot pattern). CLI: `--status`, `--reset`. Opt-in: not wired in the shipped settings, add it to a hook event to enable.
-- `hooks/eval-tasks.sh` — deterministic eval task catalog: 20 harness-behavior tasks (synthetic tool-call event + expected verdict + owning hook) split into **seen** (proposer trains on) and **heldout** (gate evaluates on; proposer never sees the per-task expected verdicts). The split is the overfitting defense — a harness edit that hard-codes the seen cases fails on held-out. CLI: `list [--split seen|heldout|all]`, `show <id>`, `count [--split ...]`.
-- `hooks/eval-run.sh` — A/B task runner: runs each task in with/without variants and records to `eval-baseline.sh`. `with` invokes the target hook and checks the exit code matches the expected verdict; `without` simulates the harness absent. Enforces the held-out split — refuses `--split heldout` unless `--gate-authority` is passed, which only `gate.sh` supplies (evaluator-not-agent invariant). CLI: `--eval <name> --variant with|without [--split seen|heldout|all] [--gate-authority]`.
+- `hooks/cycle.sh`: end-to-end cycle runner: chains diagnose → distill → propose → gate → report in a single command, skipping steps gracefully from a cold start. NEVER commits, it writes a cycle report the host agent reviews. `--dry-run` previews, `--status` re-reads the last report, `--target <file>` anchors the proposal. This is the command that makes the flywheel exercisable on demand or on a schedule.
+- `hooks/tool-shortlist.sh` (UserPromptSubmit): surfaces only the tools whose keywords match the prompt instead of the full catalog, cutting system-prompt context (contextweaver 92.2% route-prompt reduction, agentforge deferred-tools 60-70% cut). CLI: `suggest "<prompt>"`, `--status`.
+- `hooks/model-cache-guard.sh` (UserPromptSubmit + PostCompact): flags mid-conversation model switches as cache-unsafe (switching mid-stream discards the cached prompt prefix). The only cache-safe switch boundaries are first-turn and post-compaction (Copilot pattern). CLI: `--status`, `--reset`. Opt-in: not wired in the shipped settings, add it to a hook event to enable.
+- `hooks/eval-tasks.sh`: deterministic eval task catalog: 20 harness-behavior tasks (synthetic tool-call event + expected verdict + owning hook) split into **seen** (proposer trains on) and **heldout** (gate evaluates on; proposer never sees the per-task expected verdicts). The split is the overfitting defense, a harness edit that hard-codes the seen cases fails on held-out. CLI: `list [--split seen|heldout|all]`, `show <id>`, `count [--split ...]`.
+- `hooks/eval-run.sh`: A/B task runner: runs each task in with/without variants and records to `eval-baseline.sh`. `with` invokes the target hook and checks the exit code matches the expected verdict; `without` simulates the harness absent. Enforces the held-out split, refuses `--split heldout` unless `--gate-authority` is passed, which only `gate.sh` supplies (evaluator-not-agent invariant). CLI: `--eval <name> --variant with|without [--split seen|heldout|all] [--gate-authority]`.
 
-### Self-improvement flywheel (convergent cross-cutting patterns — P4)
+### Self-improvement flywheel (convergent cross-cutting patterns, P4)
 
 P4 layers the five convergent cross-cutting patterns the Wave-5 research tracks agreed on: context control, governance, temporal memory, progressive disclosure, and deterministic orchestration. Each is advisory-or-gated, never trust-the-model.
 
-- `hooks/compaction-guard.sh` (PreCompact) — hybrid context control: audits tool-call/result adjacency preservation during compaction so execution drift cannot hide in a condensed window, threshold-triggered budget warnings, cache-prefix stability advisory. Advisory; never blocks.
-- `hooks/policy-gate.sh` (PreToolUse) — deterministic governance layer: emits ALLOW/DENY/REQUIRE_APPROVAL verdicts from `mcp-policy.json` outside the model, appends each decision to a hash-chained tamper-evident ledger bound to context hash, exits 2 on DENY. CLI: `--verify` ledger integrity, `--status` verdict counts.
-- `hooks/memory-consolidate.sh` — sleep-cycle memory consolidation: clusters related facts, finds supersede candidates, finds compression clusters, decays stale+low-confidence facts — all staged to `.harness/forge/` and never auto-applied. Extends the promotion ladder with bi-temporal validity windows; see [`claude/memory-structure/TEMPORAL_KG.md`](claude/memory-structure/TEMPORAL_KG.md). CLI: `--dir <path>`, `--status`.
-- `hooks/skill-index.sh` — progressive-disclosure skill index: builds a metadata-only index of the skill catalog (name + description + triggers + invocation_type + allow_implicit + size class, never bodies) so the host loads one skill body on demand instead of load-all. Skills with `invocation_type=slash` are excluded from auto-invocation; skills with `allow_implicit=false` (🔒) require explicit confirmation even on trigger match. CLI: `--dir <path>`, `--status`.
-- `hooks/skill-prune.sh` — telemetry-based skill pruning: reads the trajectory and stages never-hit / low-hit skills as archive candidates. Archive, never `rm`. CLI: `--dir <path>`, `--status`.
-- `hooks/skill-validate.sh` — frontmatter schema + security validation gate: validates all SKILL.md files for schema compliance (name ≤100 chars, description 20–500 chars, no body leaking into description, valid `invocation_type` and `allow_implicit` values) and scans for security threats (pipe-to-shell installers, secret exfiltration, reverse shells, obfuscated execution, prompt-injection lures). Exit 2 on critical findings; `--strict` exits 2 on any finding. CLI: `--dir <path>`, `--status`, `--strict`.
-- `hooks/dispatch.sh` — deterministic orchestration substrate: a fixed state machine (intake → triage → plan → research → implement → review_gate → eval → merge_gate → done, with BLOCKED first-class) where no LLM decides what fires next. Bounded workers (including the P2 proposer/evaluator) execute steps; the substrate owns transitions and the two human-in-the-loop gates. See [`docs/handoff-schema.md`](docs/handoff-schema.md). CLI: `--intake`, `--advance`, `--block`, `--allow-gate`, `--status`, `--list`.
+- `hooks/compaction-guard.sh` (PreCompact): hybrid context control: audits tool-call/result adjacency preservation during compaction so execution drift cannot hide in a condensed window, threshold-triggered budget warnings, cache-prefix stability advisory. Advisory; never blocks.
+- `hooks/policy-gate.sh` (PreToolUse): deterministic governance layer: emits ALLOW/DENY/REQUIRE_APPROVAL verdicts from `mcp-policy.json` outside the model, appends each decision to a hash-chained tamper-evident ledger bound to context hash, exits 2 on DENY. CLI: `--verify` ledger integrity, `--status` verdict counts.
+- `hooks/memory-consolidate.sh`: sleep-cycle memory consolidation: clusters related facts, finds supersede candidates, finds compression clusters, decays stale+low-confidence facts, all staged to `.harness/forge/` and never auto-applied. Extends the promotion ladder with bi-temporal validity windows; see [`claude/memory-structure/TEMPORAL_KG.md`](claude/memory-structure/TEMPORAL_KG.md). CLI: `--dir <path>`, `--status`.
+- `hooks/skill-index.sh`: progressive-disclosure skill index: builds a metadata-only index of the skill catalog (name + description + triggers + invocation_type + allow_implicit + size class, never bodies) so the host loads one skill body on demand instead of load-all. Skills with `invocation_type=slash` are excluded from auto-invocation; skills with `allow_implicit=false` (🔒) require explicit confirmation even on trigger match. CLI: `--dir <path>`, `--status`.
+- `hooks/skill-prune.sh`: telemetry-based skill pruning: reads the trajectory and stages never-hit / low-hit skills as archive candidates. Archive, never `rm`. CLI: `--dir <path>`, `--status`.
+- `hooks/skill-validate.sh`: frontmatter schema + security validation gate: validates all SKILL.md files for schema compliance (name ≤100 chars, description 20-500 chars, no body leaking into description, valid `invocation_type` and `allow_implicit` values) and scans for security threats (pipe-to-shell installers, secret exfiltration, reverse shells, obfuscated execution, prompt-injection lures). Exit 2 on critical findings; `--strict` exits 2 on any finding. CLI: `--dir <path>`, `--status`, `--strict`.
+- `hooks/dispatch.sh`: deterministic orchestration substrate: a fixed state machine (intake → triage → plan → research → implement → review_gate → eval → merge_gate → done, with BLOCKED first-class) where no LLM decides what fires next. Bounded workers (including the P2 proposer/evaluator) execute steps; the substrate owns transitions and the two human-in-the-loop gates. See [`docs/handoff-schema.md`](docs/handoff-schema.md). CLI: `--intake`, `--advance`, `--block`, `--allow-gate`, `--status`, `--list`.
 
-### Self-improvement flywheel (target architecture — P5)
+### Self-improvement flywheel (target architecture, P5)
 
 P5 is the integration target: the flywheel from P0-P2 + the convergent patterns from P4, operating as a single closed loop. `hooks/cycle.sh` now exercises the whole architecture as one command, with two tracks run in sequence:
 
-- **TRACK A — MAINTAIN** (the P4 substrate, periodic hygiene): `memory-consolidate.sh` (sleep-cycle), `skill-index.sh` (progressive-disclosure index with invocation_type + allow_implicit policy tagging), `skill-prune.sh` (telemetry-based archive candidates), `skill-validate.sh` (schema + security validation gate), `transcript-scanner.sh` (systemic pattern scan — complements `diagnose.sh`, P8.3). Advisory; stages reports, never auto-applies.
-- **TRACK B — IMPROVE** (the P0-P3 flywheel, routed via `dispatch.sh`): `diagnose.sh` → `distill.sh` → `propose.sh` (at dispatch `implement` → `review_gate`) → `gate.sh` (at `eval`, with the held-out eval set the proposer never saw). On gate pass, dispatch advances to `merge_gate`; on regression, dispatch parks BLOCKED so the proposer reads WHY next time.
+- **TRACK A: MAINTAIN** (the P4 substrate, periodic hygiene): `memory-consolidate.sh` (sleep-cycle), `skill-index.sh` (progressive-disclosure index with invocation_type + allow_implicit policy tagging), `skill-prune.sh` (telemetry-based archive candidates), `skill-validate.sh` (schema + security validation gate), `transcript-scanner.sh` (systemic pattern scan, complements `diagnose.sh`, P8.3). Advisory; stages reports, never auto-applies.
+- **TRACK B: IMPROVE** (the P0-P3 flywheel, routed via `dispatch.sh`): `diagnose.sh` → `distill.sh` → `propose.sh` (at dispatch `implement` → `review_gate`) → `gate.sh` (at `eval`, with the held-out eval set the proposer never saw). On gate pass, dispatch advances to `merge_gate`; on regression, dispatch parks BLOCKED so the proposer reads WHY next time.
 
-The cycle closes the evaluate→optimize loop through the deterministic substrate — never trusting the model to self-route or self-promote. See [`docs/target-architecture.md`](docs/target-architecture.md) for the five load-bearing subsystems and the eight load-bearing invariants. CLI: `--target <file>`, `--eval <set>`, `--dry-run`, `--status`, `--no-maintain`.
+The cycle closes the evaluate→optimize loop through the deterministic substrate, never trusting the model to self-route or self-promote. See [`docs/target-architecture.md`](docs/target-architecture.md) for the five load-bearing subsystems and the eight load-bearing invariants. CLI: `--target <file>`, `--eval <set>`, `--dry-run`, `--status`, `--no-maintain`.
 
-### Self-improvement flywheel (operational phase — P6)
+### Self-improvement flywheel (operational phase, P6)
 
 P6 makes the flywheel actually operate in production: it schedules the cycle, seeds the trajectory for cold starts, fixes the first real finding the eval bench surfaced, and runs the first end-to-end propose → gate cycle against a live target.
 
-- `hooks/trajectory-seed.sh` — cold-start trajectory fuel: synthesizes a small representative trajectory (mixed success/error/blocked events) so the improve track is exercisable before any real session runs. Idempotent — refuses to overwrite a non-empty trajectory; real sessions replace it. CLI: `--force`, `--status`.
-- `check-pr-automation-halt.sh` (P6 fix) — now blocks `--admin` on ANY git/gh command (not just `git push`), since `--admin` bypasses branch protection regardless of subcommand. The eval bench surfaced this gap; a held-out task `pr-admin-review` locks the regression. This is the first real harness improvement driven by the bench — proof the loop works.
-- `scripts/launchd/flywheel.plist.template` + `scripts/install-scheduler.sh` — opt-in macOS launchd agent that runs the cycle nightly at 02:00. Per-project (the cycle writes to `.harness/runtime/`); install once per project you want the flywheel to improve. CLI: `install [root]`, `uninstall`, `status`, `run`.
-- [`docs/operations.md`](docs/operations.md) — operational runbook: cold-start → warm-start, scheduler install, reading a cycle report, interpreting the held-out lift, rollback procedure. The first real cycle (against the `--admin` fix) passed end-to-end with held-out lift=0.667.
+- `hooks/trajectory-seed.sh`: cold-start trajectory fuel: synthesizes a small representative trajectory (mixed success/error/blocked events) so the improve track is exercisable before any real session runs. Idempotent, refuses to overwrite a non-empty trajectory; real sessions replace it. CLI: `--force`, `--status`.
+- `check-pr-automation-halt.sh` (P6 fix): now blocks `--admin` on ANY git/gh command (not just `git push`), since `--admin` bypasses branch protection regardless of subcommand. The eval bench surfaced this gap; a held-out task `pr-admin-review` locks the regression. This is the first real harness improvement driven by the bench, proof the loop works.
+- `scripts/launchd/flywheel.plist.template` + `scripts/install-scheduler.sh`, opt-in macOS launchd agent that runs the cycle nightly at 02:00. Per-project (the cycle writes to `.harness/runtime/`); install once per project you want the flywheel to improve. CLI: `install [root]`, `uninstall`, `status`, `run`.
+- [`docs/operations.md`](docs/operations.md): operational runbook: cold-start → warm-start, scheduler install, reading a cycle report, interpreting the held-out lift, rollback procedure. The first real cycle (against the `--admin` fix) passed end-to-end with held-out lift=0.667.
 
-### Self-improvement flywheel (close-the-loop — P7)
+### Self-improvement flywheel (close-the-loop, P7)
 
-P7 closes the loop between the gate and deploy. Before P7, the gate measured the *live* hook on disk — to validate a proposal the host had to mutate the live hook, run the gate, and revert on failure (no isolation between current and proposed). P7 adds isolated candidate gating and wires deploy-watch into the cycle.
+P7 closes the loop between the gate and deploy. Before P7, the gate measured the *live* hook on disk, to validate a proposal the host had to mutate the live hook, run the gate, and revert on failure (no isolation between current and proposed). P7 adds isolated candidate gating and wires deploy-watch into the cycle.
 
-- `hooks/trial-apply.sh` — materializes a proposed edit from a proposal `.md` into a *trial copy* at `.harness/forge/trial/<proposal-id>/` (the live hook is never touched). Extracts the unified diff from the proposal's section 6, applies it via `patch`, backs up the pristine copy, emits the candidate path on stdout. Rejects a leftover `FILL IN` placeholder or a malformed diff (exit 2).
-- `hooks/gate.sh` (P7) — gains `--proposal <file>`: calls `trial-apply.sh`, runs the held-out bench AGAINST THE CANDIDATE via `eval-run.sh --candidate`, records the candidate path on PASS, discards the trial dir on FAIL. The live hook is byte-identical before and after the gate run. Falls back to live-hook measurement when `--proposal` is omitted.
-- `hooks/eval-run.sh` (P7) — gains `--candidate <hook-name> <path>`: the `with` variant invokes the candidate file instead of the live `$HOOKS/<hook>`. The `without` variant is unaffected. Also supports an optional task `seed` field for stateful hooks (the stuck-loop hook reads `STUCK_STATE_FILE` so the eval isolates per-task state).
-- `hooks/cycle.sh` (P7) — on gate PASS, starts a `deploy-watch` with the pre-deploy held-out lift as the baseline, and the report's "what to do next" instructs the host to run `deploy-watch.sh check` after the PR merges and `revert` on REGRESSION.
-- `check-stuck-loop.sh` (P7) — now reads `STUCK_STATE_FILE` (env override) so the eval harness isolates per-task state. The bench grew from 21 to 25 tasks (the fifth enforcement hook, `check-stuck-loop.sh`, now has eval coverage — 2 seen, 2 heldout).
-- [`docs/operations.md`](docs/operations.md) (P7) — adds the post-merge watch flow and the close-the-loop gating section. [`docs/skill-catalog-efficiency.md`](docs/skill-catalog-efficiency.md) — competitive analysis of lean harnesses (~10-43 skills vs our 235) + a concrete reduction plan (dedup, hide sub-skills, per-agent permissions, guardrail tightening).
+- `hooks/trial-apply.sh`: materializes a proposed edit from a proposal `.md` into a *trial copy* at `.harness/forge/trial/<proposal-id>/` (the live hook is never touched). Extracts the unified diff from the proposal's section 6, applies it via `patch`, backs up the pristine copy, emits the candidate path on stdout. Rejects a leftover `FILL IN` placeholder or a malformed diff (exit 2).
+- `hooks/gate.sh` (P7): gains `--proposal <file>`: calls `trial-apply.sh`, runs the held-out bench AGAINST THE CANDIDATE via `eval-run.sh --candidate`, records the candidate path on PASS, discards the trial dir on FAIL. The live hook is byte-identical before and after the gate run. Falls back to live-hook measurement when `--proposal` is omitted.
+- `hooks/eval-run.sh` (P7): gains `--candidate <hook-name> <path>`: the `with` variant invokes the candidate file instead of the live `$HOOKS/<hook>`. The `without` variant is unaffected. Also supports an optional task `seed` field for stateful hooks (the stuck-loop hook reads `STUCK_STATE_FILE` so the eval isolates per-task state).
+- `hooks/cycle.sh` (P7): on gate PASS, starts a `deploy-watch` with the pre-deploy held-out lift as the baseline, and the report's "what to do next" instructs the host to run `deploy-watch.sh check` after the PR merges and `revert` on REGRESSION.
+- `check-stuck-loop.sh` (P7): now reads `STUCK_STATE_FILE` (env override) so the eval harness isolates per-task state. The bench grew from 21 to 25 tasks (the fifth enforcement hook, `check-stuck-loop.sh`, now has eval coverage, 2 seen, 2 heldout).
+- [`docs/operations.md`](docs/operations.md) (P7): adds the post-merge watch flow and the close-the-loop gating section. [`docs/skill-catalog-efficiency.md`](docs/skill-catalog-efficiency.md), competitive analysis of lean harnesses (~10-43 skills vs our 235) + a concrete reduction plan (dedup, hide sub-skills, per-agent permissions, guardrail tightening).
 
-### Self-improvement flywheel (deep-research synthesis — P8)
+### Self-improvement flywheel (deep-research synthesis, P8)
 
-P8 lands the four cherrypicks from the 52-repo deep-research survey ([`docs/harness-research-synthesis.md`](docs/harness-research-synthesis.md)) that compound the flywheel without adding runtime dependencies. Each is advisory — none blocks, none mutates memory directly.
+P8 lands the four cherrypicks from the 52-repo deep-research survey ([`docs/harness-research-synthesis.md`](docs/harness-research-synthesis.md)) that compound the flywheel without adding runtime dependencies. Each is advisory, none blocks, none mutates memory directly.
 
-- `hooks/reorder-context.sh` (PostToolUse) — LongContextReorder (LlamaIndex): reorders retrieved chunks so the highest-scoring land at the start/end of the window (the attention-favorable positions), since the middle is the "lost" region. Writes a digest to `.harness/runtime/reordered-chunks/`; never blocks.
-- `hooks/checklist-gate.sh` (PreToolUse) — binary-checklist gates (awesome-cursorrules): a tracked checklist at `.harness/checklists/security.md` gates security-sensitive work; each item is a yes/no, not prose for the model to interpret.
-- `hooks/transcript-scanner.sh` — transcript scanners (inspect-ai): complements `diagnose.sh` (the "what broke" half) with the "what the agent did that evals wouldn't flag" half — refusals (capability loss masked as success), evaluation-awareness (test-gaming), environment-drift (unremediated missing deps), hallucination signals (cited paths that failed to read), excessive-agency (force-push / `rm -rf` / `sudo` / `chmod 777` without an explicit ask), and prompt-injection tells (untrusted tool output followed as instructions). Findings stage to `.harness/forge/` for host-agent review, like `distill`. Wired into `cycle.sh` TRACK A as step 4. CLI: `--since <iso>`, `--status`.
+- `hooks/reorder-context.sh` (PostToolUse): LongContextReorder (LlamaIndex): reorders retrieved chunks so the highest-scoring land at the start/end of the window (the attention-favorable positions), since the middle is the "lost" region. Writes a digest to `.harness/runtime/reordered-chunks/`; never blocks.
+- `hooks/checklist-gate.sh` (PreToolUse): binary-checklist gates (awesome-cursorrules): a tracked checklist at `.harness/checklists/security.md` gates security-sensitive work; each item is a yes/no, not prose for the model to interpret.
+- `hooks/transcript-scanner.sh`: transcript scanners (inspect-ai): complements `diagnose.sh` (the "what broke" half) with the "what the agent did that evals wouldn't flag" half, refusals (capability loss masked as success), evaluation-awareness (test-gaming), environment-drift (unremediated missing deps), hallucination signals (cited paths that failed to read), excessive-agency (force-push / `rm -rf` / `sudo` / `chmod 777` without an explicit ask), and prompt-injection tells (untrusted tool output followed as instructions). Findings stage to `.harness/forge/` for host-agent review, like `distill`. Wired into `cycle.sh` TRACK A as step 4. CLI: `--since <iso>`, `--status`.
 
-### Self-improvement flywheel (smart approvals, reflection, TextGrad — P9)
+### Self-improvement flywheel (smart approvals, reflection, TextGrad, P9)
 
-P9 lands the three higher-value/higher-risk cherrypicks the synthesis deferred after P8. Each is advisory — none blocks, none mutates memory directly, all preserve the eight load-bearing invariants.
+P9 lands the three higher-value/higher-risk cherrypicks the synthesis deferred after P8. Each is advisory, none blocks, none mutates memory directly, all preserve the eight load-bearing invariants.
 
-- `hooks/policy-gate.sh` (P9.1) — Smart Approvals prefix-rule learning (OpenAI Codex CLI): a tracked `.harness/approval-rules.json` backs learned prefix rules. A matching ALLOW rule upgrades REQUIRE_APPROVAL→ALLOW (auto-approve, logged); a matching DENY rule forces DENY (defense in depth); an ALLOW rule can never override a base DENY (the hard floor). The hook SUGGESTS rules on unmatched REQUIRE_APPROVAL; the host persists them via `--learn` (governance stays outside the model). Every auto-decision still appends to the tamper-evident ledger with `reason=auto:<prefix>`. New CLI: `--rules`, `--learn <ALLOW|DENY> <prefix> --rationale "..."`.
-- `hooks/reflect-retry.sh` (P9.2) — inline retry-with-reflection (Reflexion, NeurIPS 2023): per-task reflection on a gate FAIL, distinct from the batch flywheel. Produces a structured `{what_failed, why, what_to_avoid, what_to_try_next}` digest to `.harness/forge/reflections/`; `propose.sh` injects it into section 3.5 so the next proposal retries WITH the reflection as context. Bounded by a max-retry cap (N=3 without an intervening gate PASS) — after the cap, the target is parked BLOCKED for human intervention (honors do-not-adopt #2). Fires only on eval-gated failures (honors contradiction #1). CLI: `--status`, `--count <target>`.
-- `hooks/textgrad.sh` (P9.3) — TextGrad textual-gradient optimization (Nature 2025): a prescriptive gradient that complements (not replaces) the evolutionary proposer. Where the reflection is narrative (what failed and why), the gradient is PRESCRIPTIVE (which lines/sections to change and how). `propose.sh` injects it into section 3.6. Opt-in: one gradient per reflection (textgrad refuses without a reflection — no loss signal to backpropagate; honors do-not-adopt #7). CLI: `--status`.
-- `hooks/propose.sh` (P9.2/P9.3) — gains sections 3.5 (latest reflection) + 3.6 (textual gradient) so the proposing model anchors on the reflection + gradient in addition to the non-Markovian history.
-- `hooks/cycle.sh` (P9.2/P9.3) — on a gate FAIL (step 8), runs reflect-retry then textgrad as advisory sub-steps before the report. Step count stays 9; reflection+gradient are sub-steps of the gate-fail branch.
+- `hooks/policy-gate.sh` (P9.1): Smart Approvals prefix-rule learning (OpenAI Codex CLI): a tracked `.harness/approval-rules.json` backs learned prefix rules. A matching ALLOW rule upgrades REQUIRE_APPROVAL→ALLOW (auto-approve, logged); a matching DENY rule forces DENY (defense in depth); an ALLOW rule can never override a base DENY (the hard floor). The hook SUGGESTS rules on unmatched REQUIRE_APPROVAL; the host persists them via `--learn` (governance stays outside the model). Every auto-decision still appends to the tamper-evident ledger with `reason=auto:<prefix>`. New CLI: `--rules`, `--learn <ALLOW|DENY> <prefix> --rationale "..."`.
+- `hooks/reflect-retry.sh` (P9.2): inline retry-with-reflection (Reflexion, NeurIPS 2023): per-task reflection on a gate FAIL, distinct from the batch flywheel. Produces a structured `{what_failed, why, what_to_avoid, what_to_try_next}` digest to `.harness/forge/reflections/`; `propose.sh` injects it into section 3.5 so the next proposal retries WITH the reflection as context. Bounded by a max-retry cap (N=3 without an intervening gate PASS), after the cap, the target is parked BLOCKED for human intervention (honors do-not-adopt #2). Fires only on eval-gated failures (honors contradiction #1). CLI: `--status`, `--count <target>`.
+- `hooks/textgrad.sh` (P9.3): TextGrad textual-gradient optimization (Nature 2025): a prescriptive gradient that complements (not replaces) the evolutionary proposer. Where the reflection is narrative (what failed and why), the gradient is PRESCRIPTIVE (which lines/sections to change and how). `propose.sh` injects it into section 3.6. Opt-in: one gradient per reflection (textgrad refuses without a reflection, no loss signal to backpropagate; honors do-not-adopt #7). CLI: `--status`.
+- `hooks/propose.sh` (P9.2/P9.3): gains sections 3.5 (latest reflection) + 3.6 (textual gradient) so the proposing model anchors on the reflection + gradient in addition to the non-Markovian history.
+- `hooks/cycle.sh` (P9.2/P9.3): on a gate FAIL (step 8), runs reflect-retry then textgrad as advisory sub-steps before the report. Step count stays 9; reflection+gradient are sub-steps of the gate-fail branch.
 
 ---
 
 ## Agents: Specialized Worker Types
 
-~33 agent types for different tasks. Invoke via Agent tool or skills that dispatch them.
+33 agent types for different tasks. Invoke via Agent tool or skills that dispatch them.
 
 **Analysis agents** (read-only): architect, code-reviewer, critic, decision-critic, document-specialist, efficiency-advisor, explore, scientist, security-reviewer
 
@@ -360,28 +360,37 @@ See `~/.claude/agents/` for full definitions.
 
 ---
 
-## Skills: 51 repo-tracked (consolidated from 103 → 50, +1 restored: sync-memories)
+## Skills: 65 published
 
 Skills are autonomous entry points. See `~/.claude/SKILLS.md` for the complete reference, [`docs/skill-catalog-efficiency.md`](docs/skill-catalog-efficiency.md) for the competitive analysis + reduction plan (103 → 50 via skill-family merges, stack-specific removal, and project-specific removal), and [`docs/harness-research-synthesis.md`](docs/harness-research-synthesis.md) for the 52-repo deep-research survey that informs P8.
 
-**Consolidated catalog**: the skill catalog was reduced from 103 repo-tracked skills to 50 (wave 1), then further pruned to 39 active (wave 2, 2026-07-01) by merging skill families, removing zero-use wrappers (ponytail, quality-gates, quality-assurance, rag-maintenance, scope-it, architecture-patterns, codebase-design, context-save, domain-modeling, request-refactor-plan, setup-pre-commit), and consolidating RAG operations. 64 skills archived in `claude/skills/.archive/` (recoverable). See `/docs/composites.md` for archived skill replacements.
+**Curated catalog**: the profile publishes only what is listed in `curated-skills.txt`, `curated-agents.txt`, `curated-hooks.txt` and `curated-standards.txt` (the curation allowlist). Skills were consolidated over several waves (103 down to a focused set), zero-use wrappers were archived, and new skills are added by listing them. See [`docs/composites.md`](docs/composites.md) for archived skill replacements and [`docs/operations.md`](docs/operations.md) for how publishing works.
 
-**Core Development** (13): add, debug, fallback, impeccable, loop, plan, refactor, review, ship, tdd, test-driven-development, verify-before-done, xp
+**Session and Context** (7): caveman, context-pack, handoff, resume, retomar, session-bootstrap, sync-memories
 
-**Architecture & Design** (3): frontend-design, prototype, research-and-decide
+**Planning and Execution** (14): backlog, break-loop, dispatch, efficiency-advisor, feature-from-zero, loop-engineer, next-priority, orchestrate, parallel-work-coordinator, plan, resolve-before-asking, spec-driven-develop, three-man-team, xp
 
-**Context & Memory** (6): codebase-memory, context-pack, graphify, handoff, knowledge-loop, memory-prune
+**Code Quality and Review** (9): audit-deep, backend-slop-audit, harness-engineering, overengineering-audit, refactor, review, seo-a11y-audit, uncomment, verify-before-done
 
-**Orchestration** (5): dispatch, loop-engineer, next-priority, orchestrate, three-man-team
+**Testing** (3): tdd, test-driven-development, test-integrity-audit
 
-**Session** (1): session-bootstrap
+**Security** (2): secure, streamer-mode
 
-**Quality & Release** (7): changelog-update, dep-sweep, gh-fix-ci, pr-merge-readiness, ship-it, verify-before-done, xp
+**Git and PR** (1): pr-merge-readiness
 
-**RAG** (4): adt-rag, adt-rag-drift, rag-curate, recall
+**Release and Deployment** (2): changelog-update, ship-it
 
-**Planning & Meta** (3): grill-with-options, secure, skill-creator-plugin
+**Architecture and Decisions** (8): adr-write, app-teardown, code-teardown, debate, frontend-reference-hunt, grill-with-options, prototype, research-and-decide
 
+**RAG and Memory** (7): adt-rag-drift, client-offboard, codebase-memory, knowledge-loop, memory-prune, rag-curate, recall
+
+**Sync and Documentation** (1): graphify
+
+**CI/CD** (2): dep-sweep, gh-fix-ci
+
+**Content and Writing** (4): copywriting-frameworks, hook-writer, humanizer, humanizer-pt-br
+
+**Design and Identity** (5): gsap-scrolltrigger, identity-studio, logo-design, poster-design, repaint
 
 The full catalog with triggers and frontmatter details is indexed by `hooks/skill-index.sh` and listed in `~/.claude/SKILLS.md`. Archived skills can be restored from `claude/skills/.archive/`.
 
@@ -390,17 +399,17 @@ The full catalog with triggers and frontmatter details is indexed by `hooks/skil
 ## MCP Servers
 
 ### Local
-- **rag-index** — semantic search on local knowledge base, powered by the open-source [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) engine (formerly shelfmark) (eval methodology: [hitgate](https://github.com/LucasSantana-Dev/hitgate))
-- **tavily** — web search
-- **fetch** — fetch URLs
-- **firecrawl** — web scraping/crawling
-- **sonarqube** — code quality analysis
-- **graphify** — knowledge graph queries
+- **rag-index**: semantic search on local knowledge base, powered by the open-source [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) engine (formerly shelfmark) (eval methodology: [hitgate](https://github.com/LucasSantana-Dev/hitgate))
+- **tavily**: web search
+- **fetch**: fetch URLs
+- **firecrawl**: web scraping/crawling
+- **sonarqube**: code quality analysis
+- **graphify**: knowledge graph queries
 
 ### Cloud (via claude.ai)
 Context7, Gmail, Google Calendar, Google Drive, Hugging Face, Jam, Linear, Sentry, Vercel, Cloudflare, GitHub, Playwright, Supabase, Serena
 
-> CLI-first policy (2026-07-30): local `github`, `filesystem`, and `codebase-memory-mcp` MCP servers were removed — `gh` CLI and native file tools cover those capabilities at zero per-request schema cost. See `.harness/mcp-policy.json` → `cliFirst`.
+> CLI-first policy (2026-07-30): local `github`, `filesystem`, and `codebase-memory-mcp` MCP servers were removed, `gh` CLI and native file tools cover those capabilities at zero per-request schema cost. See `.harness/mcp-policy.json` → `cliFirst`.
 
 ---
 
@@ -416,13 +425,13 @@ Each plugin extends Claude Code with new skills and tool integrations.
 
 Key policy documents in `~/.agents/skills/standards/`:
 
-- **agent-routing.md** — when to use which agent type, read-only enforcement
-- **composite-contract.md** — composite-first principle, bail-out detection
-- **pr-conventions.md** — PR title/body/attribution standards
+- **agent-routing.md**: when to use which agent type, read-only enforcement
+- **composite-contract.md**: composite-first principle, bail-out detection
+- **pr-conventions.md**: PR title/body/attribution standards
 - **voice-and-approach.md**: chat language, reply shape, no em or en dashes, humanizer pass, no AI or agent markers on GitHub, default modes
-- **graphify-discipline.md** — graph-first token discipline
-- **decision-discipline.md** — research-before-deciding rules
-- **artifact-schema.md** — structured artifact formats
+- **graphify-discipline.md**: graph-first token discipline
+- **decision-discipline.md**: research-before-deciding rules
+- **artifact-schema.md**: structured artifact formats
 - ... (14+ more policy docs)
 
 ---
@@ -432,7 +441,9 @@ Key policy documents in `~/.agents/skills/standards/`:
 ### Model Tiering
 - **Main loop:** Sonnet (execution default)
 - **Subagents:** whatever `CLAUDE_CODE_SUBAGENT_MODEL` says; agent frontmatter overrides it. Without the env var, subagents inherit the session model, so an Opus session spawns Opus agents.
-- **Opus / Fable:** explicitly invoked for complex reasoning, ADR writing
+- **Fable:** apex reasoning, first choice for the hardest architecture decisions and consequential ADRs
+- **Opus:** fallback when Fable is unavailable or degraded; orchestration entrypoints and the standard critic role
+- **Haiku:** retired 2026-09-17, no new work is routed to it
 
 ### Recommended settings (token cost)
 `--include-hooks` merges only `hooks`, so set these by hand in `~/.claude/settings.json`:
@@ -464,11 +475,12 @@ Key policy documents in `~/.agents/skills/standards/`:
 10. Stuck protocol: >2 attempts without progress → surface, switch approach, escalate
 
 ### Default Behaviors
-- **Caveman mode ON** — terse, drop filler, keep technical substance
-- **Skill-first execution** — skills invoked autonomously when matching
-- **Composite-first** — composite-router detects intent, emits `🎯 Composite match: /<name>`
-- **Graph-first token discipline** — query graph before file reads
-- **Signal-first output** — verdict + top-3 findings; "X more — ask for full list" if >3
+- **Modes ON by default** (via the `mode-reminder` hook): caveman (terse output), ponytail (lazy-senior coding discipline) and agent-econ (subagent token discipline). Off per session with "stop caveman", "stop ponytail", "stop agent-econ" or "normal mode"
+- **Autonomy tiers T0-T3**: reads proceed silently, branch work proceeds and reports, wide-blast changes get one critic pass, destructive or production actions ask the human. See [`docs/configuration.md`](docs/configuration.md#autonomy-tiers-t0-t3)
+- **Skill-first execution**: skills invoked autonomously when matching
+- **Composite-first**: composite-router detects intent, emits `🎯 Composite match: /<name>`
+- **Graph-first token discipline**: query graph before file reads
+- **Signal-first output**: verdict + top-3 findings; "X more, ask for full list" if >3
 
 ---
 
@@ -490,14 +502,15 @@ When composite-router emits `🎯 Composite match: /<name>`: invoke that composi
 |------|---------------|-----|
 | Refactor a module | `/refactor` or `/plan` + `/orchestrate` | Preserves plan → team → validation → decision capture without restoring archived wrapper names |
 | Onboard repo | `/session-bootstrap` + `/verify-before-done` + `/secure` | Intake, context, gates, and first safe action |
-| Build feature from scratch | `/plan` + `/frontend-design`/`tdd`/`ship` | Research, scope, design, test, and release through active skills |
+| Build feature from scratch | `/spec-driven-develop` (or `/plan`) + `/repaint` for UI + `/tdd` + `/ship-it` | Research, scope, design, test, and release through active skills |
 | Health check | `/verify-before-done` + `/secure` | Composes tests, config, security, MCP, and release evidence |
 | End session | `/knowledge-loop` | Captures memory, curates weak recall, and writes handoff |
 
 ### Model Selection
-- **Haiku:** Mechanical tasks (formatting, symbol lookup, grep, simple renames), subagent batch work
-- **Sonnet (default):** Implementation, feature work, code review, test generation
-- **Opus:** Orchestration, critic role, architectural decisions, ADR writing
+- **Fable (apex):** hardest architecture decisions, cross-session synthesis, consequential ADRs, chains of 5+ reasoning steps
+- **Opus (fallback):** composite orchestration, standard critic role, routine ADR writing; used when Fable is unavailable
+- **Sonnet (default):** implementation, feature work, code review, test generation, mechanical work
+- **Haiku:** retired 2026-09-17
 
 Use the model-tier policy in `AGENTS.md` before multi-agent work. Never override for speculative speed.
 
@@ -560,10 +573,10 @@ The profile ships a **Ledger** system: one vault for all projects (memory + grap
 - **Policy questions:** check `~/.agents/skills/standards/` for decision rules
 - **Hook debugging:** inspect `~/.claude/tool-failures.log`
 - **Token analysis:** use diagnostics/flywheel reports for weekly spend review
-- **System health:** `/quality-assurance` + `/verify-before-done` for project checks
+- **System health:** `/verify-before-done` + `/secure` for project checks
 - **Stuck:** `/fallback` to recover or `/plan` to reframe unclear work
 
 ---
 
-**Last updated:** 2026-06-30  
-**Harness version:** Agent-OS (v8+), 52 repo-tracked skills, 40+ agents, 42 hooks, MCP policy default-deny, skill-validate errors=0
+**Last updated:** 2026-12-14  
+**Harness version:** Agent-OS (v8+), 65 published skills, 33 agents, 40 hooks, 41 standards, MCP policy default-deny, skill-validate errors=0

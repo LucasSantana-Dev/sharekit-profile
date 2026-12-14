@@ -1,4 +1,4 @@
-# Hook Firing Order — Execution Contract
+# Hook Firing Order, Execution Contract
 
 > Numbered contract for hook/skill firing order with positional justifications.
 > Each entry: position, trigger, what it does, why it is at this position.
@@ -9,7 +9,7 @@
 > advisory-only. Exit code 2 is the only blocking code.
 >
 > **Self-improvement:** the PostToolUse/SessionEnd entries here are the
-> "observe" half of the flywheel — see [`flywheel.md`](flywheel.md).
+> "observe" half of the flywheel, see [`flywheel.md`](flywheel.md).
 
 ---
 
@@ -24,14 +24,14 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 **Position:** 1 (first)
 **Trigger:** Session opens (CLI launch or resume)
 **What it does:**
-1. Log session start — timestamp, branch, context size
-2. Merge stale RAG chunks — integrate recent file changes into live retrieval index
-3. Pull latest memories and ADRs — sync from `~/.claude-env` to local working state
-4. Detect and reindex drifted files — if files changed outside the session, update index
-5. Alert if main branch has drifted — warn if upstream main has commits not in local
-6. Alert if memory index is oversized — flag if memory database exceeds threshold
+1. Log session start, timestamp, branch, context size
+2. Merge stale RAG chunks, integrate recent file changes into live retrieval index
+3. Pull latest memories and ADRs, sync from `~/.claude-env` to local working state
+4. Detect and reindex drifted files, if files changed outside the session, update index
+5. Alert if main branch has drifted, warn if upstream main has commits not in local
+6. Alert if memory index is oversized, flag if memory database exceeds threshold
 
-**Why first:** The agent needs fresh context before doing anything. Stale RAG chunks, outdated memories, or drifted upstream state will cause every subsequent decision to be based on wrong information. This is the foundation — nothing else works correctly without it.
+**Why first:** The agent needs fresh context before doing anything. Stale RAG chunks, outdated memories, or drifted upstream state will cause every subsequent decision to be based on wrong information. This is the foundation, nothing else works correctly without it.
 
 ---
 
@@ -40,35 +40,35 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 **Position:** 2 (on every user prompt)
 **Trigger:** User submits a prompt
 **What it does:**
-1. Auto-recall — semantic search on RAG index, inject knowledge graph context if hits found
-2. Classify prompt complexity — scan for keywords to determine simple/moderate/complex/xcomplex
-3. Emit model tier hint — Haiku/Sonnet/Opus suggestion based on complexity
-4. Log turn count — increment session turn counter
-5. Warn if context exceeds 85% — emit "compact available" hint
-6. Composite detection — if intent matches a composite skill, emit composite match
-7. Warn if on release branch — alert before making commits to release branches
-8. Bounded tool shortlist (`tool-shortlist.sh`) — surface only the tools whose keywords match the prompt instead of the full catalog (contextweaver 92.2% route-prompt reduction). Advisory.
-9. Cache-aware model routing (`model-cache-guard.sh`, opt-in, not wired by default) — flag mid-conversation model switches as cache-unsafe; the only cache-safe switch boundaries are first-turn and post-compaction (Copilot). Advisory.
+1. Auto-recall, semantic search on RAG index, inject knowledge graph context if hits found
+2. Classify prompt complexity, scan for keywords to determine simple/moderate/complex/xcomplex
+3. Emit model tier hint : Fable, Opus or Sonnet suggestion based on complexity
+4. Log turn count, increment session turn counter
+5. Warn if context exceeds 85%, emit "compact available" hint
+6. Composite detection, if intent matches a composite skill, emit composite match
+7. Warn if on release branch, alert before making commits to release branches
+8. Bounded tool shortlist (`tool-shortlist.sh`), surface only the tools whose keywords match the prompt instead of the full catalog (contextweaver 92.2% route-prompt reduction). Advisory.
+9. Cache-aware model routing (`model-cache-guard.sh`, opt-in, not wired by default), flag mid-conversation model switches as cache-unsafe; the only cache-safe switch boundaries are first-turn and post-compaction (Copilot). Advisory.
 10. Predictive constitution injection (`constitution-injection-guard.sh`): pattern-match the prompt for risk categories (irreversible, production-impacting, security-sensitive, self-mod-human-review, pr-automation-halt) and inject the matching `.harness/constitution.json` clause into context before the model plans any tool call. Every PreToolUse gate below fires after the model has already decided to call a risky tool; this is the proactive counterpart, not a replacement. Advisory, capped at 2 clauses per prompt.
 
 **Why second:** Every prompt needs context injection and routing before the agent starts thinking. RAG recall must happen before the agent formulates a response. Complexity classification must happen before model selection. The bounded tool shortlist and cache-aware routing guards run here too because they shape the system-prompt context for the turn before any tool fires. This is the "prepare the agent for this specific turn" step.
 
 ---
 
-## 3. PreToolUse — Bash Safety Gate
+## 3. PreToolUse, Bash Safety Gate
 
 **Position:** 3a (first PreToolUse filter)
 **Trigger:** Before any Bash tool execution
 **What it does:**
 - Block dangerous patterns: `rm -rf`, `sudo rm`, `dd`, `git reset --hard`, `git push --force`, `DROP TABLE`, `curl|bash`, `chmod -R 777`, `pkill`, `kill -9`
 - Match against `dangerousPatterns` regex list in `mcp-policy.json`
-- Block and warn — never silently allow
+- Block and warn, never silently allow
 
 **Why first in PreToolUse:** Destructive shell commands are the highest-risk, fastest-executing threat. A `rm -rf /` takes milliseconds. This gate must run before any other PreToolUse check because shell safety is the most time-critical constraint.
 
 ---
 
-## 4. PreToolUse — Dangerous Pattern Detection
+## 4. PreToolUse, Dangerous Pattern Detection
 
 **Position:** 3b (second PreToolUse filter)
 **Trigger:** Before any tool execution (all tools)
@@ -82,7 +82,7 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 
 ---
 
-## 5. PreToolUse — Commit Format Validation
+## 5. PreToolUse, Commit Format Validation
 
 **Position:** 3c (third PreToolUse filter)
 **Trigger:** Before Bash tool execution containing `git commit`
@@ -97,7 +97,7 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 
 ---
 
-## 6. PreToolUse — Push-to-Main Block
+## 6. PreToolUse, Push-to-Main Block
 
 **Position:** 3d (fourth PreToolUse filter)
 **Trigger:** Before Bash tool execution containing `git push`
@@ -111,7 +111,7 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 
 ---
 
-## 6a. PreToolUse — Deterministic Policy Gate (P4)
+## 6a. PreToolUse, Deterministic Policy Gate (P4)
 
 **Position:** 3e (fifth PreToolUse filter)
 **Trigger:** Before any tool execution (all tools, no matcher)
@@ -125,7 +125,7 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 
 ---
 
-## 7. PostToolUse — Documentation Update Detection
+## 7. PostToolUse, Documentation Update Detection
 
 **Position:** 7a (first PostToolUse filter)
 **Trigger:** After Write or Edit tool execution
@@ -139,7 +139,7 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 
 ---
 
-## 8. PostToolUse — Prettier / Markdownlint
+## 8. PostToolUse, Prettier / Markdownlint
 
 **Position:** 7b (second PostToolUse filter)
 **Trigger:** After Write or Edit tool execution on formattable files
@@ -153,7 +153,7 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 
 ---
 
-## 9. PostToolUse — RTK Miss Detector
+## 9. PostToolUse, RTK Miss Detector
 
 **Position:** 7c (third PostToolUse filter)
 **Trigger:** After Bash tool execution
@@ -163,7 +163,7 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 - Suggest `rtk <cmd>` equivalent for 60-90% token reduction
 - Log missed opportunities for efficiency tracking
 
-**Why third in PostToolUse:** RTK detection is an optimization hint, not a correctness check. It runs after doc updates and formatting because those are correctness/style concerns. RTK savings are valuable but not blocking — the command already succeeded.
+**Why third in PostToolUse:** RTK detection is an optimization hint, not a correctness check. It runs after doc updates and formatting because those are correctness/style concerns. RTK savings are valuable but not blocking, the command already succeeded.
 
 ---
 
@@ -178,36 +178,36 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 4. Log final token count
 5. Generate handoff file if work is incomplete
 
-**Why last:** Session end is the cleanup phase. Everything that happened during the session must be persisted — RAG updates, memory changes, transcripts, handoffs. This runs after all other hooks have completed because it is the final consistency check. If the session crashed, this hook may not run — which is why SessionStart merges stale chunks on the next launch.
+**Why last:** Session end is the cleanup phase. Everything that happened during the session must be persisted (RAG updates, memory changes, transcripts, handoffs. This runs after all other hooks have completed because it is the final consistency check. If the session crashed, this hook may not run) which is why SessionStart merges stale chunks on the next launch.
 
 ---
 
 ## Firing Order Summary
 
 ```
-  1. SessionStart          — fresh context foundation
-  2. UserPromptSubmit      — per-turn context injection and routing
-    + tool-shortlist      — bounded tool shortlist (context defense)
-    + model-cache-guard   — (opt-in, not wired by default) flag cache-unsafe mid-conversation model switches
+  1. SessionStart         , fresh context foundation
+  2. UserPromptSubmit     , per-turn context injection and routing
+    + tool-shortlist     , bounded tool shortlist (context defense)
+    + model-cache-guard  , (opt-in, not wired by default) flag cache-unsafe mid-conversation model switches
     + constitution-injection-guard: pre-load matching constitution clause (proactive, complements PreToolUse gates below)
   3. PreToolUse:
-    3a. Bash safety       — block destructive shell commands
-    3b. Dangerous patterns — block credential/SSRF/path traversal
-    3c. Commit format      — validate conventional commits
-    3d. Push-to-main block — protect shared history
-    3e. Policy gate (P4)   — deterministic ALLOW/DENY/REQUIRE_APPROVAL from mcp-policy.json
+    3a. Bash safety      , block destructive shell commands
+    3b. Dangerous patterns, block credential/SSRF/path traversal
+    3c. Commit format     , validate conventional commits
+    3d. Push-to-main block, protect shared history
+    3e. Policy gate (P4)  , deterministic ALLOW/DENY/REQUIRE_APPROVAL from mcp-policy.json
   4. [Tool executes]
   5. PostToolUse:
-    5a. Trajectory log      — append structured tool-call event (observe)
-    5b. Context guard       — tool-result firewall + lost-in-the-middle audit
-    5c. OTEL observe        — emit GenAI span + context-breach scan
-    5d. Doc-update detect   — catch documentation drift
-    5e. Prettier/mdlint     — auto-format changed files
-    5f. RTK miss detector   — flag token-saving opportunities
+    5a. Trajectory log     , append structured tool-call event (observe)
+    5b. Context guard      , tool-result firewall + lost-in-the-middle audit
+    5c. OTEL observe       , emit GenAI span + context-breach scan
+    5d. Doc-update detect  , catch documentation drift
+    5e. Prettier/mdlint    , auto-format changed files
+    5f. RTK miss detector  , flag token-saving opportunities
   6. PreCompact:
-    6a. Snapshot compact     — snapshot pre-compaction state
-    6b. Compaction guard (P4) — audit tool-call/result adjacency, budget warnings, cache-prefix stability
-  7. SessionEnd            — persist all state, generate handoff
+    6a. Snapshot compact    , snapshot pre-compaction state
+    6b. Compaction guard (P4), audit tool-call/result adjacency, budget warnings, cache-prefix stability
+  7. SessionEnd           , persist all state, generate handoff
 ```
 
 When enabled, PostCompact additionally runs `model-cache-guard.sh` (with `OBSERVE_HOOK_EVENT=PostCompact`) to mark the next turn as a cache-safe model-switch boundary, alongside `reinject-compact.sh`.
@@ -226,7 +226,7 @@ When enabled, PostCompact additionally runs `model-cache-guard.sh` (with `OBSERV
 
 *This contract is version-controlled. Changes to firing order require updating this document and the hook configuration in `settings.json`.*
 
-**Last updated:** 2026-06-29
+**Last updated:** 2026-12-14
 
 ---
 

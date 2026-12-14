@@ -6,7 +6,7 @@
 
 ## /adr-write
 
-Capture an Architecture Decision Record — what was decided, why, alternatives, when to revisit.
+Capture an Architecture Decision Record, what was decided, why, alternatives, when to revisit.
 
 **Sections:**
 - **Status:** Proposed / Accepted / Deprecated
@@ -119,7 +119,7 @@ Master REST and GraphQL API design principles for intuitive, scalable APIs.
 
 ## /architecture-patterns
 
-Choose and apply backend architecture patterns — Clean Architecture, DDD, CQRS, and more.
+Choose and apply backend architecture patterns, Clean Architecture, DDD, CQRS, and more.
 
 **Patterns:**
 - **Clean Architecture:** Layered (entities, use cases, controllers, frameworks)

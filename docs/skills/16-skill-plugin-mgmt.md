@@ -114,7 +114,7 @@ Discover relevant installable skills from the available skill ecosystem.
 
 ## /plugin-audit
 
-Read-only diagnostic — flag enabled plugins with zero usage, unregistered plugins, and disabled-but-installed plugins.
+Read-only diagnostic, flag enabled plugins with zero usage, unregistered plugins, and disabled-but-installed plugins.
 
 **Flags:**
 - Zero-use plugins (installed but never used)
@@ -130,7 +130,7 @@ Read-only diagnostic — flag enabled plugins with zero usage, unregistered plug
 
 ## /adt-auto-invoke
 
-Meta-skill — defines when to apply other skills automatically without being asked.
+Meta-skill, defines when to apply other skills automatically without being asked.
 
 **Configuration:**
 - Intent keywords that trigger skill
