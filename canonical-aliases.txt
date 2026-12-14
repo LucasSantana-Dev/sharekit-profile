@@ -1,0 +1,8 @@
+# Published-name aliases for scripts/check-catalog-canonical.sh.
+# Format, one per line: <page-name> <canonical-name|repo-only>
+#   <canonical-name>  the page/published name differs from the name installed live
+#                     in the canonical skills dir; the alias target must exist there.
+#   repo-only         the skill is authored in this repo (claude/skills/<name>/SKILL.md)
+#                     and is not installed live.
+break-loop loop
+test-integrity-audit repo-only
