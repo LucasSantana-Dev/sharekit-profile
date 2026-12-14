@@ -38,6 +38,20 @@ done < <(rg -o 'st-skills">[0-9]+' "$HTML" | rg -o '[0-9]+')
 PROSE_SKILLS=$(rg -o 'conectado: [0-9]+ <strong>skills' "$HTML" | rg -o '[0-9]+' | head -1)
 chk "hero prose skills"     "${PROSE_SKILLS:-?}" "$SKILLS"
 
+# Marketing-copy counts — meta description, og/twitter description, JSON-LD and
+# the install-demo line ("N skills + M agents ...", EN and PT) all state the skill
+# count in prose. They drifted (52 shown vs 51 actual) while the checks above stayed
+# green, so each occurrence is gated against the SKILLS array too.
+while IFS= read -r v; do
+  chk "meta/og/twitter/JSON-LD skills" "$v" "$SKILLS"
+done < <(rg -o '[0-9]+ skills, composites' "$HTML" | rg -o '^[0-9]+')
+while IFS= read -r v; do
+  chk "install-demo skills" "$v" "$SKILLS"
+done < <(rg -o '✓ [0-9]+ skills \+ [0-9]+ agent' "$HTML" | rg -o '^✓ [0-9]+' | rg -o '[0-9]+')
+while IFS= read -r v; do
+  chk "install-demo agents" "$v" "$AGENTS"
+done < <(rg -o '✓ [0-9]+ skills \+ [0-9]+ agent' "$HTML" | rg -o '\+ [0-9]+' | rg -o '[0-9]+')
+
 if [ "$fail" = 0 ]; then
   echo "catalog counts consistent: $SKILLS skills, $AGENTS agents, $CATS categories"
 fi
