@@ -4,4 +4,4 @@
 [profile]
 name = "lucassantana"
 version = "0.10.0"
-description = "An operator workflow — Claude Code CLAUDE.md + 49 portable skills + zero-setup file-based memory + Ledger; Gajae-Code (gjc) external runner config + role-agent references for the deep-interview → ralplan → ultragoal loop. Portable defaults that don't clobber personal configs."
+description = "An operator workflow — Claude Code CLAUDE.md + 65 portable skills + zero-setup file-based memory + Ledger; Gajae-Code (gjc) external runner config + role-agent references for the deep-interview → ralplan → ultragoal loop. Portable defaults that don't clobber personal configs."
