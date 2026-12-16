@@ -1,0 +1,9 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": { "base": { "$value": "#faf8f5", "$extensions": { "com.harness.a11y": { "contrastAgainst": "color.text.primary", "minRatio": 4.5 } } } },
+    "text": { "primary": { "$value": "#1d1b20", "$extensions": { "com.harness.a11y": { "contrastAgainst": "color.surface.base", "minRatio": 4.5 } } } },
+    "action": { "primary": { "$value": "{color.text.primary}" } }
+  },
+  "radius": { "md": { "$value": "8px", "$type": "dimension" } }
+}
