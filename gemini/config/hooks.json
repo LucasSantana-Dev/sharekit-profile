@@ -1,0 +1,42 @@
+{
+  "claude-env": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ~/.gemini/scripts/agy-hook-adapter.py session-start",
+        "timeout": 25
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ~/.gemini/scripts/agy-hook-adapter.py pre-invocation",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|write_file|edit_file|grep_search|invoke_subagent|search_web|browser_.*|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.gemini/scripts/agy-hook-adapter.py pre-tool-use",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.gemini/scripts/agy-hook-adapter.py post-tool-use",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
