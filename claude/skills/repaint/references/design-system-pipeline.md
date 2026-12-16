@@ -105,13 +105,18 @@ Rule: pass the current `DESIGN.md` (or its token table) in every prompt, and app
 
 Tool names seen in the Stitch skills docs (google-labs-code/stitch-skills, read through Context7): `generate_screen_from_text` (projectId, prompt, optional `designSystem` asset id, `deviceType` MOBILE, DESKTOP or TABLET), `edit_screens` (projectId, `selectedScreenIds`, prompt), `get_screen` (HTML and screenshot download URLs), `list_design_systems`, `apply_design_system` (projectId, assetId, `selectedScreenInstances` holding only `id` and `sourceScreen`), `create_design_system_from_design_md`. A plain `create_design_system` was not found in those docs: check against your Stitch MCP tool list. The same docs describe two surfaces, `/mcp/v1` (the tools above) and `/mcp/v2` (canvas projects, where `conversation_send_message` replaces the per-action tools). Check which surface your server exposes before calling anything.
 
-Server entry. The host `stitch.googleapis.com` and the `X-Goog-Api-Key` header come from the same docs; confirm the exact path for your surface.
+Server entry. The host `stitch.googleapis.com` and the `X-Goog-Api-Key` header come from the same docs, but the hosted HTTP endpoint needs the key in a client header, and a committed config cannot hold it. Run the community stdio proxy instead and let a secret broker inject the key into its environment. Example with tokenward:
 
-```json
-{ "mcpServers": { "stitch": { "url": "https://stitch.googleapis.com/mcp", "headers": { "X-Goog-Api-Key": "${STITCH_API_KEY}" } } } }
+```bash
+claude mcp add --scope user stitch -- tokenward exec STITCH_API_KEY -- npx -y @_davideast/stitch-mcp@<pinned-version> proxy
 ```
 
-The key comes from an environment variable. Never write it as a literal in a committed file. If the client does not expand `${...}`, set the header through its secret store.
+- The key lives in tokenward, stored once by the owner with `tokenward put STITCH_API_KEY`. It never appears in a committed file, a shell history line the agent wrote, or a chat message.
+- `tokenward exec` only runs commands on its allowlist. The owner adds the line by hand (for example `exec:npx:@_davideast/stitch-mcp* STITCH_API_KEY`); an agent does not edit the allowlist. Check it with `tokenward allowed`.
+- `tokenward exec` refuses interpreters and printing commands (python3, echo), so an HTTP `headersHelper` that shells out to fetch the key cannot work. Use the stdio entry above.
+- `@_davideast/stitch-mcp` is a third-party package that receives the key. Pin an exact version, read its source before first use, and re-review on every bump.
+- `claude mcp list` showing "Connected" only proves the process started. Call a read-only tool such as `list_projects` once to confirm the key works, and never print the key while debugging. If it was ever exposed in chat or logs, rotate it at the provider (`tokenward rotate`).
+- Tools load at session start: restart the session after adding the server.
 
 Prompt shape:
 
