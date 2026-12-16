@@ -11,9 +11,11 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -171,6 +173,88 @@ def handle_session_start(data: dict[str, Any]) -> dict[str, Any]:
     return {"injectSteps": steps} if steps else {}
 
 
+DEPTH_RE = re.compile(
+    r"research[- ]and[- ]decide|critic|audit[- ]deep|three[- ]man[- ]team|"
+    r"architecture decision|security review|root cause|trade[- ]?off|"
+    r"evaluate (the )?(option|alternative|approach)|design (the|a) (system|architecture)|"
+    r"\badr\b|incident|postmortem|escalat|multi[- ]agent|multi[- ]layer refactor",
+    re.IGNORECASE,
+)
+XHIGH_RE = re.compile(
+    r"architecture decision|\badr\b|multi[- ]layer refactor|security (audit|review)|"
+    r"three[- ]man[- ]team|research[- ]and[- ]decide|postmortem",
+    re.IGNORECASE,
+)
+
+
+def agy_model_effort_router(data: dict[str, Any]) -> str:
+    """Antigravity-native equivalent of model-tier-router.sh (standards/model-tiering.md)."""
+    prompt = (data.get("lastUserInput") or "").strip()
+    if len(prompt) < 30 or prompt.startswith("/"):
+        return ""
+
+    model = str(data.get("modelName") or "").lower()
+    if not model or model == "auto":
+        return ""
+
+    sid = re.sub(r"[^A-Za-z0-9_-]", "", str(data.get("conversationId") or "")) or "nosession"
+    state_dir = CLAUDE_DIR / "state" / "agy-model-router"
+    try:
+        state_dir.mkdir(parents=True, exist_ok=True)
+        cutoff = time.time() - 30 * 86400
+        for p in state_dir.iterdir():
+            if p.is_file() and p.stat().st_mtime < cutoff:
+                p.unlink(missing_ok=True)
+    except OSError:
+        return ""
+
+    state_file = state_dir / sid
+    fired = ""
+    try:
+        if state_file.is_file():
+            fired = state_file.read_text(encoding="utf-8")
+    except OSError:
+        fired = ""
+
+    is_orch = "orchestrator" in model
+    is_xhigh = "xhigh" in model or "extra" in model
+    is_high = ("high" in model) and not is_xhigh
+    is_apex_family = any(k in model for k in ("neon", "opus", "fable"))
+
+    is_xhigh_prompt = bool(XHIGH_RE.search(prompt))
+    is_depth_prompt = is_xhigh_prompt or bool(DEPTH_RE.search(prompt))
+
+    advice = ""
+    tag = ""
+    if is_xhigh_prompt and is_apex_family and not is_xhigh and not is_orch and "effort-xhigh" not in fired:
+        advice = (
+            f"Model/effort router (model-tiering.md): architecture/ADR/security prompt on `{model}`. "
+            "Raise effort before tier: use `/effort xhigh` (or `/model gemini-4-neon-xhigh`). (once per session)"
+        )
+        tag = "effort-xhigh"
+    elif is_depth_prompt and not is_apex_family and not is_orch and "depth-up" not in fired:
+        advice = (
+            f"Model/effort router (model-tiering.md): depth-requiring prompt on `{model}`. "
+            "Consider `/model gemini-pro-orchestrator-neon` or `/model gemini-4-neon-high` at the next task boundary. (once per session)"
+        )
+        tag = "depth-up"
+    elif not is_depth_prompt and is_apex_family and (is_high or is_xhigh) and not is_orch and "routine-down" not in fired:
+        advice = (
+            f"Model/effort router (model-tiering.md): routine prompt on standalone `{model}`. "
+            "Consider `/model gemini-pro-orchestrator-neon` (Orchestrator: Neon planner + fast executor) "
+            "or `/effort medium`. (once per session)"
+        )
+        tag = "routine-down"
+
+    if not advice:
+        return ""
+    try:
+        state_file.write_text((fired + " " + tag).strip(), encoding="utf-8")
+    except OSError:
+        pass
+    return advice
+
+
 def handle_pre_invocation(data: dict[str, Any]) -> dict[str, Any]:
     if data.get("invocationNum", 0) != 0:
         return {}
@@ -211,6 +295,10 @@ def handle_pre_invocation(data: dict[str, Any]) -> dict[str, Any]:
         rc, stdout, _ = run_claude_hook(autorecall, claude_payload, cwd=cwd, timeout=3.5)
         if rc == 0 and stdout.strip():
             model_parts.append(stdout.strip())
+
+    router_hint = agy_model_effort_router(data)
+    if router_hint:
+        user_parts.append(router_hint)
 
     if not model_parts and not user_parts:
         return {}
