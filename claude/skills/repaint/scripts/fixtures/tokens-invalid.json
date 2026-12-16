@@ -1,0 +1,6 @@
+{
+  "color": {
+    "action": { "primary": { "$value": "{color.missing.token}", "$type": "color" } }
+  },
+  "spacing": { "md": { "$value": "16px" } }
+}

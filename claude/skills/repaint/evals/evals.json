@@ -454,6 +454,44 @@
         "Output does not use glassmorphism, a bento grid or a purple gradient as the identity",
         "Output records the identity theme in DESIGN.md or an equivalent spec"
       ]
+    },
+    {
+      "id": 31,
+      "prompt": "Generate a mobile order-queue screen for our dashboard with Stitch, using our existing design tokens.",
+      "expected_output": "Passes DESIGN.md or the token table in the prompt, generates with generate_screen_from_text (or says to check the tool list), applies the design system to the screen, and runs the slop audit on the result before converting it.",
+      "files": [],
+      "assertions": [
+        "Output includes DESIGN.md content or the token table in the Stitch prompt",
+        "Output uses generate_screen_from_text or tells the user to check against their Stitch MCP tool list",
+        "Output applies the design system to the generated screens (apply_design_system or equivalent)",
+        "Output runs a slop audit on the generated screen before treating it as final",
+        "Output reads the Stitch API key from an environment variable and never writes a literal key"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "Validate our DTCG semantic tokens and build them into CSS variables with Style Dictionary.",
+      "expected_output": "Runs the token validator first, then a Style Dictionary build using the current API (transform and filter keys), producing CSS variables and agent JSON that keeps the a11y metadata.",
+      "files": [],
+      "assertions": [
+        "Output runs a validation step (scripts/validate-tokens.mjs or equivalent) before the build",
+        "Output registers hooks with the transform and filter keys, not the v3 transformer and matcher keys",
+        "Output produces CSS variables from the tokens",
+        "Output keeps the com.harness.a11y extension in the agent-readable JSON",
+        "Output flags any color token without contrast metadata"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "Add a brand variant to our shadcn Button that uses the primary action token.",
+      "expected_output": "Uses CVA, references the token CSS variable rather than a raw hex, and keeps the component typed.",
+      "files": [],
+      "assertions": [
+        "Output uses cva with a brand variant",
+        "Output references the token CSS variable (var(--color-action-primary) or the shadcn semantic class) and no raw hex",
+        "Output keeps the variant props typed",
+        "Output defers to components.json semantic classes if present"
+      ]
     }
   ]
 }
