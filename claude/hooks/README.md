@@ -14,7 +14,7 @@ The plugin wires the hooks below from `hooks.json`. `npx @lucassantana/sharekit 
 | Event | Matcher | Script | On failure |
 |---|---|---|---|
 | UserPromptSubmit | * | `mode-reminder.sh` | allow |
-| UserPromptSubmit | * | `session-length-guard.sh` | allow |
+| UserPromptSubmit | * | `session-length-guard.sh` | block (operator policy) |
 | PreToolUse | Read\|Grep\|Bash | `block-secret-reads.sh` | block |
 | PreToolUse | Write\|Edit\|MultiEdit\|NotebookEdit | `protect-files.sh` | block |
 | PreToolUse | Bash | `check-pr-automation-halt.sh` | block |
@@ -53,7 +53,7 @@ To list what is really wired, read `~/.claude/settings.json`, not this file. Any
 | PostToolUse | * (async) | `tool-logger.sh` | Trajectory log, skill invocation log, rtk-miss log (one process) |
 | UserPromptSubmit | * | `mode-reminder.sh` | Caveman, ponytail, agent-econ anchor (ADR-0050) |
 | UserPromptSubmit | * | `model-tier-router.sh` | Suggest a cheaper model for routine prompts |
-| UserPromptSubmit | * | `session-length-guard.sh` | Warn on long sessions |
+| UserPromptSubmit | * | `session-length-guard.sh` | Blocks a session past 200 calls since the last compaction or idle past the cache TTL, until `/virar-sessao` or `/compact`; in cloud project threads orders a handoff instead |
 | UserPromptSubmit | * | `composite-router.sh` | Match prompts to composite skills |
 | UserPromptSubmit | * | `team-mode-guard.sh` | Team mode and guest-repo detection |
 | SessionStart | * | `harness-vitals.sh` | Surface silent harness failures, MEMORY.md over 180 lines, memory notes the last sync push left out of the mirror (ADR-0065), and skills catalog integrity (`check-catalog-integrity.sh`, incl. retired names; skipped until `~/.agents/skills` has skills#105) |
