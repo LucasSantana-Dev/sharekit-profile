@@ -17,8 +17,8 @@ without a human manually driving each step.
 ## Preamble, RAG pre-flight
 
 Before starting any design work, query prior loop designs for this exact task domain.
-See [standards/skill-authoring.md §rag-first](../standards/skill-authoring.md) and
-[§mount-guard](../standards/skill-authoring.md).
+See [standards/skill-authoring.md §rag-first](../../standards/skill-authoring.md) and
+[§mount-guard](../../standards/skill-authoring.md).
 
 ```bash
 mount | grep -q "${DEV_ROOT}" || { echo "BLOCKED: External disk unmounted, RAG unreachable"; exit 1; }

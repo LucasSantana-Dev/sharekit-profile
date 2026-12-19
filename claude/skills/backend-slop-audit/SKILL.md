@@ -166,10 +166,12 @@ The lint has known soft spots; downgrade or skip when:
 
 ## Related
 
+Named skills this plugin does not ship are optional; when one is not installed, list the hand-off as a follow-up for the user instead of invoking it.
+
 - `repaint` review mode: the frontend twin (visual anti-patterns).
 - `silent-failure-hunter` (agent), the deep dive for #1/#8.
-- `security-review` / `security-audit`, for #3 (when input reaches a query), #12, #19, #22.
-- `performance-audit`, for #11, #14, #16, #17, #18.
+- `security-review` (built-in) / `secure` / `security-audit` (if installed), for #3 (when input reaches a query), #12, #19, #22.
+- `performance-audit` (if installed), for #11, #14, #16, #17, #18.
 - `overengineering-audit`, for #17 and speculative complexity generally.
 - `error-handling-audit`, adjacent, broader error-handling review.
 - `/refactor`, apply an accepted fix.

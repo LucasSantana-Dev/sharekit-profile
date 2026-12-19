@@ -1,7 +1,7 @@
 # Release Workflow
 
-`ship-it` handles the release side (tag, GitHub release, deploy, verify); `merge-confidently`
-handles the merge side. This doc covers release-specific gates and flow. The long-lived
+`ship-it` handles the release side (tag, GitHub release, deploy, verify); `pr-merge-readiness`
+(or `merge-confidently`, if installed) handles the merge side. This doc covers release-specific gates and flow. The long-lived
 `release` branch train is retired (2026-07-23); the old `release-cut` composite lives in
 `~/.agents/skills-archive/release-cut/`. Releases are cut from `main`.
 
@@ -46,6 +46,6 @@ After each release:
 - `/incident-response` Phase 3 (post-mortem) queued automatically
 
 "Small fix that someone wants in prod today" is NOT a hotfix: that's a normal PR via
-`merge-confidently --open` plus merging the pending release PR (or `ship-it`).
+`pr-merge-readiness` (or `merge-confidently --open`, if installed) plus merging the pending release PR (or `ship-it`).
 
 See `standards/release-cadence.md` for full policy.

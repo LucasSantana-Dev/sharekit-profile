@@ -79,7 +79,7 @@ level: 3
     **If either stage flags `drift` or `regressed`** → surface both verdicts; ask: "Proceed to test cleanup, or request Phase 2 revision?" Do not auto-advance.
 
     ## Phase 3, Post-refactor test cleanup
-    Invoke `fix-the-suite`. Refactors leave stale mocks, broken API references, dropped coverage.
+    Invoke `fix-the-suite` if installed; otherwise dispatch the `test-engineer` agent. Refactors leave stale mocks, broken API references, dropped coverage.
 
     **Stop if coverage drops >5% without explicit user acceptance** → revert Phase 2 commits.
 
@@ -89,7 +89,7 @@ level: 3
     No ADR = no ship. This gate is not negotiable.
 
     ## Phase 5, Sync + ship
-    Invoke `docs-sync` if standards/skills changed. Then `merge-confidently` to ship through gates.
+    Invoke `docs-sync` (if installed) when standards/skills changed. Then `merge-confidently` if installed, otherwise `pr-merge-readiness`, to ship through gates.
 
     ## Reconciliation output (emit at end)
     ```

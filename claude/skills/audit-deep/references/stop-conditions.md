@@ -14,6 +14,7 @@
 | External disk unmounted | 0 | `Pre-flight: (skipped: External disk unmounted; RAG unavailable, continuing with local discovery only)` | Set `RAG_AVAILABLE=false`, skip skip-if-fresh gate, continue to Phase 1. |
 | Prior audit exists, < freshness_days, no new commits | 0 | `Pre-flight: (skipped: prior audit from <date> within freshness threshold; user chose re-run)` | Present cached summary; on user "use cached", jump to Phase 3. On "re-run", continue to Phase 1. |
 | No prior audit, or audit ≥ freshness_days | 0 | `Pre-flight: (skipped: no prior audit or stale, running discovery)` | Continue to Phase 1. |
+| Sub-audit not installed | 1 | `Discover: <N completed>✓, <K skipped (not installed)>` | Run it inline via a read-only subagent with the named focus, or mark it `SKIPPED (not installed)`. Not counted as errored. |
 | Some (≥1 but not all) audit skills error | 1 | `Discover: <N completed skills>✓, <M errored skills>✗` | Mark errored audits PARTIAL, continue with completed findings. |
 | All audits return CLEAN (no findings) | 1 | `Discover: (skipped: all audits returned CLEAN)` | Write "no findings" memory baseline, jump to Phase 5 (memory). Reconciliation shows "no remediation needed". |
 | Critic subagent unavailable | 2.5 | `Critic: (skipped: no subagent capability)` | Continue to Phase 3 with all findings assigned confidence=high (no critic notes). |

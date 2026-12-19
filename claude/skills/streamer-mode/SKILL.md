@@ -29,7 +29,7 @@ Everything the agent prints, tool output, file reads, command results, error mes
 
 ## Do Not Use When
 
-- Auditing a repo for leaked secrets (use `security-audit` / `secure`).
+- Auditing a repo for leaked secrets (use `secure`, or `security-audit` if installed).
 - Redacting data in files or commits (that is content work, not a session mode).
 
 ## Activation

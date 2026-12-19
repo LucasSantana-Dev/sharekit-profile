@@ -43,7 +43,7 @@ it when the PR is the user's own.
   commit and push to that branch) is T1: proceed and report. No approval step, no plan skill.
 - Rebase plus `git push --force-with-lease` to the user's OWN PR branch is T1. Any shared branch
   (main, release, a branch others push to) is T3: ask.
-- Merging your own PR after a MERGE verdict is T2 (critic pass plus gates log line; see `merge-confidently`).
+- Merging your own PR after a MERGE verdict is T2 (critic pass plus gates log line; see `pr-merge-readiness`).
 - T3, ask the user: merges into main of another author's PR (halted above), protection or ruleset
   changes, production or deploy workflows, secrets or credentials, destructive actions such as
   close and recreate PR or force-push of shared history.
@@ -174,7 +174,8 @@ required checks: fall back to all checks and say so.
 - A PR head SHA that disagrees with `git ls-remote` for its branch ref is webhook desync; do not
   try to nudge it, report it.
 - Workflow-level `paths` filters can leave a required check pending forever (never triggered is
-  not the same as skipped). See `ci-cd/references/required-checks.md`.
+  not the same as skipped). Fix by removing the `paths` filter from required workflows, or by
+  adding a no-op job with the same check name that runs when the filter excludes the change.
 
 ## Bundled Resources
 

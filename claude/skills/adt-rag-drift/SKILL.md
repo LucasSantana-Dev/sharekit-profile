@@ -143,7 +143,7 @@ This marks the time drift was last resolved. The sessionstart hook checks this t
 - Query count may be stable if source repos are unchanged
 - Run `inspect` skill to audit what's in the index
 
-## See also
+## See also (separate RAG-stack skills, used only if installed)
 
 - `adt-rag-index-rebuild`, full or incremental reindex after drift
 - `adt-rag-quality`, check retrieval quality; zero-hits may indicate drift

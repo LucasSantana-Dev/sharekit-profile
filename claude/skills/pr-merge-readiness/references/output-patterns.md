@@ -51,7 +51,7 @@ Reason:
   2. Branch 75 commits behind base, rebase recommended before final merge.
 
 Suggested next actions:
-  /gh-address-comments  (review third-party feedback)
+  /gh-address-comments or gh pr view --comments  (review third-party feedback)
   git rebase main  (update branch)
   Then re-run this skill to confirm.
 ```

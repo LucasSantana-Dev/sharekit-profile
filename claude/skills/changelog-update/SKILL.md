@@ -22,7 +22,7 @@ Maintains CHANGELOG.md (Keep a Changelog) and, with `--bump`, prepares the whole
 release as a PR: version inference, version files, lockfile, changelog promotion.
 Absorbs the retired `version-bump` skill.
 
-> **Scope note (2026-07-23):** in release-please repos (the default), release-please owns changelog promotion, version bump, and tag via its release PR. Do not run the promote or `--bump` flow there. This skill remains for repos without release-please configured, and `/merge-confidently --open` still uses its append-only mode for `[Unreleased]` entries in those repos.
+> **Scope note (2026-07-23):** in release-please repos (the default), release-please owns changelog promotion, version bump, and tag via its release PR. Do not run the promote or `--bump` flow there. This skill remains for repos without release-please configured, and `/merge-confidently --open` (a separate skill, if installed) still uses its append-only mode for `[Unreleased]` entries in those repos.
 
 ## Modes
 
@@ -30,7 +30,7 @@ Absorbs the retired `version-bump` skill.
 |---|---|
 | `/changelog-update` | Default: promote `[Unreleased]` to `[NEW_VERSION]`, bump the root package version, sync the VERSION constant. Local edits, then branch + PR (Step 7). |
 | `/changelog-update --bump [X.Y.Z] [--entry "<line>"]` | Full release prep: infer (or take) the version, bump every workspace package, refresh lockfile, promote the changelog, open the PR. `--entry` first writes one line under `[Unreleased]` on the bump branch. See "Bump mode". |
-| `/changelog-update --append "<line>"` | Append-only: one line under `[Unreleased]` with a Keep a Changelog category (Added/Changed/Fixed/Removed/Security/Deprecated). No version change, no promotion, no tag. Commits on the current branch (never `main`). Stop if the exact line already exists. Used by `merge-confidently --open`. |
+| `/changelog-update --append "<line>"` | Append-only: one line under `[Unreleased]` with a Keep a Changelog category (Added/Changed/Fixed/Removed/Security/Deprecated). No version change, no promotion, no tag. Commits on the current branch (never `main`). Stop if the exact line already exists. Used by `merge-confidently --open` when installed; also callable directly. |
 
 Default mode: if the root `package.json` has a `workspaces` field, or several `package.json` files exist under `packages/`, it behaves as `--bump` (all packages kept in sync). Say so in the reply.
 
@@ -181,7 +181,7 @@ then run `ship-it --from tag`.
 1. Refuse on `main`/`master`; require a clean tree.
 2. If CHANGELOG.md already contains the exact line, stop ("already done, skipping").
 3. Add the line under the right `### <category>` inside `## [Unreleased]` (create the category if missing). Do not touch versions or other sections.
-4. Commit on the current branch as `docs(changelog): record <subject>`. No push, tag or PR here; the caller (`merge-confidently --open`) pushes.
+4. Commit on the current branch as `docs(changelog): record <subject>`. No push, tag or PR here; the caller (`merge-confidently --open` if installed, otherwise the user) pushes.
 
 ## CHANGELOG Format Rules
 

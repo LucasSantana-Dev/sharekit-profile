@@ -92,4 +92,4 @@ When the top candidate is blocked, apply the matching pattern before falling bac
 | `CONFLICTING` but local `git merge-tree` is clean | Webhook desync, same recipe as above |
 | All open PRs blocked on outside review | Write the smallest unblocking comment (clarify scope, link tests, ping reviewer). Escalate to user if >24h stuck. |
 | Everything blocked + plans exist | Execute Phase 1 of the earliest-dated plan. Phase 1 is usually inventory/read-only and safe to advance unilaterally. |
-| Nothing actionable | Run a diagnostic skill (`/hook-effectiveness`, `/skill-effectiveness-audit`, `/config-drift-detect`) instead of inventing work. |
+| Nothing actionable | Run a diagnostic skill instead of inventing work: `/audit-deep`, or `/hook-effectiveness`, `/skill-effectiveness-audit`, `/config-drift-detect` if installed. |

@@ -13,7 +13,7 @@ silent skip). Idempotency: state-check before each write, skip if already done.
 
 1. `git status` in every touched project directory.
 2. Uncommitted changes: conventional, meaningful commits. No empty commits.
-3. Push to the remote, or hand off to `pr-flow` when the work should become a PR.
+3. Push to the remote, or open a PR when the work should become one (`pr-flow` if installed, otherwise `gh pr create`).
 4. Remove temporary or experimental files you created.
 5. Update README/CHANGELOG if warranted.
 6. Checks failing: ship is `BLOCKED: <reason>` (no commit, no push); carry it to the handoff as unfinished. Memory and summary still run.

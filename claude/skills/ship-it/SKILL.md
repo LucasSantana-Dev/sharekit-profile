@@ -1,6 +1,6 @@
 ---
 name: ship-it
-description: 'Take a merged PR to production: changelog-update --bump, tag/release, deploy, post-deploy verify. --from tag starts at the tag phase. For "live in prod, verified". Unmerged work: use merge-confidently.'
+description: 'Take a merged PR to production: changelog-update --bump, tag/release, deploy, post-deploy verify. --from tag starts at the tag phase. For "live in prod, verified". Unmerged work: use pr-merge-readiness first.'
 triggers:
   - ship-it
   - ship to prod
@@ -21,21 +21,21 @@ metadata:
 # Ship It
 
 Replaces "merged the PR, now what?" with one workflow that gets the change live and
-verified. Pairs with `merge-confidently` (which ends at merge); `ship-it` starts
+verified. Pairs with `pr-merge-readiness` or `merge-confidently` if installed (which end at merge); `ship-it` starts
 where that ends.
 
 ## Other-author PRs: halt
 
 CLAUDE.md hard rule: never automate any action on a PR with comments from another
 person or on an open PR authored by another person (bots do not count). Run the
-halt check in `merge-confidently` (section "Other-author PRs: halt") before acting
-on the PR being shipped. Bot-authored release PRs (release-please) pass that check
+halt check before acting on the PR being shipped: `gh pr view <n> --json author,comments,reviews`
+and stop if any non-bot author or commenter is not you. Bot-authored release PRs (release-please) pass that check
 and proceed. Release workflow details: `references/release-workflow.md`.
 
 ## Auto-invocation triggers
 
 - User says "ship to prod", "release this", "deploy to production"
-- After `merge-confidently` returns successful merge if release/deploy is implied
+- After a successful merge (`pr-merge-readiness` MERGE verdict, or `merge-confidently` if installed) if release/deploy is implied
 - Scheduled releases (weekly/biweekly cadence)
 
 ## Modes
@@ -123,10 +123,10 @@ and caveats before the commands, and end the reply with step 4 (verification).
 
 ### Phase 3: Deploy (always, except `--from tag` without `--deploy`; pick the right deployer)
 Detect deployment target from project:
-- Vercel (`vercel.json`, Next.js): invoke `vercel-deploy`. Use `--prod` when the user asked to ship or deploy to prod (hotfix counts); when auto-invoked, confirm first. Deploy from a clean checkout at the tag; if the project has Vercel Git integration, verify the Git-triggered prod deploy instead. Never use vercel-deploy's no-auth fallback
-- Cloudflare Workers/Pages (`wrangler.toml`): invoke `cloudflare-deploy`
+- Vercel (`vercel.json`, Next.js): invoke `vercel-deploy` if installed, otherwise run the Vercel CLI (`vercel deploy`). Use `--prod` when the user asked to ship or deploy to prod (hotfix counts); when auto-invoked, confirm first. Deploy from a clean checkout at the tag; if the project has Vercel Git integration, verify the Git-triggered prod deploy instead. Never use vercel-deploy's no-auth fallback or an unauthenticated deploy
+- Cloudflare Workers/Pages (`wrangler.toml`): invoke `cloudflare-deploy` if installed, otherwise run `npx wrangler deploy` (Pages: `npx wrangler pages deploy <dir>`)
 - <project-a> (Docker on <homelab>): the published release triggers `deploy.yml`; watch it. `prod-rebuild` is <project-a>-only
-- Generic CI/CD: the pipeline deploys; trigger or watch the deploy workflow for the release SHA (`gh run watch`). If no deploy stage exists, stop and route setup to `ci-cd` DEPLOY
+- Generic CI/CD: the pipeline deploys; trigger or watch the deploy workflow for the release SHA (`gh run watch`). If no deploy stage exists, stop and ask the user to add one (`ci-cd` DEPLOY if installed)
 
 ### Phase 4: Post-deploy verify (always, except `--from tag` without `--deploy`)
 - Wait 60s for deploy to settle

@@ -57,6 +57,12 @@ Invoke in parallel via Agent tool or sequential Skill calls:
 
 Each returns a structured verdict + findings.
 
+**Installed-only rule:** most sub-audits above ship in separate plugins, not this one. Run each
+only if it is installed (skill listed, or script present). Otherwise either dispatch a read-only
+subagent (`Explore`, or `security-reviewer` for the security focus) to do that audit inline with
+the named focus, or mark it `SKIPPED (not installed)`. A skipped audit is not an errored audit: it
+does not make the run PARTIAL (see `references/stop-conditions.md`).
+
 ### Phase 2: Rank (reconcile by severity)
 Aggregate all findings into one ranked list:
 - CRITICAL, blocks merge / release / production safety
@@ -95,8 +101,9 @@ mistake at the audit-deep level.
 
 ### Phase 4: Remediation plan
 For each `AUTO_FIX`-tagged CRITICAL + HIGH (Phase 3 filters out `NEEDS_REVIEW`):
-- Recommend the specific composite skill to fix it (`fix-the-suite`,
-  `secrets-rotate`, `gate-relax`, etc.)
+- Recommend the specific fix skill if installed (`fix-the-suite`, `secrets-rotate`,
+  `gate-relax`, etc.); otherwise a shipped agent (`test-engineer`, `security-reviewer`)
+  or the plain command (`npm audit fix`, rotate the key at its provider)
 - Estimate the effort
 - Sort by impact-per-effort
 

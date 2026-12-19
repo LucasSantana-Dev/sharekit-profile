@@ -61,7 +61,8 @@ job ends there.
 
 ### 1. Deep-research, gather evidence
 
-Invoke `deep-research` on the exact question. Internal-only questions (harness/skill
+Invoke `deep-research` on the exact question if installed; otherwise run `recall` plus a web
+search and a repo read yourself, with the same INTERNAL/EXTERNAL split. Internal-only questions (harness/skill
 conventions, this repo's own policy) auto-route INTERNAL mode; external tech questions
 route EXTERNAL/HYBRID.
 
@@ -118,7 +119,7 @@ you stopped at.
 ## Memory Hooks
 
 - Memory read happens inside `deep-research`'s INTERNAL-mode pass, do not duplicate a
-  separate `recall` here.
+  separate `recall` here (without `deep-research`, the step 1 `recall` is that read).
 - This skill does not write memory directly; the parked-question sink is the handoff
   file. If a resolved question turns into a durable convention, that's `sync-memories`'s
   or `adr-write`'s job downstream, not this skill's.

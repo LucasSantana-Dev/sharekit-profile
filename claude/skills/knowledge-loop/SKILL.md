@@ -156,8 +156,8 @@ Hard gates (inline on purpose):
   Never an inline `git add`. Push fails: `BLOCKED: brain push failed`, no silent retry.
 - **Without ship, close never commits or pushes project code.** Dirty or unpushed tree:
   report it, still write the handoff, and recommend re-running with `--ship` (or pr-flow).
-- **Ship (`--ship` or an explicit ask to ship, commit or push):** commit (conventional, meaningful) and push, or hand off to `pr-flow` when a
-  PR is wanted, before any capture. Also update README/CHANGELOG if warranted. Tests failing: ship is `BLOCKED` (no commit, no push), list as unfinished; memory and summary still run.
+- **Ship (`--ship` or an explicit ask to ship, commit or push):** commit (conventional, meaningful) and push, or open a PR when one is wanted
+  (hand off to `pr-flow` if installed, otherwise `gh pr create`), before any capture. Also update README/CHANGELOG if warranted. Tests failing: ship is `BLOCKED` (no commit, no push), list as unfinished; memory and summary still run.
 
 Close summary (every line DONE, SKIPPED: reason, or BLOCKED: reason, with evidence). Always end
 close mode with this block, including when ship hands off to pr-flow (dry run, nothing can execute: say so once,
