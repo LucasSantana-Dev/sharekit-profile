@@ -24,7 +24,10 @@ set -euo pipefail
 
 payload="$(cat)"
 . "$(dirname "${BASH_SOURCE[0]}")/policy-mode.sh" 2>/dev/null || SHAREKIT_POLICY=default
-command -v python3 >/dev/null 2>&1 || { echo "block-secret-reads: python3 missing, gate inactive" >&2; exit 0; }
+. "$(dirname "${BASH_SOURCE[0]}")/py-resolve.sh" 2>/dev/null || PY=""
+# The Windows Store `python3` alias stub exits non-zero, so testing `command -v python3`
+# passed while every field read came back empty and the gate silently allowed everything.
+[ -n "$PY" ] || { echo "block-secret-reads: no working python3/python, gate inactive" >&2; exit 0; }
 
 # Extract the fields we care about without requiring jq.
 #
@@ -197,7 +200,7 @@ try:
 except Exception:
     pass
 PYEOF
-field() { printf '%s' "$payload" | python3 -c "$PYSRC" 2>/dev/null; }
+field() { printf '%s' "$payload" | "$PY" -c "$PYSRC" 2>/dev/null; }
 
 f=()
 while IFS= read -r _line || [ -n "$_line" ]; do f+=("$_line"); done < <(field)
