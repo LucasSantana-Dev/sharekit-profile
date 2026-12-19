@@ -216,3 +216,35 @@ Co-Authored-By: Claude <noreply@anthropic.com>"')"
     [ -z "$output" ] || { echo "$h noisy: $output"; false; }
   done
 }
+
+# --- Windows Store stub: the wired gates must use py-resolve, not `command -v python3` ---
+
+store_stub_path() {  # PATH where python3 is the Store stub and python is real
+  stubs="$BATS_TEST_TMPDIR/stubs"; mkdir -p "$stubs"
+  printf '#!/bin/sh\necho "Python was not found" >&2\nexit 49\n' > "$stubs/python3"
+  printf '#!/bin/sh\nexec "%s" "$@"\n' "$(command -v python3)" > "$stubs/python"
+  chmod +x "$stubs/python3" "$stubs/python"
+  printf '%s' "$stubs:/usr/bin:/bin"
+}
+
+@test "block-secret-reads: still blocks a .env read when python3 is the Store stub" {
+  p="$(store_stub_path)"
+  payload='{"tool_name":"Read","tool_input":{"file_path":"/w/.env"}}'
+  run env -i HOME="$TMP_HOME" PATH="$p" "$SH" "$H/block-secret-reads.sh" <<<"$payload"
+  [ "$status" -eq 2 ]
+}
+
+@test "check-pr-automation-halt: still blocks force-push to main when python3 is the Store stub" {
+  p="$(store_stub_path)"
+  run env -i HOME="$TMP_HOME" PATH="$p" "$SH" "$H/check-pr-automation-halt.sh" <<<"$(bash_payload 'git push --force origin main')"
+  [ "$status" -eq 2 ]
+}
+
+@test "protect-files: blocks a .env write even without jq" {
+  nojq="$BATS_TEST_TMPDIR/nojq"; mkdir -p "$nojq"
+  for t in bash sh cat tr sed head dirname; do ln -sf "$(command -v "$t")" "$nojq/$t"; done
+  run env -i HOME="$TMP_HOME" PATH="$nojq" "$nojq/bash" "$H/protect-files.sh" <<<'{"tool_input":{"file_path":"C:\\repo\\.env"}}'
+  [ "$status" -eq 2 ]
+  run env -i HOME="$TMP_HOME" PATH="$nojq" "$nojq/bash" "$H/protect-files.sh" <<<'{"tool_input":{"file_path":"/repo/src/a.ts"}}'
+  [ "$status" -eq 0 ]
+}

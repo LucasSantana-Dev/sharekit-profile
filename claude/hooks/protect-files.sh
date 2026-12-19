@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 INPUT=$(cat)
-FILE_PATH=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // empty' 2>/dev/null || true)
+if command -v jq >/dev/null 2>&1; then
+  FILE_PATH=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // empty' 2>/dev/null || true)
+else
+  # No jq (stock macOS <= 14, many Windows setups): read the one string field with sed so
+  # the guard still blocks instead of silently allowing every write. Escaped quotes and
+  # backslashes survive as-is; the backslash normalization below handles Windows paths.
+  FILE_PATH=$(printf '%s' "$INPUT" | tr '\n' ' ' \
+    | sed -nE 's/.*"file_path"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1)
+fi
 [ -z "$FILE_PATH" ] && exit 0
 # Windows sends backslash paths: normalize so every pattern below matches.
 FILE_PATH=$(printf '%s' "$FILE_PATH" | tr '\134' '/')
