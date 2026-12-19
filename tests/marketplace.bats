@@ -150,6 +150,21 @@ PY
   bash "$REPO_ROOT/scripts/check-marketplace.sh" "$TEST_TMP/channel-ok"
 }
 
+@test "check-marketplace: plugin version pinned behind the channel fails" {
+  mk_fixture "$TEST_TMP/plugin-pinned"
+  python3 - "$TEST_TMP/plugin-pinned/.claude-plugin/marketplace.json" <<'PY'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p))
+d["metadata"] = {"version": "1.1.0"}
+d["plugins"][0]["version"] = "1.1.0"
+json.dump(d, open(p, "w"), indent=2)
+PY
+  echo '{"." : "1.1.0"}' > "$TEST_TMP/plugin-pinned/.release-please-manifest.json"
+  result=$( bash "$REPO_ROOT/scripts/check-marketplace.sh" "$TEST_TMP/plugin-pinned" 2>&1 || true )
+  [[ "$result" == *"plugin sharekit version 1.0.0 != release channel 1.1.0"* ]]
+}
+
 @test "check-marketplace: plugin source with no component layout fails" {
   mk_fixture "$TEST_TMP/empty"
   python3 - "$TEST_TMP/empty/.claude-plugin/marketplace.json" <<'PY'

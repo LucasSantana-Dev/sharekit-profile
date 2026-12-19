@@ -158,6 +158,16 @@ if [ -f "$RPM" ]; then
   if [ -n "$channel_version" ] && [ "$mk_version" != "$channel_version" ]; then
     err "marketplace metadata.version $mk_version != release channel $channel_version (.release-please-manifest.json)"
   fi
+  # A plugin version that never moves keeps marketplace installs on the first
+  # release forever ("already at the latest version"). Every plugin entry must
+  # track the channel; release-please bumps them through extra-files jsonpaths.
+  if [ -n "$channel_version" ]; then
+    while IFS=$'\t' read -r pname pversion; do
+      if [ "$pversion" != "$channel_version" ]; then
+        err "plugin $pname version $pversion != release channel $channel_version (add its jsonpath to release-please-config.json extra-files)"
+      fi
+    done < <(jq -r '.plugins[] | [.name, (.version // "")] | @tsv' "$MK")
+  fi
 fi
 
 if [ "$fail" = 0 ]; then
