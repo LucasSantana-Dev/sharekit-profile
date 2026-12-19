@@ -11,6 +11,8 @@
 # VCS sync and test runners), surfacing the Stuck banner.
 set -uo pipefail
 command -v jq >/dev/null 2>&1 || exit 0
+. "$(dirname "${BASH_SOURCE[0]}")/policy-mode.sh" 2>/dev/null || SHAREKIT_POLICY=default
+[ "$SHAREKIT_POLICY" = operator ] || exit 0   # operator-policy hook (policy-mode.sh)
 
 # Fork budget: every process spawn costs 50-150 ms under Git Bash on Windows, so
 # this path sticks to bash builtins and a handful of external calls.
