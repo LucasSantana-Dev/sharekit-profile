@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.16.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.15.0...v0.16.0) (2026-12-19)
+
+
+### Features
+
+* **gemini:** add portable Antigravity rules, hook adapter, and hooks.json ([#268](https://github.com/LucasSantana-Dev/sharekit-profile/issues/268)) ([f2e9f7a](https://github.com/LucasSantana-Dev/sharekit-profile/commit/f2e9f7a5b830b5da6c744c4c68ad8e104cd2633a))
+* **repaint:** fold the design-system token pipeline and Stitch flow into repaint ([#266](https://github.com/LucasSantana-Dev/sharekit-profile/issues/266)) ([a548572](https://github.com/LucasSantana-Dev/sharekit-profile/commit/a54857222884d1ca839b5d1af311f951d418eb1d))
+
+
+### Performance Improvements
+
+* **harness:** point path rules at standards instead of [@import](https://github.com/import) ([#270](https://github.com/LucasSantana-Dev/sharekit-profile/issues/270)) ([1a20521](https://github.com/LucasSantana-Dev/sharekit-profile/commit/1a20521a9cb2c2168b18cc52665a7d4118eab19d))
+
+
+### Reverts
+
+* restore the @~/.claude/standards/&lt;name&gt;.md line in each file. ([1a20521](https://github.com/LucasSantana-Dev/sharekit-profile/commit/1a20521a9cb2c2168b18cc52665a7d4118eab19d))
+
 ## [0.15.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.14.1...v0.15.0) (2026-12-14)
 
 
