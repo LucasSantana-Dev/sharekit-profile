@@ -29,8 +29,10 @@ references instead of invoking repaint, because repaint has no gate-only mode; P
 ## Workflow
 
 ### Phase 0: Classify the starting point (recall)
+RAG is optional: if the disk is not reachable or `rag_query` is not available, skip the query with a
+one-line note and continue with the reads below.
 ```bash
-mount | grep -q "${DEV_ROOT:-$HOME/dev}" || echo "BLOCKED: external disk unmounted, RAG/vault unreachable"
+[ -d "${DEV_ROOT:-$HOME/dev}" ] || echo "SKIPPED: RAG/vault unreachable, continuing without recall"
 ```
 ```
 rag_query(query="<product> identidade visual marca decisão do dono", top=6, scope_types=["memory"])

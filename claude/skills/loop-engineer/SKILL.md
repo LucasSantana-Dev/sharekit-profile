@@ -16,13 +16,18 @@ without a human manually driving each step.
 
 ## Preamble, RAG pre-flight
 
-Before starting any design work, query prior loop designs for this exact task domain.
-See [standards/skill-authoring.md §rag-first](../standards/skill-authoring.md) and
-[§mount-guard](../standards/skill-authoring.md).
+Optional. Before starting any design work, query prior loop designs for this exact task domain.
+Needs a local RAG index (`~/.claude/rag-index/query.py`, built with [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall)); without it,
+skip this step with a one-line note and go to Phase 0.
+See [standards/skill-authoring.md §rag-first](../../standards/skill-authoring.md) and
+[§mount-guard](../../standards/skill-authoring.md).
 
 ```bash
-mount | grep -q "${DEV_ROOT}" || { echo "BLOCKED: External disk unmounted, RAG unreachable"; exit 1; }
-python3 ~/.claude/rag-index/query.py "loop design <task-domain> precedent" --top 5
+if [ -f ~/.claude/rag-index/query.py ] && [ -d "${DEV_ROOT:-$HOME/dev}" ]; then
+  python3 ~/.claude/rag-index/query.py "loop design <task-domain> precedent" --top 5
+else
+  echo "SKIPPED: RAG index not available, no precedent lookup"
+fi
 ```
 
 - If result shows a loop design for the same domain within the last 24h → surface it,

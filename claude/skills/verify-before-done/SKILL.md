@@ -47,7 +47,7 @@ Replaces:
 Auto-invoke when ANY apply:
 - User says "is this ready", "can I ship", "can I merge", "before I release",
   "double-check before <verb>", "verify", "run checks", "validate this"
-- A composite (`ship-it`, `merge-confidently`) is about to fire
+- A composite (`ship-it`, or `merge-confidently` if installed) is about to fire
   and the user wants a stricter check first
 - A PR has been pushed and the user wants to verify before requesting review
 
@@ -174,8 +174,9 @@ Skip with `(skipped: no coverage threshold configured)` if not applicable.
 
 ### Phase 5, sonar-check (conditional), invoke `sonar-check`
 
-Only if `sonar-project.properties` exists. Invoke `sonar-check` skill (pre-push
-SonarCloud preflight: scans for S5852/S5144/coverage gaps).
+Only if `sonar-project.properties` exists. Invoke `sonar-check` skill if installed (pre-push
+SonarCloud preflight: scans for S5852/S5144/coverage gaps); otherwise run `sonar-scanner`
+when it is on PATH, or skip with `(skipped: sonar-check not installed)`.
 
 Skip with `(skipped: no sonar-project.properties)` if not applicable.
 
@@ -222,7 +223,7 @@ Verdict: <READY-TO-SHIP | NOT-READY | NEEDS-ATTENTION> ✅ DONE
 Blockers (in priority order):
   1. <gate>: <what to do>
   2. ...
-Recommended next skill: <e.g., /gh-fix-ci or /merge-confidently or /ship-it>
+Recommended next skill: <e.g., /gh-fix-ci or /pr-merge-readiness or /ship-it>
 Snapshot:        (none, verify-before-done is a gate, not a write)
 Open watch:      (none) | <future-dated obligation>
 ```
@@ -293,14 +294,14 @@ Optional repo-local `.claude/verify-before-done.json`:
 
 - **Quick mode** returns `PASS` / `FAIL` / `PARTIAL`; a caller proceeds only on `PASS` (or acknowledged `PARTIAL`).
   Use full mode (`READY-TO-SHIP` / `NOT-READY` / `NEEDS-ATTENTION`) for a stricter pre-release gate
-- **Pairs with `/merge-confidently`**, runs as a stricter pre-merge gate
+- **Pairs with `/pr-merge-readiness`** (or `/merge-confidently` if installed), runs as a stricter pre-merge gate
 - **Pairs with release-please**, runs on `main` before the pending release PR is merged
 - **Inverse of `/gh-fix-ci`**: verify reports failures (and calls gh-fix-ci in report-only mode); gh-fix-ci in fix mode repairs them
 
 ## Related skills
 
-- `merge-confidently` / `ship-it`, actually perform the merge and the tag/release/deploy; this skill is the gate
+- `merge-confidently` (if installed) / `ship-it`, actually perform the merge and the tag/release/deploy; this skill is the gate
 - `pr-merge-readiness`, broader PR-level readiness (CI + reviews + conflicts); this
   skill is narrower (local + remote quality gates only)
-- `gh-fix-ci`, `sonar-check`, `sentry`: atomic skills called per gate
+- `gh-fix-ci`, `sonar-check`, `sentry`: atomic skills called per gate (`sonar-check` and `sentry` only if installed)
 - `generate-tests --pr N`: suggested follow-up when the coverage gate fails (never run by verify)

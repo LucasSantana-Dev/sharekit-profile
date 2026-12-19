@@ -31,7 +31,7 @@ The output is a decision artifact, not a tour.
 
 - Target is a repo/codebase → `code-teardown`.
 - Only visual direction is wanted (moodboard, type, palette) → `frontend-reference-hunt`.
-- Understanding OUR OWN system's internals → `doc-and-modernize`.
+- Understanding OUR OWN system's internals → `doc-and-modernize` (if installed; otherwise the `explore` agent).
 
 ## Inputs / Prereqs
 

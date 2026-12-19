@@ -19,6 +19,14 @@ Two invariants, in this order:
 1. **Learning is never lost.** Technical and behavioral lessons survive every purge. When in doubt, keep and ask. Never delete.
 2. **One client's business never reaches another.** Domain rules, org hierarchy, people, numbers, confidential facts: none of it goes to general memory. Not even inside a "generalized" lesson.
 
+## Requires
+
+[sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) with its client registry and the `sqlrecall-purge` command. Check:
+`command -v sqlrecall-purge` and that the registry (`$SQLRECALL_CLIENTS`, or `$RAG_HOME/clients.json`)
+exists. Missing: harvest and promote-now still work on the memory vaults; for offboard, stop before
+the purge step and tell the user what is missing (install sqlrecall from the link above). Never
+hand-delete index data as a substitute.
+
 ## Where things live
 
 | What | Where |

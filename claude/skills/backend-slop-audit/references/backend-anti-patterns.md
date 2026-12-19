@@ -4,7 +4,7 @@ The backend slop dictionary. Each entry: name → why it's a tell → how to det
 
 This file is the source of truth that `backend-slop-audit` reads when linting server-side code. It is **language-agnostic**, the heuristics describe shapes to look for, not regexes for one framework. Translate them to the stack in front of you (the call named `fetch` in Node is `requests.get` in Python, `http.Get` in Go; a "catch" is an `except`/`rescue`/`recover`).
 
-The goal is to catch the *tells* that code was generated quickly without thinking about the failure modes, and route anything that needs real analysis to the specialist skill named in each entry. This lint finds the smell fast; it does not replace a security or performance audit.
+The goal is to catch the *tells* that code was generated quickly without thinking about the failure modes, and route anything that needs real analysis to the specialist skill named in each entry (if installed; otherwise list it as a follow-up for the user). This lint finds the smell fast; it does not replace a security or performance audit.
 
 ---
 

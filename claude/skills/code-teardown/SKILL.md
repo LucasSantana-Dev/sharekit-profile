@@ -2,7 +2,7 @@
 name: code-teardown
 agent: general-purpose
 context: fork
-description: "Use when asked \"faz um teardown desse repo\", \"analisa esse repositório pra ideias\", \"o que dá pra aproveitar desse projeto open-source\", \"evaluate X repo for insights\", \"what can we learn from this codebase\". Reverse-engineers an external repository or codebase (competitor OSS, reference implementation, trending project) and maps every adoptable idea (architecture, code patterns, DX, tooling, testing, docs conventions) into a teardown report where each finding carries evidence (file:line), an adopt/adapt/already-have/reject verdict, and a constraint rationale for our context. Read-only toward the target; clones to external disk. For live apps use app-teardown; to onboard for contributing use adt-repo-intake; to document our own architecture use doc-and-modernize."
+description: "Use when asked \"faz um teardown desse repo\", \"analisa esse repositório pra ideias\", \"o que dá pra aproveitar desse projeto open-source\", \"evaluate X repo for insights\", \"what can we learn from this codebase\". Reverse-engineers an external repository or codebase (competitor OSS, reference implementation, trending project) and maps every adoptable idea (architecture, code patterns, DX, tooling, testing, docs conventions) into a teardown report where each finding carries evidence (file:line), an adopt/adapt/already-have/reject verdict, and a constraint rationale for our context. Read-only toward the target; clones to external disk. For live apps use app-teardown; to onboard for contributing use adt-repo-intake; to document our own architecture use doc-and-modernize (if installed)."
 triggers:
   - teardown desse repo
   - analisa esse repositório pra ideias
@@ -21,7 +21,7 @@ disable-model-invocation: true
 Reads someone else's codebase to answer one question: what do they do that WE should do?
 Same contract as `app-teardown` (live apps); this one targets repos and reads code.
 Output is a decision artifact with verdicts, not an architecture tour, for "how does X
-work" documentation use `doc-and-modernize`.
+work" documentation use `doc-and-modernize` (if installed; otherwise the `writer` agent).
 
 ## Use When
 
@@ -33,7 +33,7 @@ work" documentation use `doc-and-modernize`.
 
 - Target is a live product to browse → `app-teardown`.
 - You will contribute to or modify the target repo → `adt-repo-intake`.
-- Documenting OUR OWN system → `doc-and-modernize`.
+- Documenting OUR OWN system → `doc-and-modernize` (if installed; otherwise the `writer` agent).
 
 ## Inputs / Prereqs
 
@@ -59,7 +59,7 @@ work" documentation use `doc-and-modernize`.
 4. **State-check per candidate finding**, do WE already have it? graphify query on the
    target project (if `graphify-out/` exists) + grep + memory. Hits → `already-have`.
 5. **Verdict + rationale per finding**, apply the shared contract:
-   `~/.agents/skills/app-teardown/references/teardown-contract.md`
+   `../app-teardown/references/teardown-contract.md`
    (evidence as `file:line` at a pinned commit SHA, verdict, mandatory
    "[their constraint] → [applies to us?] → [action]" rationale, effort, landing spot).
 6. **Emit + remember**, report to `<project>/docs/reference/<target>-teardown-<date>.md`.
@@ -84,13 +84,13 @@ work" documentation use `doc-and-modernize`.
 
 ## Load These Resources
 
-- `~/.agents/skills/app-teardown/references/teardown-contract.md`, shared findings schema, verdicts, cargo-cult gates, memory protocol.
+- `../app-teardown/references/teardown-contract.md`, shared findings schema, verdicts, cargo-cult gates, memory protocol.
 
 ## Related Skills
 
 - `app-teardown`, same contract, live-app targets.
 - `adt-repo-intake`, onboarding to work inside a repo.
-- `doc-and-modernize`, architecture documentation of a local codebase.
+- `doc-and-modernize` (if installed), architecture documentation of a local codebase.
 - `plan` / `backlog`, consumers of the ADOPT list.
 
 ## Memory Hooks

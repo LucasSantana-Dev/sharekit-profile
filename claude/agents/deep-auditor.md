@@ -34,6 +34,8 @@ level: 3
     - Agent({ subagent_type: "Explore", prompt: "Run plugin-audit: plugin enabled-vs-used analysis. Report structured verdict + findings." })
     - Agent({ subagent_type: "Explore", prompt: "Run socket-audit: supply chain check (npm only). Report structured verdict + findings." })
     Each returns a structured verdict + findings. If an audit errors → mark PARTIAL, continue.
+    The named audit skills (test-health, security-audit, config-drift-detect, etc.) may not be installed: then the
+    subagent performs that audit inline with the named focus, or reports it as `SKIPPED (not installed)` (not an error).
 
     Done when: all parallel audits complete (or timeout) with verifiable verdicts.
 
@@ -72,7 +74,7 @@ level: 3
 
     ## Phase 3, Remediation plan
     For each AUTO_FIX CRITICAL + HIGH:
-    - Recommend the specific composite skill or agent (/fix-the-suite, /secrets-rotate, Agent({ subagent_type: "security-reviewer" }), etc.)
+    - Recommend the specific composite skill or agent (/fix-the-suite or /secrets-rotate if installed; otherwise Agent({ subagent_type: "test-engineer" }), Agent({ subagent_type: "security-reviewer" }), or the plain command)
     - Estimate effort
     - Sort by impact-per-effort (highest-impact, lowest-effort first)
 

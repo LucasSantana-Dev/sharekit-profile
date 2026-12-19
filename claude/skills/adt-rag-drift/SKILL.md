@@ -14,6 +14,12 @@ disable-model-invocation: true
 
 **Drift** occurs when the index contains chunks from files that have been deleted or modified since indexing. The retrieval system silently returns outdated or orphaned content without error. Detect and fix drift before it degrades quality.
 
+## Requires
+
+A local RAG index at `~/.claude/rag-index/` (`report.py`, `index.sqlite`, a `venv/`), built with
+[sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall). Check: `ls ~/.claude/rag-index/report.py ~/.claude/rag-index/index.sqlite`.
+Missing: stop and tell the user this skill needs that index (install pointer above).
+
 ## What is drift?
 
 Two types of drift corrupt the index: see `references/drift-types.md` for details.
@@ -143,7 +149,7 @@ This marks the time drift was last resolved. The sessionstart hook checks this t
 - Query count may be stable if source repos are unchanged
 - Run `inspect` skill to audit what's in the index
 
-## See also
+## See also (separate RAG-stack skills, used only if installed)
 
 - `adt-rag-index-rebuild`, full or incremental reindex after drift
 - `adt-rag-quality`, check retrieval quality; zero-hits may indicate drift

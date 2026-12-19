@@ -193,11 +193,11 @@ NOT configured here, it's resolved from `.claude/release-cadence-config.json`
 
 ## What this composite is NOT
 
-- Not a security-vuln workflow → use `/security-sweep` for advisories
-- Not a single-PR review tool → use `/merge-confidently` for one PR at a time
+- Not a security-vuln workflow → use `/secure` (or `/security-sweep` if installed) for advisories
+- Not a single-PR review tool → use `/pr-merge-readiness` for one PR at a time
 - Not a release cut → release-please (or `/ship-it`) ships the accumulated batch
 
 ## Pairs with
 
-- `/merge-confidently`, for non-bot PRs that pile up
-- `/security-sweep`, when bumps are security-driven
+- `/pr-merge-readiness`, for non-bot PRs that pile up
+- `/secure` (or `/security-sweep` if installed), when bumps are security-driven

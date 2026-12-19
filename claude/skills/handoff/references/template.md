@@ -85,7 +85,7 @@ cd ${DEV_ROOT}/myapp && \
 Or:
 
 ```
-Invoke: /merge-confidently
+Invoke: /pr-merge-readiness (or /merge-confidently if installed)
 (verifies CI passing, merges PR #1234; then /ship-it for the production deploy)
 ```
 

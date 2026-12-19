@@ -127,7 +127,7 @@ never only the reconciliation block.
 
 ### Phase 1: Research (always)
 - Open-ended exploration: invoke `grill-with-options` (explore mode) to surface options and constraints
-- Specific tech evaluation: invoke `deep-research` for web + docs + repo evidence
+- Specific tech evaluation: invoke `deep-research` if installed for web + docs + repo evidence; otherwise gather it directly (web search, official docs, repo reads)
 - Output: 5-10 candidates with one-line tradeoff per candidate
 
 ### Phase 2: Challenge (always, this is what makes the decision durable)

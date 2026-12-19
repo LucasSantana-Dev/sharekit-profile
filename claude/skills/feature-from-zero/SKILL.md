@@ -1,6 +1,6 @@
 ---
 name: feature-from-zero
-description: Mega-composite, full greenfield feature development from idea to live. Chains research-and-decide (validate the idea + capture decision) → scope-and-execute (analysis + plan + implement) → repaint (if UI involved) → fix-the-suite (if tests need work) → merge-confidently → ship-it → knowledge-loop. The single command for "build feature X end-to-end."
+description: Mega-composite, full greenfield feature development from idea to live. Chains research-and-decide (validate the idea + capture decision) → scope-and-execute (analysis + plan + implement) → repaint (if UI involved) → test fixes (if tests need work) → merge gate (pr-merge-readiness) → ship-it → knowledge-loop. The single command for "build feature X end-to-end."
 user-invocable: true
 metadata:
   owner: global-agents
@@ -61,14 +61,14 @@ If yes: invoke `repaint`:
 - Verify (webapp-testing, a11y, console, breakpoints)
 
 ### Phase 5, Test suite check (always)
-Invoke `test-health`:
+Invoke `test-health` if installed; otherwise run the project's test command and treat a clean pass as HEALTHY:
 - If verdict is HEALTHY: skip Phase 6
-- If verdict is anything else: invoke `fix-the-suite`
+- If verdict is anything else: invoke `fix-the-suite` if installed; otherwise dispatch the `test-engineer` agent to repair the failing or stale tests
 
 This prevents the new feature from leaving the suite in a worse state.
 
 ### Phase 6, Ship to merge (always)
-Invoke `merge-confidently`:
+Invoke `merge-confidently` if installed; otherwise run `pr-merge-readiness` and merge with `gh pr merge` once it returns MERGE:
 - pr-merge-readiness verdict
 - Resolve WAIT / FIX cycles
 - Ship through merge gates
@@ -98,7 +98,7 @@ Phase 1 Decide:      ADR-NNNN <decision> ✅ DONE
 Phase 2 Plan:        <plan path, N phases, M files in scope> ✅ DONE
 Phase 3 Implement:   <commits, files changed> ✅ DONE
 Phase 4 UI:          <surfaces built / SKIPPED if no UI> ✅ DONE
-Phase 5 Tests:       <test-health verdict, fix-the-suite if applied> ✅ DONE
+Phase 5 Tests:       <test-health verdict, test fixes if applied> ✅ DONE
 Phase 6 Merge:       PR #N at <SHA> ✅ DONE
 Phase 7 Ship:        v<X.Y.Z> deployed to <target>, verified ✅ DONE
 Phase 8 Captured:    memory + RAG indexed, handoff if session-ending ✅ DONE
@@ -131,4 +131,4 @@ Open watch:          (none) | <e.g. "monitor feature metrics in production">
 
 - Read existing feature-related decisions to avoid re-litigating
 - Write feature outcome with all phase artifacts; trend across features reveals
-  bottlenecks (e.g., "Phase 5 fix-the-suite consistently takes 2x estimate")
+  bottlenecks (e.g., "Phase 5 test fixes consistently takes 2x estimate")

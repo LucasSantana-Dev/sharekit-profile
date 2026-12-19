@@ -33,9 +33,9 @@ collects every signal and outputs one verdict.
 
 ## Do Not Use When
 
-- The PR is still WIP and you know it isn't done, use `merge-confidently` later
+- The PR is still WIP and you know it isn't done, finish it and run this skill later
 - Only one signal matters (e.g., just need CI status): use `gh-fix-ci` directly (report-only mode)
-- The work is on a branch with no PR yet, use `pr-flow` to create one first
+- The work is on a branch with no PR yet, create one first (`pr-flow` if installed, otherwise `gh pr create`)
 
 ## Inputs / Prereqs
 
@@ -276,10 +276,10 @@ SIGNALS
 
 VERDICT: WAIT
 Reason: CodeRabbit has 2 unresolved suggestions. Resolve or explicitly dismiss
-before merging. Run `/gh-address-comments` to handle them.
+before merging. Address them (`/gh-address-comments` if installed, otherwise read them with `gh pr view --comments`).
 
 Suggested next action:
-  /gh-address-comments  (then re-run this skill)
+  /gh-address-comments or gh pr view --comments  (then re-run this skill)
 ```
 
 For `MERGE`:

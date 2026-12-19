@@ -86,7 +86,7 @@ A phase with no work to do is marked `SKIPPED (precondition <X> not met)`, never
 
 - **Trivial edit** (<3 files, mechanical, no ambiguity): skip this pipeline entirely, go straight to `add` or a direct edit. Forcing the full phase sequence on a one-line fix is the exact overhead the "negative rules" in `skill-authoring.md` warn against.
 - **Read-only ask** (audit, analysis, question): this skill doesn't apply, use the diagnostic skill directly.
-- **A more specific composite matches** (hotfix, incident-response, ship-it, merge-confidently, debug-deep, or any other named lifecycle composite): defer to it. This skill is the default for build/add/fix/implement when nothing more specific matches, not a universal override, that exception holds regardless of how "mandatory" the default framing reads elsewhere.
+- **A more specific composite matches** (hotfix, incident-response, ship-it, merge-confidently, debug-deep, or any other named lifecycle composite that is installed): defer to it. This skill is the default for build/add/fix/implement when nothing more specific matches, not a universal override, that exception holds regardless of how "mandatory" the default framing reads elsewhere.
 - **Bailing mid-phase**: surface the blocker as this skill's output, mark the phase incomplete, resume next turn, never silently drop to ad-hoc editing (same contract as other composites, `standards/composite-contract.md`).
 
 ## Negative rules

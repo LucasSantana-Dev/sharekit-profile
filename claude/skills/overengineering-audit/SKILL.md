@@ -92,4 +92,6 @@ Signal-first: if >3 non-critical findings, show top 3 then "N more, ask for the 
 
 ## Related
 
+Named skills this plugin does not ship are optional; when one is not installed, list the hand-off as a follow-up for the user instead of invoking it.
+
 - `/refactor`: apply an accepted simplification · `/coupling-map`: find the over-connected nodes first · `/performance-audit`: before removing a "premature" optimization, confirm it isn't load-bearing · `repaint` review mode: the frontend-output analogue · `/config-drift-detect`: over-strict *gates* (a sibling kind of over-engineering).

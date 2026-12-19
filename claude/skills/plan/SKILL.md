@@ -48,7 +48,7 @@ When extending, update the status header to reflect partial completion (e.g. "Ph
 
 ## Parallel execution
 
-If the plan's tasks will fan out to ≥2 parallel agents, the executor is `/parallel-phases` and it ingests a task-level schema (`### T1` blocks with specialist/model/scope_in/scope_out/depends_on/acceptance, see `parallel-phases/references/plan-format.md`). Write sequential plans with this skill's template; write fan-out plans directly in that schema.
+If the plan's tasks will fan out to ≥2 parallel agents, the executor is the `orchestrate` skill or the `parallel-implementer` agent (`/parallel-phases` if installed). Give each task a `### T1` block with specialist/model/scope_in/scope_out/depends_on/acceptance so the executor can dispatch it. Write sequential plans with this skill's template; write fan-out plans directly in that task-block form.
 
 ## No big-bang rewrite gate
 
@@ -68,7 +68,7 @@ Do not skip Phase 0 for perceived urgency. The gate exists because "incremental 
 - Pure investigation / "where is X" → dispatch the `Explore` agent
 - Bug root-cause hunt → dispatch the `tracer` agent
 - Open-ended ideation → use `grill-with-options` (explore mode)
-- Plan needs visual review (diagrams, mockups, annotated code) → use `/visual-plan`
+- Plan needs visual review (diagrams, mockups, annotated code) → use `/visual-plan` if installed; otherwise add Mermaid diagrams to the plan
 - Strategic/product planning needing a user interview → dispatch the `planner` agent
 
 ## Worked example, extend
