@@ -13,7 +13,7 @@
       "name": "sharekit",
       "source": "./claude",
       "description": "Full sharekit profile: curated skills, role agents (critic, reviewer, debugger, specialists) and portable hooks (secret-read gate, protected files, PR automation halt, loop and idempotency checks).",
-      "version": "0.12.0",
+      "version": "0.15.0",
       "author": {
         "name": "Sharekit Maintainers"
       },
@@ -31,7 +31,7 @@
       "name": "core-skills",
       "source": "./claude/skills",
       "description": "Skills only (curated-skills.txt): workflows, composites, and operator utilities. Install this or sharekit, not both.",
-      "version": "0.12.0",
+      "version": "0.15.0",
       "author": {
         "name": "Sharekit Maintainers"
       },
@@ -51,7 +51,7 @@
       "name": "review-pack",
       "source": "./plugins/review-pack",
       "description": "CI-native multi-agent review pack: risk-tiered reviewer fan-out plus a coordinator judge pass emitting one severity-rated review (critical-only blocking).",
-      "version": "0.12.0",
+      "version": "0.15.0",
       "author": {
         "name": "Sharekit Maintainers"
       },
