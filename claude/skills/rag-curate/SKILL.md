@@ -14,6 +14,12 @@ invocation_type: internal
 
 Add missing docs or rewrite weak chunks after a diagnostic (`adt-rag`, `adt-rag-drift`, `rag-evaluator` agent) identifies a gap. Surgical alternative to a full rebuild.
 
+## Requires
+
+A local RAG index at `~/.claude/rag-index/` (`build.py`, `index.sqlite`), built with
+[sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall), and its data drive mounted. Check: `ls ~/.claude/rag-index/build.py ~/.claude/rag-index/index.sqlite`.
+Missing: stop and tell the user this skill needs that index (install pointer above); do not create it.
+
 ## Corpus directories
 
 | Type | Path |

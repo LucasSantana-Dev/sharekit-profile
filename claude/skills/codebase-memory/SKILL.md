@@ -15,6 +15,13 @@ Backed by the `codebase-memory` MCP server (`~/.local/bin/codebase-memory-mcp`, 
 
 Graph tools return precise structural results in ~500 tokens vs ~80K for grep.
 
+## Requires
+
+The `codebase-memory` MCP server, installed and registered in Claude Code. Check:
+`ls ~/.local/bin/codebase-memory-mcp` and that its tools (`search_graph`, `trace_path`) are in the
+tool list. Missing: tell the user it is not installed and fall back to the `graphify` skill
+(if `graphify-out/graph.json` exists) or to Grep and Read. Do not try to install it unasked.
+
 ## Quick Decision Matrix
 
 | Question | Tool call |

@@ -29,7 +29,7 @@ See [references/discovery-strategy.md](references/discovery-strategy.md) §Symbo
 
 ## Failure / Stop Conditions
 
-- **Mount guard:** If external disk unmounted → `rag_query` degrades; fall back to grep. Check before starting: `mount | grep -q "${DEV_ROOT}" || echo "BLOCKED: External disk unmounted, RAG/vault unreachable"`.
+- **Mount guard:** RAG is optional. If the index or its disk is absent, skip `rag_query` and fall back to grep; do not block. Check before starting: the `rag_query` tool is in the tool list and `[ -d "${DEV_ROOT:-$HOME/dev}" ]` holds; otherwise note "SKIPPED: RAG unavailable, using grep".
 - If RAG retrieval returns nothing and no plans/handoffs exist for the topic → read the 2-3 most relevant files directly; do not expand the read set speculatively.
 - Stop accumulating context when the next read would not change the action, marginal reads waste budget and dilute signal.
 - Do not invoke context-pack for tasks touching one known file; direct read is faster.

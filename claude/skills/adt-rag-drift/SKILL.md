@@ -14,6 +14,12 @@ disable-model-invocation: true
 
 **Drift** occurs when the index contains chunks from files that have been deleted or modified since indexing. The retrieval system silently returns outdated or orphaned content without error. Detect and fix drift before it degrades quality.
 
+## Requires
+
+A local RAG index at `~/.claude/rag-index/` (`report.py`, `index.sqlite`, a `venv/`), built with
+[sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall). Check: `ls ~/.claude/rag-index/report.py ~/.claude/rag-index/index.sqlite`.
+Missing: stop and tell the user this skill needs that index (install pointer above).
+
 ## What is drift?
 
 Two types of drift corrupt the index: see `references/drift-types.md` for details.
