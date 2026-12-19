@@ -13,4 +13,4 @@ paths:
 - Hook novo ou editado em `~/.claude/hooks/` leva a linha de interruptor `CLAUDE_DISABLED_HOOKS` no topo. Depois rode `python ~/.claude/scripts/hooks-inventory.py`.
 - Caminho de arquivo chega com `\` no Windows: normalize antes de comparar padrões.
 
-@~/.claude/standards/skill-authoring.md
+Padrão completo: `~/.claude/standards/skill-authoring.md`. Leia antes de editar.

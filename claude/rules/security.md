@@ -10,4 +10,4 @@ paths:
 
 # Ao mexer em autenticação, segredos ou middleware
 
-@~/.claude/standards/security.md
+Padrão completo: `~/.claude/standards/security.md`. Leia antes de editar.
