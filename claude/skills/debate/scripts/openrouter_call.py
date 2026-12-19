@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Call one or more OpenRouter models in parallel for a debate round.
 
-Retrieves OPENROUTER_API_KEY from macOS Keychain (service name convention:
-"OPENROUTER_API_KEY"), validates requested model slugs against OpenRouter's live
+Reads OPENROUTER_API_KEY from the environment, falling back to macOS Keychain (service
+name convention: "OPENROUTER_API_KEY"), validates requested model slugs against OpenRouter's live
 /models endpoint (slugs drift - do not trust training-data model names), dispatches
 requests concurrently, and surfaces per-model failures individually instead of letting
 one bad model kill the whole round.
@@ -19,6 +19,7 @@ the caller decides whether a partial round is acceptable.
 import argparse
 import concurrent.futures
 import json
+import os
 import subprocess
 import sys
 
@@ -26,16 +27,22 @@ KEYCHAIN_SERVICE = "OPENROUTER_API_KEY"
 
 
 def get_api_key():
-    result = subprocess.run(
-        ["security", "find-generic-password", "-s", KEYCHAIN_SERVICE, "-w"],
-        capture_output=True, text=True,
-    )
-    if result.returncode != 0:
+    key = os.environ.get(KEYCHAIN_SERVICE, "").strip()
+    if key:
+        return key
+    try:
+        result = subprocess.run(
+            ["security", "find-generic-password", "-s", KEYCHAIN_SERVICE, "-w"],
+            capture_output=True, text=True,
+        )
+    except FileNotFoundError:
+        result = None
+    if result is None or result.returncode != 0:
         print(
-            f"BLOCKED: no Keychain entry for service '{KEYCHAIN_SERVICE}'.\n"
-            f"Missing: an OpenRouter API key stored via Keychain Access (service name "
-            f"must be exactly '{KEYCHAIN_SERVICE}').\n"
-            f"Next: add it, or proceed without OpenRouter (Claude-only round).",
+            f"BLOCKED: no OpenRouter API key found.\n"
+            f"Missing: the {KEYCHAIN_SERVICE} environment variable, or a macOS Keychain "
+            f"entry whose service name is exactly '{KEYCHAIN_SERVICE}'.\n"
+            f"Next: set one of them, or proceed without OpenRouter (Claude-only round).",
             file=sys.stderr,
         )
         sys.exit(1)

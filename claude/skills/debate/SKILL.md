@@ -175,7 +175,7 @@ DEBATE, <question>
 - `references/debate-workflow-template.js`, parametrized `Workflow()` script implementing
   Phases 1-4. Fill in `ARTIFACT`, `LENSES` (with `model` per lens), and optionally
   `OPENROUTER_MODELS`, then invoke via the `Workflow` tool.
-- `scripts/openrouter_call.py`, Keychain retrieval (`OPENROUTER_API_KEY` service name) +
+- `scripts/openrouter_call.py`, key from the `OPENROUTER_API_KEY` env var (macOS Keychain fallback, same service name) +
   live model-slug validation + parallel dispatch + per-model error surfacing for
   cross-provider rounds. Callable standalone or from the workflow template.
 
