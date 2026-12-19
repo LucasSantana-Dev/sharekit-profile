@@ -1,7 +1,7 @@
 {
   "schema": "https://json-schema.org/draft/2020-12/schema",
   "manifest_version": "1.0",
-  "generated_at": "2026-12-14T22:56:01.831554+00:00",
+  "generated_at": "2026-12-19T14:41:26.568564+00:00",
   "hosts": [
     "claude-code",
     "opencode",
@@ -15,7 +15,7 @@
     "hooks/skill-index.sh": "932f9b15fe7c04f344e5570b52ff65bf082e818995c68991f67df3e5449d51ac",
     "hooks/skill-validate.sh": "d9ec7efe42808d2d9c465281cd3d3206824e7fd47f3caa396b6736eda3a94766",
     "hooks/skill-prune.sh": "5fff4e1c779225d9e129d5aa8051ef5f90a5925a8e550158d3f7ac7ebf3f5929",
-    "README.md": "4e6cbe9cb72b522dadb12b012bedf34dfbc1fe83caf12870e20cbe24c7bc8c80",
+    "README.md": "498fd3b00b9979c1a09b27a8c479c446d3cbe6b865a498c35ec11789e83350b0",
     "docs/skill-catalog-efficiency.md": "e7e619cf4895a0b9d3141d8cd48fa056e1fff8e70edebacd7db4d74fa6039aac",
     "evals/routing/router_eval.py": "6fcb6b1bca024b20249d27445c1b1ded9d773a669205adc5b3c201f9b82f9182",
     "evals/routing/dataset/routing_v0.jsonl": "bbe9e5fa0b046c8506f592003d3f5d227896bda2250dd1a12f46c5173f881616",
