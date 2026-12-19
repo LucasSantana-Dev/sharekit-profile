@@ -16,6 +16,8 @@
 #   SESSION_GUARD_EVERY_MIN (120)     re-warn interval for the age warning
 set -uo pipefail
 command -v python3 >/dev/null 2>&1 || exit 0
+. "$(dirname "${BASH_SOURCE[0]}")/policy-mode.sh" 2>/dev/null || SHAREKIT_POLICY=default
+[ "$SHAREKIT_POLICY" = operator ] || exit 0   # operator-policy hook (policy-mode.sh)
 
 IFS= read -r -d '' PY <<'PY' || true
 import json, os, sys, time

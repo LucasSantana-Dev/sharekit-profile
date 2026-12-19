@@ -23,6 +23,7 @@
 set -euo pipefail
 
 payload="$(cat)"
+. "$(dirname "${BASH_SOURCE[0]}")/policy-mode.sh" 2>/dev/null || SHAREKIT_POLICY=default
 command -v python3 >/dev/null 2>&1 || { echo "block-secret-reads: python3 missing, gate inactive" >&2; exit 0; }
 
 # Extract the fields we care about without requiring jq.
@@ -263,11 +264,13 @@ if [ "$tool" = Bash ]; then
         env_seg="$(printf '%s' "$seg" | sed -E 's/[0-9]*[<>]+&?[[:space:]]*[^[:space:]]*//g')"
         if printf '%s' "$env_seg" | grep -qiE "${env_prefix_re}${env_dump_re}" \
            || printf '%s' "$env_seg" | grep -qE "${env_prefix_re}${ps_env_re}" \
-           || printf '%s' "$seg" | grep -qE "$env_nested_re" \
-           || { printf '%s' "$seg" | grep -qE '^[[:space:]]*(echo|printf|print)([[:space:]]|$)|<<<|-c[[:space:]]+["'"'"']?[[:space:]]*(echo|printf|print)[[:space:]]' \
-                && printf '%s' "$seg" | sed -E 's/\$\{[A-Za-z0-9_]+:\+[^}]*\}//g; s/\$\{#[A-Za-z0-9_]+\}//g' \
-                   | grep -qE "$secret_var_re"; }; then
-            echo env; break
+           || printf '%s' "$seg" | grep -qE "$env_nested_re"; then
+            if [ "${SHAREKIT_POLICY:-default}" = operator ]; then echo env; break; fi
+        fi
+        if printf '%s' "$seg" | grep -qE '^[[:space:]]*(echo|printf|print)([[:space:]]|$)|<<<|-c[[:space:]]+["'"'"']?[[:space:]]*(echo|printf|print)[[:space:]]' \
+           && printf '%s' "$seg" | sed -E 's/\$\{[A-Za-z0-9_]+:\+[^}]*\}//g; s/\$\{#[A-Za-z0-9_]+\}//g' \
+              | grep -qE "$secret_var_re"; then
+            echo envsecret; break
         fi
         printf '%s' "$seg" | grep -qE 'find-(generic|internet)-password' || continue
         printf '%s' "$seg" | grep -qE "(^|[[:space:]'\"(])-[A-Za-z]*[wg]([[:space:]'\")]|\$)" || continue
@@ -280,11 +283,13 @@ if [ "$tool" = Bash ]; then
         echo "BLOCKED: this bw command prints Bitwarden values or the session key into the transcript. Use 'secret-store push/list/unlock' instead; the owner runs bw by hand." >&2
         exit 2
     fi
-    if [ "$kc_hit" = env ]; then
+    # Bare environment dumps are an operator-policy block (policy-mode.sh); printing a
+    # variable whose name ends in TOKEN/KEY/SECRET/PASSWORD is blocked for everyone.
+    if [ "$kc_hit" = env ] || [ "$kc_hit" = envsecret ]; then
         echo "BLOCKED: this prints environment variables, and live tokens are exported here. Use 'secret-store list' for names, or 'secret-store exec NAME -- CMD' to hand a command a token without printing it." >&2
         exit 2
     fi
-    if [ -n "$kc_hit" ]; then
+    if [ "$kc_hit" = kc ]; then
         echo "BLOCKED: this Keychain lookup prints a secret-store value (or names no service, so it could). Use 'secret-store push NAME DEST' to move it, or 'secret-store list' for names." >&2
         exit 2
     fi

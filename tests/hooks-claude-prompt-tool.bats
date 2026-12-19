@@ -10,6 +10,9 @@ setup() {
   WORK="$BATS_TEST_TMPDIR/work"
   mkdir -p "$TMP_HOME/.claude" "$WORK" "$BATS_TEST_TMPDIR/tmp"
   cp -R "$REPO_ROOT/claude/hooks" "$TMP_HOME/.claude/hooks"
+  # Operator policy on by default here (policy-mode.sh auto-detects the operator CLAUDE.md);
+  # the default-mode tests delete this file.
+  printf '# Agent-OS Core\n' > "$TMP_HOME/.claude/CLAUDE.md"
   H="$TMP_HOME/.claude/hooks"
   # Stub the rtk rewriter so bash-prefilter delegation is observable and offline.
   printf '#!/usr/bin/env bash\ncat >/dev/null\necho DELEGATED\n' > "$H/rtk-rewrite.sh"
@@ -145,6 +148,21 @@ prompt_json() { printf '{"prompt":"%s","session_id":"%s"}' "$1" "${2:-s1}"; }
 }
 
 # ---------- mode-reminder ----------
+
+@test "block-secret-reads: default mode allows a bare env dump but still blocks printing a token" {
+  rm -f "$TMP_HOME/.claude/CLAUDE.md"
+  run hook block-secret-reads.sh "$(bash_json 'printenv')"
+  [ "$status" -eq 0 ]
+  run hook block-secret-reads.sh "$(bash_json 'echo $GH_TOKEN')"
+  [ "$status" -eq 2 ]
+}
+
+@test "mode-reminder: silent when the operator policy is off" {
+  rm -f "$TMP_HOME/.claude/CLAUDE.md"
+  run hook mode-reminder.sh "$(prompt_json 'fix the thing')"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+}
 
 @test "mode-reminder: default prompt injects caveman, ponytail and agent-econ directives" {
   run hook mode-reminder.sh "$(prompt_json 'fix the thing')"

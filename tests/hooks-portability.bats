@@ -8,6 +8,9 @@ setup() {
   TMP_HOME="$BATS_TEST_TMPDIR/home"
   mkdir -p "$TMP_HOME/.claude" "$BATS_TEST_TMPDIR/repo"
   cp -R "$REPO_ROOT/claude/hooks" "$TMP_HOME/.claude/hooks"
+  # Operator policy on by default here (policy-mode.sh auto-detects the operator CLAUDE.md);
+  # the default-mode tests delete this file.
+  printf '# Agent-OS Core\n' > "$TMP_HOME/.claude/CLAUDE.md"
   H="$TMP_HOME/.claude/hooks"
   if [ -x /bin/bash ] && /bin/bash -c '[ "${BASH_VERSINFO[0]}" -le 3 ]' 2>/dev/null; then
     SH=/bin/bash
@@ -54,6 +57,46 @@ Co-Authored-By: Jane Talbot <jane@example.com>"')"
 @test "check-pr-automation-halt: blocks direct push to main" {
   run hook check-pr-automation-halt.sh "$(bash_payload 'git push origin main')"
   [ "$status" -eq 2 ]
+}
+
+# --- operator policy off (policy-mode.sh): universal guards stay, personal rules go ---
+
+@test "policy-mode: no operator CLAUDE.md means default mode; env and plugin option override" {
+  rm -f "$TMP_HOME/.claude/CLAUDE.md"
+  run env -i HOME="$TMP_HOME" PATH="$GH_PATH" "$SH" -c '. "$1"; echo "$SHAREKIT_POLICY"' _ "$H/policy-mode.sh"
+  [ "$output" = default ]
+  run env -i HOME="$TMP_HOME" PATH="$GH_PATH" CLAUDE_PLUGIN_OPTION_OPERATOR_POLICY=on "$SH" -c '. "$1"; echo "$SHAREKIT_POLICY"' _ "$H/policy-mode.sh"
+  [ "$output" = operator ]
+  printf '# Agent-OS Core\n' > "$TMP_HOME/.claude/CLAUDE.md"
+  run env -i HOME="$TMP_HOME" PATH="$GH_PATH" SHAREKIT_OPERATOR_POLICY=off CLAUDE_PLUGIN_OPTION_OPERATOR_POLICY=on "$SH" -c '. "$1"; echo "$SHAREKIT_POLICY"' _ "$H/policy-mode.sh"
+  [ "$output" = default ]
+}
+
+@test "default mode: Claude co-author trailer and direct push to main are allowed" {
+  rm -f "$TMP_HOME/.claude/CLAUDE.md"
+  run hook check-pr-automation-halt.sh "$(bash_payload 'git commit -m "x
+
+Co-Authored-By: Claude <noreply@anthropic.com>"')"
+  [ "$status" -eq 0 ]
+  run hook check-pr-automation-halt.sh "$(bash_payload 'git push origin main')"
+  [ "$status" -eq 0 ]
+  run hook check-pr-automation-halt.sh "$(bash_payload 'git push --force origin my-feature')"
+  [ "$status" -eq 0 ]
+}
+
+@test "default mode: force-push and deletion of main still block" {
+  rm -f "$TMP_HOME/.claude/CLAUDE.md"
+  run hook check-pr-automation-halt.sh "$(bash_payload 'git push --force origin main')"
+  [ "$status" -eq 2 ]
+  run hook check-pr-automation-halt.sh "$(bash_payload 'git push origin :main')"
+  [ "$status" -eq 2 ]
+}
+
+@test "default mode: stuck-loop never blocks" {
+  rm -f "$TMP_HOME/.claude/CLAUDE.md"
+  for _ in 1 2 3 4; do
+    run hook check-stuck-loop.sh "$(bash_payload 'make build' D)"; [ "$status" -eq 0 ]
+  done
 }
 
 @test "check-stuck-loop: blocks the 3rd identical make build, per session only" {

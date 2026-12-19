@@ -47,6 +47,11 @@
 set -uo pipefail
 
 input="$(cat)"
+# Universal: automation on another person's PR, force-push or deletion of main/release/*,
+# --admin bypass, ruleset writes. Operator policy only (policy-mode.sh): AI-attribution
+# trailers, PR-only pushes to main/release/*, any force-push, and failing closed when gh
+# cannot say whose PR it is.
+. "$(dirname "${BASH_SOURCE[0]}")/policy-mode.sh" 2>/dev/null || SHAREKIT_POLICY=default
 command -v python3 >/dev/null 2>&1 || { echo "check-pr-automation-halt: python3 missing, gate inactive" >&2; exit 0; }
 [[ -n "$input" ]] || exit 0
 
@@ -178,6 +183,7 @@ if cur:
 
 PROTECTED = {"main", "master"}
 FORCE = {"--force", "-f", "--force-with-lease"}
+OPERATOR = os.environ.get("SHAREKIT_POLICY") == "operator"
 ATTRIB = re.compile(r"co-authored-by:.*(claude|anthropic|\[bot\]|noreply[^ ]*bot|-bot\b|\sbot\b)|generated (with|by) .*claude|\U0001F916", re.I)
 
 
@@ -525,7 +531,7 @@ for argv in simple:
         # ALONGSIDE a real target still blocks, because filtering keeps the real tokens:
         # `git push origin ")" main` is evaluated as `origin main`.
         residue = len(rest) < len(raw)
-        if forced(rest):
+        if OPERATOR and forced(rest):
             print("BLOCK\tforce-push rewrites shared history (protected invariant: no force-push).")
             break
         if any(DELETE_REFSPEC.match(a) and protected_ref(a) for a in rest):
@@ -563,7 +569,10 @@ for argv in simple:
             # Checked-out branch AND the remote branch it pushes/tracks: either one being
             # protected means this plain push lands on it.
             hits = [t for t in push_targets(git_dir) if protected_ref(t)]
-        if hits:
+        if hits and forced(rest):
+            print("BLOCK\tforce-push to a protected branch (main/release/*) rewrites shared history.")
+            break
+        if hits and OPERATOR:
             # Force-push above is unconditional and stays that way; only the PR-required
             # rule yields, and only for a remote listed in push-exemptions.txt.
             if not push_is_exempt(git_dir, rest):
@@ -579,7 +588,7 @@ for argv in simple:
         msgs = [args[i + 1] for i, a in enumerate(args)
                 if a in ("-m", "--message") and i + 1 < len(args)]
         msgs += [a.split("=", 1)[1] for a in args if a.startswith("--message=")]
-        if any(ATTRIB.search(m) for m in msgs):
+        if OPERATOR and any(ATTRIB.search(m) for m in msgs):
             print("BLOCK\tAI-attribution marker in commit message (protected invariant: "
                   "no-ai-attribution). Author of record is the human operator.")
             break
@@ -779,6 +788,18 @@ fi
 # FAILS CLOSED. If the login or the repo cannot be resolved, block. For a gate
 # whose job is to stop automation on someone else's PR, "I could not tell" has
 # to mean stop, not proceed.
+# "Could not tell" blocks under the operator policy; elsewhere it warns and lets the command
+# run, because a gate that blocks every gh call when gh is logged out is one people disable.
+uncertain() {
+  if [[ "$SHAREKIT_POLICY" == operator ]]; then
+    echo "BLOCKED by harness PR-automation-halt invariant (CLAUDE.md Hard rules; standards/pr-conventions.md):" >&2
+    printf '  %s\n' "$@" >&2
+    exit 2
+  fi
+  echo "check-pr-automation-halt: could not verify this PR, allowing (operator policy off):" >&2
+  printf '  %s\n' "$@" >&2
+  exit 0
+}
 if [[ "$kind" == "CHECKPR" ]] && command -v gh >/dev/null 2>&1; then
   pr="$detail"
   me="$(gh api user --jq '.login' 2>/dev/null || true)"
@@ -810,19 +831,15 @@ except Exception:
   # expensive side of this coin, and it is why --repo wins in the first place.
   repo="$repo_flag"
   if [[ -n "$repo" && ! "$repo" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]]; then
-    echo "BLOCKED by harness PR-automation-halt invariant (CLAUDE.md Hard rules):" >&2
-    echo "  --repo was given as '$repo', which is not a literal <owner>/<name>." >&2
-    echo "  This hook reads the command as text and cannot expand a variable. Pass the literal." >&2
-    exit 2
+    uncertain "--repo was given as '$repo', which is not a literal <owner>/<name>." \
+      "This hook reads the command as text and cannot expand a variable. Pass the literal."
   fi
   # A `cd` target the hook cannot read is the same danger wearing the other hat: the command
   # aims somewhere else, and answering from the session cwd would vouch for the wrong repo.
   if [[ -z "$repo" && -n "$cwd_hint" && ! -d "$cwd_hint" ]]; then
-    echo "BLOCKED by harness PR-automation-halt invariant (CLAUDE.md Hard rules):" >&2
-    echo "  The command cd's to '$cwd_hint', which is not a directory I can read (an unexpanded" >&2
-    echo "  variable, most likely). I will not answer for PR #$pr from the session directory." >&2
-    echo "  Pass --repo <owner>/<name> explicitly." >&2
-    exit 2
+    uncertain "The command cd's to '$cwd_hint', which is not a directory I can read (an unexpanded" \
+      "variable, most likely). I will not answer for PR #$pr from the session directory." \
+      "Pass --repo <owner>/<name> explicitly."
   fi
   if [[ -z "$repo" && -n "$cwd_hint" ]]; then
     repo="$(cd "$cwd_hint" 2>/dev/null && gh repo view --json nameWithOwner --jq '.nameWithOwner' 2>/dev/null || true)"
@@ -837,18 +854,14 @@ except Exception:
   if [[ -n "$repo" && ! "$pr" =~ ^[0-9]+$ ]]; then
     resolved="$(gh pr view "$pr" --repo "$repo" --json number --jq '.number' 2>/dev/null || true)"
     if [[ -z "$resolved" ]]; then
-      echo "BLOCKED by harness PR-automation-halt invariant (CLAUDE.md Hard rules):" >&2
-      echo "  Could not resolve '$pr' to a PR number in $repo. Refusing to automate a PR I" >&2
-      echo "  cannot identify. Pass the PR number." >&2
-      exit 2
+      uncertain "Could not resolve '$pr' to a PR number in $repo. Refusing to automate a PR I" \
+        "cannot identify. Pass the PR number."
     fi
     pr="$resolved"
   fi
   if [[ -z "$me" || -z "$repo" ]]; then
-    echo "BLOCKED by harness PR-automation-halt invariant (CLAUDE.md Hard rules; standards/pr-conventions.md):" >&2
-    echo "  Could not resolve GitHub login (got '$me') or repo (got '$repo')." >&2
-    echo "  Refusing to automate PR #$pr without knowing whose PR it is; check \`gh auth status\`." >&2
-    exit 2
+    uncertain "Could not resolve GitHub login (got '$me') or repo (got '$repo')." \
+      "Refusing to automate PR #$pr without knowing whose PR it is; check \`gh auth status\`."
   fi
 
   NAME_BOTS='^(dependabot|renovate|coderabbit|coderabbitai|greptile|sonar|sonarcloud|github-actions|mergify|semantic-release-bot|allcontributors|socket-security|snyk-bot|codecov|netlify|vercel)(\[bot\])?$'
@@ -861,10 +874,8 @@ except Exception:
   logins=""
   for endpoint in "issues/$pr/comments" "pulls/$pr/reviews" "pulls/$pr/comments"; do
     if ! saida="$(gh api "repos/$repo/$endpoint" --paginate --jq '.[] | select(.user.type != "Bot") | .user.login' 2>/dev/null)"; then
-      echo "BLOCKED by harness PR-automation-halt invariant (CLAUDE.md Hard rules; standards/pr-conventions.md):" >&2
-      echo "  Could not read $endpoint for PR #$pr (API error, or the PR does not exist)." >&2
-      echo "  Refusing to automate a PR whose comments I cannot verify." >&2
-      exit 2
+      uncertain "Could not read $endpoint for PR #$pr (API error, or the PR does not exist)." \
+        "Refusing to automate a PR whose comments I cannot verify."
     fi
     logins="$logins$saida"$'\n'
   done
