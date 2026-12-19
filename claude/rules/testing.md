@@ -9,4 +9,4 @@ paths:
 
 # Ao mexer em testes
 
-@~/.claude/standards/testing.md
+Padrão completo: `~/.claude/standards/testing.md`. Leia antes de editar.
