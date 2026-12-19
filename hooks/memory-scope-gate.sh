@@ -33,7 +33,7 @@
 # Exit 0 = allow, exit 2 = block (hook convention: deny the tool call).
 
 set -euo pipefail
-command -v jq >/dev/null 2>&1 || exit 0  # jq absent (stock macOS <= 14): gate inactive, fail open
+command -v jq >/dev/null 2>&1 || { echo "memory-scope-gate: jq missing, gate inactive" >&2; exit 0; }  # stock macOS <= 14: fail open, but say so
 
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 POLICY="$ROOT/.harness/memory-scopes.json"
