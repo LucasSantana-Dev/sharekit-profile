@@ -25,7 +25,20 @@
         "harness"
       ],
       "category": "productivity",
-      "strict": false
+      "strict": false,
+      "userConfig": {
+        "operator_policy": {
+          "type": "string",
+          "title": "Operator policy",
+          "description": "auto: on only where this profile's CLAUDE.md is installed. on: also enforce the author's personal rules (no AI co-author trailers, PR-only pushes to main, fail-closed PR checks, env-dump block, stuck-loop and session guards, caveman/ponytail reminders). off: universal guards only.",
+          "options": [
+            "auto",
+            "on",
+            "off"
+          ],
+          "default": "auto"
+        }
+      }
     },
     {
       "name": "core-skills",

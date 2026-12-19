@@ -9,6 +9,8 @@
 set -euo pipefail
 
 command -v jq >/dev/null 2>&1 || exit 0   # no jq -> degrade silently, never block the prompt
+. "$(dirname "${BASH_SOURCE[0]}")/policy-mode.sh" 2>/dev/null || SHAREKIT_POLICY=default
+[ "$SHAREKIT_POLICY" = operator ] || exit 0   # operator-policy hook (policy-mode.sh)
 
 INPUT=$(cat)
 PROMPT=$(printf '%s' "$INPUT" | jq -r '.prompt // empty' 2>/dev/null || true)

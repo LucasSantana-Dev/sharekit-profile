@@ -17,7 +17,7 @@ rm -rf "$pkg/skills/.archive"
 python3 - "$root/.claude-plugin/marketplace.json" "$pkg/.claude-plugin/plugin.json" <<'PY'
 import json, sys
 entry = next(p for p in json.load(open(sys.argv[1]))["plugins"] if p["name"] == "sharekit")
-keys = ("name", "description", "version", "author", "license", "keywords")
+keys = ("name", "description", "version", "author", "license", "keywords", "userConfig")
 json.dump({k: entry[k] for k in keys if k in entry}, open(sys.argv[2], "w"), indent=2)
 PY
 
