@@ -15,6 +15,12 @@ set -euo pipefail
 command -v jq >/dev/null 2>&1 || exit 0   # no jq -> degrade silently, never block the prompt
 . "$(dirname "${BASH_SOURCE[0]}")/policy-mode.sh" 2>/dev/null || SHAREKIT_POLICY=default
 [ "$SHAREKIT_POLICY" = operator ] || exit 0   # operator-policy hook (policy-mode.sh)
+# Plugin copy steps aside when the user-level install already registers this hook, so the
+# reminder is not injected twice per prompt (plugin and ~/.claude/settings.json both on).
+if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -f "${HOME:-}/.claude/hooks/mode-reminder.sh" ] \
+  && grep -qs 'hooks/mode-reminder.sh' "${HOME:-}/.claude/settings.json"; then
+  exit 0
+fi
 
 INPUT=$(cat)
 PROMPT=$(printf '%s' "$INPUT" | jq -r '.prompt // empty' 2>/dev/null || true)

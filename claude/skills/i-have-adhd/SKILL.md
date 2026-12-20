@@ -17,7 +17,7 @@ The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can
 
 These rules apply to every response for the rest of the session, not only this one. They do not expire after a few turns and they do not lapse when the topic changes. If you are unsure whether they still apply, they do.
 
-Invoking `/i-have-adhd` turns them on for the session. Under the operator policy the `mode-reminder.sh` hook keeps them on by default in every session. They shape chat replies only, never code, commits, PRs, files or subagent briefs.
+Invoking `/i-have-adhd` turns them on for the session. Under the operator policy they are on by default: `adhd-session-start.sh` loads these rules at session start (and after /clear or compaction) and `mode-reminder.sh` anchors them on every prompt. They shape chat replies only, never code, commits, PRs, files or subagent briefs.
 
 Turn them off only when the reader says "stop adhd mode" (the message must start with it, so a quoted phrase does not count) or "normal mode" (anywhere in the message). Confirm in one line, then return to your default style. The reader turns them back on with `/i-have-adhd` or "adhd mode on", also at the start of the message.
 
