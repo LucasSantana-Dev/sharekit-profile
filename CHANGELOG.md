@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.16.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.15.0...v0.16.0) (2026-12-20)
+
+
+### Features
+
+* **gemini:** add portable Antigravity rules, hook adapter, and hooks.json ([#268](https://github.com/LucasSantana-Dev/sharekit-profile/issues/268)) ([f2e9f7a](https://github.com/LucasSantana-Dev/sharekit-profile/commit/f2e9f7a5b830b5da6c744c4c68ad8e104cd2633a))
+* **hooks:** make the author's personal rules an opt-in operator policy ([#272](https://github.com/LucasSantana-Dev/sharekit-profile/issues/272)) ([463e93e](https://github.com/LucasSantana-Dev/sharekit-profile/commit/463e93ecbd5136cd09a39896c298b0878a6d1b67))
+* **repaint:** fold the design-system token pipeline and Stitch flow into repaint ([#266](https://github.com/LucasSantana-Dev/sharekit-profile/issues/266)) ([a548572](https://github.com/LucasSantana-Dev/sharekit-profile/commit/a54857222884d1ca839b5d1af311f951d418eb1d))
+* **skills:** publish i-have-adhd and virar-sessao in the public plugin ([#276](https://github.com/LucasSantana-Dev/sharekit-profile/issues/276)) ([b0599bd](https://github.com/LucasSantana-Dev/sharekit-profile/commit/b0599bdb6823a125db11486a997835c9e857a4ff))
+
+
+### Bug Fixes
+
+* **hooks:** stop the secret and PR gates failing open on Windows ([#273](https://github.com/LucasSantana-Dev/sharekit-profile/issues/273)) ([5c1a251](https://github.com/LucasSantana-Dev/sharekit-profile/commit/5c1a251ba0439378f786331831dc2506cf58d492))
+* **marketplace:** keep plugin versions on the release channel ([#271](https://github.com/LucasSantana-Dev/sharekit-profile/issues/271)) ([38e69bf](https://github.com/LucasSantana-Dev/sharekit-profile/commit/38e69bf2662ab5779f92e083250a1a62f2d1cf8f))
+* **skills:** make plugin skills work without unshipped dependencies ([#274](https://github.com/LucasSantana-Dev/sharekit-profile/issues/274)) ([4fa5e65](https://github.com/LucasSantana-Dev/sharekit-profile/commit/4fa5e65bfb68dce2d6777babb367f771c0f765ee))
+
+
+### Performance Improvements
+
+* **harness:** point path rules at standards instead of [@import](https://github.com/import) ([#270](https://github.com/LucasSantana-Dev/sharekit-profile/issues/270)) ([1a20521](https://github.com/LucasSantana-Dev/sharekit-profile/commit/1a20521a9cb2c2168b18cc52665a7d4118eab19d))
+
+
+### Reverts
+
+* restore the @~/.claude/standards/&lt;name&gt;.md line in each file. ([1a20521](https://github.com/LucasSantana-Dev/sharekit-profile/commit/1a20521a9cb2c2168b18cc52665a7d4118eab19d))
+
 ## [0.15.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.14.1...v0.15.0) (2026-12-14)
 
 
