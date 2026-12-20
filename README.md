@@ -361,13 +361,13 @@ See `~/.claude/agents/` for full definitions.
 
 ---
 
-## Skills: 65 published
+## Skills: 67 published
 
 Skills are autonomous entry points. See `~/.claude/SKILLS.md` for the complete reference, [`docs/skill-catalog-efficiency.md`](docs/skill-catalog-efficiency.md) for the competitive analysis + reduction plan (103 → 50 via skill-family merges, stack-specific removal, and project-specific removal), and [`docs/harness-research-synthesis.md`](docs/harness-research-synthesis.md) for the 52-repo deep-research survey that informs P8.
 
 **Curated catalog**: the profile publishes only what is listed in `curated-skills.txt`, `curated-agents.txt`, `curated-hooks.txt` and `curated-standards.txt` (the curation allowlist). Skills were consolidated over several waves (103 down to a focused set), zero-use wrappers were archived, and new skills are added by listing them. See [`docs/composites.md`](docs/composites.md) for archived skill replacements and [`docs/operations.md`](docs/operations.md) for how publishing works.
 
-**Session and Context** (7): caveman, context-pack, handoff, resume, retomar, session-bootstrap, sync-memories
+**Session and Context** (9): caveman, context-pack, handoff, i-have-adhd, resume, retomar, session-bootstrap, sync-memories, virar-sessao
 
 **Planning and Execution** (14): backlog, break-loop, dispatch, efficiency-advisor, feature-from-zero, loop-engineer, next-priority, orchestrate, parallel-work-coordinator, plan, resolve-before-asking, spec-driven-develop, three-man-team, xp
 
@@ -580,4 +580,4 @@ The profile ships a **Ledger** system: one vault for all projects (memory + grap
 ---
 
 **Last updated:** 2026-12-14  
-**Harness version:** Agent-OS (v8+), 65 published skills, 33 agents, 40 hooks, 41 standards, MCP policy default-deny, skill-validate errors=0
+**Harness version:** Agent-OS (v8+), 67 published skills, 33 agents, 40 hooks, 41 standards, MCP policy default-deny, skill-validate errors=0

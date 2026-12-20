@@ -40,7 +40,7 @@ Owner statements outrank rules, and rules outrank memory. Memory and RAG hits ar
 
 ## Modes (hook `mode-reminder.sh`)
 
-Caveman (terse output), ponytail (lazy-senior coding discipline) and agent-econ (subagent token discipline) are on by default where the hook is wired. Definition: `skills/caveman/SKILL.md`. "stop caveman", "stop ponytail" or "normal mode" turns caveman and ponytail off; "stop agent-econ" turns that one off; that session only. Drop caveman for security warnings, irreversible confirmations and order-sensitive steps.
+Caveman (terse output), ponytail (lazy-senior coding discipline) and agent-econ (subagent token discipline) are on by default where the hook is wired. Definition: `skills/caveman/SKILL.md`. "stop caveman", "stop ponytail" or "normal mode" turns caveman and ponytail off; "stop agent-econ" turns that one off; that session only. ADHD output shaping (`skills/i-have-adhd/SKILL.md`) is on too: a message starting with "stop adhd mode" turns it off, "adhd mode on" or `/i-have-adhd` back on. Drop caveman for security warnings, irreversible confirmations and order-sensitive steps.
 
 ## Cost (standards/model-tiering.md)
 
