@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.16.0...v0.17.0) (2026-12-20)
+
+
+### Features
+
+* **hooks:** load the full ADHD rules at session start ([#277](https://github.com/LucasSantana-Dev/sharekit-profile/issues/277)) ([ecf6aa9](https://github.com/LucasSantana-Dev/sharekit-profile/commit/ecf6aa9c620c9ce719c94f8220c2b84ddc07b652))
+
 ## [0.16.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.15.0...v0.16.0) (2026-12-20)
 
 
