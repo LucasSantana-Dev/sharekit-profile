@@ -13,6 +13,7 @@ The plugin wires the hooks below from `hooks.json`. `npx @lucassantana/sharekit 
 
 | Event | Matcher | Script | On failure |
 |---|---|---|---|
+| SessionStart | startup\|clear\|compact | `adhd-session-start.sh` | allow |
 | UserPromptSubmit | * | `mode-reminder.sh` | allow |
 | UserPromptSubmit | * | `session-length-guard.sh` | allow |
 | PreToolUse | Read\|Grep\|Bash | `block-secret-reads.sh` | block |
@@ -51,7 +52,8 @@ To list what is really wired, read `~/.claude/settings.json`, not this file. Any
 | PreToolUse | Agent, Task | `check-analysis-agent-type.sh` | Analysis agents must use write-incapable types |
 | PostToolUse | Write, Edit, MultiEdit | `skill-quality-gate.sh` | Skill quality gate on edits (calls `gate.sh`) |
 | PostToolUse | * (async) | `tool-logger.sh` | Trajectory log, skill invocation log, rtk-miss log (one process) |
-| UserPromptSubmit | * | `mode-reminder.sh` | Caveman, ponytail, agent-econ anchor (ADR-0050) |
+| SessionStart | startup, clear, compact | `adhd-session-start.sh` | Load the full i-have-adhd rules (ADHD on by default) |
+| UserPromptSubmit | * | `mode-reminder.sh` | Caveman, ponytail, agent-econ, ADHD anchor (ADR-0050) |
 | UserPromptSubmit | * | `model-tier-router.sh` | Suggest a cheaper model for routine prompts |
 | UserPromptSubmit | * | `session-length-guard.sh` | Warn on long sessions |
 | UserPromptSubmit | * | `composite-router.sh` | Match prompts to composite skills |

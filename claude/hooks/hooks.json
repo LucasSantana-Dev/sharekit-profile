@@ -93,6 +93,18 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/adhd-session-start.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }

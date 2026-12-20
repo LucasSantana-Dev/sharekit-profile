@@ -1,6 +1,7 @@
 # Curated portable hooks for the sharekit public profile (ADR-0062).
 # What the profile publishes. Add a line to publish a hook; remove to unpublish.
 .rtk-hook.sha256
+adhd-session-start.sh
 auto-context-pack.sh
 bash-prefilter.sh
 block-secret-reads.sh
