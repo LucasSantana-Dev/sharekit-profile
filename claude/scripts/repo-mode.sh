@@ -30,9 +30,9 @@ if [ -f "$LOCAL" ]; then
     close $w;
     $SIG{ALRM} = sub { kill "KILL", -$p; exit 124 };
     alarm 3;
-    read($r, my $out, 64);
-    close $r;
-    waitpid $p, 0; my $rc = $?; kill "KILL", -$p;
+    waitpid $p, 0; my $rc = $?;
+    kill "KILL", -$p;  # stragglers in the group would hold the pipe open
+    sysread($r, my $out, 64);  # what is already there, without waiting for EOF
     exit 1 if $rc || ($out // "") !~ /\A(solo|cooperative)\n?\z/;
     print $1
   ' bash "$LOCAL" "$DIR" </dev/null 2>/dev/null) && { echo "$M"; exit 0; }
