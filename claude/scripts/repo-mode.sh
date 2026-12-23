@@ -32,7 +32,9 @@ if [ -f "$LOCAL" ]; then
     alarm 3;
     waitpid $p, 0; my $rc = $?;
     kill "KILL", -$p;  # stragglers in the group would hold the pipe open
-    sysread($r, my $out, 64);  # what is already there, without waiting for EOF
+    my ($in, $out) = ("", "");  # only what is already there: no waiting for EOF
+    vec($in, fileno($r), 1) = 1;
+    sysread($r, $out, 64) if select($in, undef, undef, 0);
     exit 1 if $rc || ($out // "") !~ /\A(solo|cooperative)\n?\z/;
     print $1
   ' bash "$LOCAL" "$DIR" </dev/null 2>/dev/null) && { echo "$M"; exit 0; }

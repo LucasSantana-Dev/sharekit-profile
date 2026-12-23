@@ -130,11 +130,11 @@ EOF
   [ "$out" = "cooperative" ]
 }
 
-@test "repo-mode: a silent child that leaves the process group cannot stall the answer" {
-  echo 'perl -e "setpgrp; sleep 10" 3>&- & sleep 1' > "$REPO_MODE_LOCAL"
+@test "repo-mode: a child that leaves the process group neither stalls nor answers late" {
+  echo 'perl -e "setpgrp; sleep 2; print qq(cooperative\n)" 3>&- & sleep 1' > "$REPO_MODE_LOCAL"
   SECONDS=0
   out=$(bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/repo")
-  [ "$SECONDS" -lt 7 ]
+  [ "$SECONDS" -lt 3 ]
   [ "$out" = "solo" ]
 }
 
