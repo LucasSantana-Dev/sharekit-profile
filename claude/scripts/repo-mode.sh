@@ -19,8 +19,9 @@ set -u
 DIR="${1:-$PWD}"
 # Runs on every prompt, so the local file is bounded. perl, not timeout(1): stock
 # macOS has none. The whole process group is killed, or a grandchild would keep
-# the stdout pipe open and block this script.
-LOCAL="${REPO_MODE_LOCAL:-$HOME/.claude/repo-mode.local.sh}"
+# the stdout pipe open and block this script. The local file must not start
+# detached (setsid) processes: they escape the group and are waited for.
+LOCAL="${REPO_MODE_LOCAL:-${HOME:-}/.claude/repo-mode.local.sh}"
 if [ -f "$LOCAL" ]; then
   M=$(perl -e '
     $p = fork // exit 1;

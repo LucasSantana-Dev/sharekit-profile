@@ -116,6 +116,12 @@ EOF
   [ "$out" = "cooperative" ]
 }
 
+@test "repo-mode: unset HOME still answers" {
+  mkdir -p "$TEST_TMP/plain"
+  out=$(env -u HOME -u REPO_MODE_LOCAL bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/plain")
+  [ "$out" = "solo" ]
+}
+
 @test "bootstrap-team: --with-review installs the ai-review workflow" {
   run bash "$REPO_ROOT/scripts/bootstrap-team.sh" --target "$TEST_TMP/repo" --with-review
   [ "$status" -eq 0 ]
