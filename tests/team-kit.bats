@@ -122,6 +122,20 @@ EOF
   [ "$out" = "solo" ]
 }
 
+@test "repo-mode: a child that leaves the process group cannot stall the answer" {
+  echo 'perl -e "setpgrp; sleep 10" 3>&- & echo cooperative' > "$REPO_MODE_LOCAL"
+  SECONDS=0
+  out=$(bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/repo")
+  [ "$SECONDS" -lt 7 ]
+  [ "$out" = "solo" ]
+}
+
+@test "repo-mode: a local answer with extra newlines is ignored" {
+  printf '%s\n' 'printf "cooperative\n\n"' > "$REPO_MODE_LOCAL"
+  out=$(bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/repo")
+  [ "$out" = "solo" ]
+}
+
 @test "bootstrap-team: --with-review installs the ai-review workflow" {
   run bash "$REPO_ROOT/scripts/bootstrap-team.sh" --target "$TEST_TMP/repo" --with-review
   [ "$status" -eq 0 ]

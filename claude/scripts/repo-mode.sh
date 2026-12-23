@@ -18,18 +18,24 @@ set -u
 
 DIR="${1:-$PWD}"
 # Runs on every prompt, so the local file is bounded. perl, not timeout(1): stock
-# macOS has none. The whole process group is killed, or a grandchild would keep
-# the stdout pipe open and block this script. The local file must not start
-# detached (setsid) processes: they escape the group and are waited for.
-LOCAL="${REPO_MODE_LOCAL:-${HOME:-}/.claude/repo-mode.local.sh}"
+# macOS has none. perl reads the answer itself, so a process that leaves the
+# group cannot hold this script past the alarm, and it checks the raw bytes,
+# which $() would trim.
+LOCAL="${REPO_MODE_LOCAL:-${HOME:+$HOME/.claude/repo-mode.local.sh}}"
 if [ -f "$LOCAL" ]; then
   M=$(perl -e '
-    $p = fork // exit 1;
-    if (!$p) { setpgrp; exec @ARGV; exit 127 }
+    pipe(my $r, my $w) or exit 1;
+    my $p = fork // exit 1;
+    if (!$p) { setpgrp; open(STDOUT, ">&", $w) or exit 127; exec @ARGV; exit 127 }
+    close $w;
     $SIG{ALRM} = sub { kill "KILL", -$p; exit 124 };
-    alarm 3; waitpid $p, 0; $rc = $?; kill "KILL", -$p; exit($rc ? 1 : 0)
-  ' bash "$LOCAL" "$DIR" </dev/null 2>/dev/null) &&
-    case "$M" in solo|cooperative) echo "$M"; exit 0;; esac
+    alarm 3;
+    read($r, my $out, 64);
+    close $r;
+    waitpid $p, 0; my $rc = $?; kill "KILL", -$p;
+    exit 1 if $rc || ($out // "") !~ /\A(solo|cooperative)\n?\z/;
+    print $1
+  ' bash "$LOCAL" "$DIR" </dev/null 2>/dev/null) && { echo "$M"; exit 0; }
 fi
 
 TOP=$(git -C "$DIR" rev-parse --show-toplevel 2>/dev/null) || { echo "solo"; exit 0; }
