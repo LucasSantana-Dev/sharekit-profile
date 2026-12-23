@@ -45,6 +45,8 @@ aspirational rules labeled; docs and standards agree; escalations rare and batch
 
 `~/.claude/scripts/repo-mode.sh <dir>` prints `solo` or `cooperative`:
 
+0. **Machine-local override** (optional, never in the public repo):
+   `~/.claude/repo-mode.local.sh <dir>` printing exactly `solo` or `cooperative`.
 1. **Explicit marker wins:** `<repo-root>/.agents/mode` containing `cooperative` or
    `solo` (one word, first line). In team repos, gitignore it (personal flag).
 2. **Committer diversity (outranks org ownership):** >=2 non-operator, non-bot

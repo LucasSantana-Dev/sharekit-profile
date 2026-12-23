@@ -6,6 +6,9 @@
 # no convention imposition, tightened autonomy. See standards/cooperative-mode.md.
 #
 # Resolution order:
+#   0. Optional machine-local override, ~/.claude/repo-mode.local.sh (path set by
+#      REPO_MODE_LOCAL), run with $DIR as $1. Its answer counts only when it exits 0
+#      within 3s and prints exactly "solo" or "cooperative"; else continue below.
 #   1. Explicit marker: <repo-root>/.agents/mode containing "cooperative" or "solo"
 #      (gitignore it in team repos; it is a personal posture flag, not team config).
 #   2. Remote-owner heuristic: owner in the personal allowlist => solo.
@@ -14,6 +17,20 @@
 set -u
 
 DIR="${1:-$PWD}"
+# Runs on every prompt, so the local file is bounded. perl, not timeout(1): stock
+# macOS has none. The whole process group is killed, or a grandchild would keep
+# the stdout pipe open and block this script.
+LOCAL="${REPO_MODE_LOCAL:-$HOME/.claude/repo-mode.local.sh}"
+if [ -f "$LOCAL" ]; then
+  M=$(perl -e '
+    $p = fork // exit 1;
+    if (!$p) { setpgrp; exec @ARGV; exit 127 }
+    $SIG{ALRM} = sub { kill "KILL", -$p; exit 124 };
+    alarm 3; waitpid $p, 0; $rc = $?; kill "KILL", -$p; exit($rc ? 1 : 0)
+  ' bash "$LOCAL" "$DIR" </dev/null 2>/dev/null) &&
+    case "$M" in solo|cooperative) echo "$M"; exit 0;; esac
+fi
+
 TOP=$(git -C "$DIR" rev-parse --show-toplevel 2>/dev/null) || { echo "solo"; exit 0; }
 
 MARKER="$TOP/.agents/mode"
