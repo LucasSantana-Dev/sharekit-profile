@@ -1314,7 +1314,7 @@ const TRANSLATIONS = {
   "three-man-team": "Despacha Architect (Opus), Builder e Reviewer (Sonnet) em paralelo para tarefas complexas multi-fase.",
   "uncomment": "Remove comentários do código com o uncomment, uma CLI tree-sitter que tira só nós de comentário de verdade em 300+ linguagens e mantém TODO/FIXME, comentários de doc e diretivas de lint por padrão.",
   "verify-before-done": "Gate pré-ship: matriz completa (lint, build, testes, cobertura, sonar, CI, sentry) ou modo rápido (checks mais estreitos, PASS/FAIL/PARTIAL).",
-  "virar-sessao": "Vira a página da sessão: salva memória, escreve um handoff nomeado, atualiza plugins e retoma numa sessão ou thread limpa que segue o handoff sozinha.",
+  "virar-sessao": "Vira a página da sessão: salva memória, escreve um handoff nomeado, atualiza plugins, limpa esta mesma sessão e retoma o handoff nela.",
   "xp": "Extreme Programming para par humano-IA: ciclos pequenos, testes, papéis claros e refactor contínuo.",
 };
 
@@ -1384,7 +1384,7 @@ const SKILLS = [
   { name: 'three-man-team', cat: 'planning', composite: true, desc: 'Parallel Architect (Opus), Builder, Reviewer (Sonnet) dispatch for complex multi-phase tasks. Use for 3+ phase features, CRITICAL work, or PRs over 5 files.' },
   { name: 'uncomment', cat: 'quality', composite: false, desc: 'Strip comments from source code with uncomment, a tree-sitter CLI that removes only real comment nodes across 300+ languages and keeps TODO/FIXME, doc comments and lint directives by default.' },
   { name: 'verify-before-done', cat: 'quality', composite: false, desc: 'Pre-ship gate: full matrix (lint, build, tests, coverage, sonar, CI, sentry) or quick mode (narrowest checks, PASS/FAIL/PARTIAL). Use for "is this ready?", verify, run checks, validate this.' },
-  { name: 'virar-sessao', cat: 'session', composite: true, desc: 'Turn the page on a session: save memory, write one named handoff, update plugins, then resume in a fresh session or thread that follows the handoff by itself.' },
+  { name: 'virar-sessao', cat: 'session', composite: true, desc: 'Turn the page on a session: save memory, write one named handoff, update plugins, then clear this same session and resume the handoff in it.' },
   { name: 'xp', cat: 'planning', composite: false, desc: 'Extreme Programming for AI-human pair development. Use when: pair programming with your AI, building incrementally with tests, working with clear role division, or the user mentions XP/YAGNI/simple design/continuous refactoring.' },
 ];
 
@@ -1434,7 +1434,7 @@ const HOOKS = [
     title: 'Per-prompt chain',
     subtitle: 'Fires on every message. Advisory only: hooks can suggest, never switch the model.',
     steps: [
-      '[default] session-length-guard.sh: warn when a long or idle session got expensive to keep (every request re-reads the context; after the 1h cache TTL it is re-written)',
+      '[default] session-length-guard.sh: when a long or idle session got expensive to keep, order /virar-sessao and answer the message after the clear; never stops the prompt (every request re-reads the context; after the 1h cache TTL it is re-written)',
       '[default] mode-reminder.sh: one short anchor that keeps caveman, ponytail and agent-econ modes on (off per session with "stop caveman", "stop ponytail", "stop agent-econ" or "normal mode")',
       '[opt-in] model-tier-router.sh: suggest Sonnet for routine prompts and Fable for depth',
       '[opt-in] composite-router.sh: emit "Composite match: /&lt;name&gt;" when intent fits a composite',

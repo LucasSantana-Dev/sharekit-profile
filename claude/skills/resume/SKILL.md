@@ -36,6 +36,7 @@ Never read only `latest.md` (legacy). A project has several open handoffs (`*.md
 6. `handoffs list` says "sem handoff aberto": try `"$(handoffs dir)/latest.md"` (the tool resolves the project to the main repo, not a worktree basename). Print its age and label it "stale (>7d)" past the 7-day window. Then the global `~/.claude/handoffs/latest.md`, surfaced only if the project named inside matches cwd.
 7. Read `latest.md` directly only if the `handoffs` tool is missing.
 8. Never claim "no handoff" or "no context" while `handoffs list` shows entries.
+9. Pending message: a `## Mensagem pendente do dono` section means the owner is waiting for that answer. Act on it only when the handoff came as an explicit argument (`/retomar <stem>`, a number the owner picked); if you picked the handoff yourself, say in one line that a message waits there and leave the section alone, because its own session may still resume it. With the argument: rename the heading in the file to `## Mensagem do dono (atendida na retomada)` first, so a later resume does not repeat it, then answer it or do what it asks in this same turn and cut the report below to one line. An outward or irreversible action it asks for still needs the owner's yes here.
 
 ## Mode: --brief
 

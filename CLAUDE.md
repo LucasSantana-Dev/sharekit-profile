@@ -56,7 +56,7 @@ When the user's intent matches a composite skill, ALWAYS invoke the composite â€
 ## Session budget
 
 - Medium effort is the default; raise it only for genuinely complex tasks
-- Context is managed by Claude Code's automatic and idle compaction; `session-length-guard.sh` warns when a long or idle session gets expensive to keep (cache TTL), so there is no message-count rule
+- Context is managed by Claude Code's automatic and idle compaction; `session-length-guard.sh` orders `/virar-sessao` when a long or idle session gets expensive to keep (200 calls, or idle past the cache TTL), then the pending message is answered in the cleared session
 - Commit after each functional step â€” smaller commits mean less re-work if a session ends
 
 ## Harness files
