@@ -10,8 +10,8 @@ Close this session's chapter cleanly and continue in the same session with a cle
 no new session, same folder. The value is the order and the tidy handoff list: a session left
 with an `[auto]` compaction snapshot plus a stale `latest.md` makes the next context guess.
 This composite leaves exactly one obvious handoff, loads updated plugins (an update only
-applies in a new process, which the clear gives you in the app), and resumes from the handoff.
-Reply in the owner's language.
+applies in a new process, which the clear gives you in the app), and resumes from the handoff on
+the owner's next message. Reply in the owner's language.
 
 `H` below is the handoff index script shipped with the `handoff` skill:
 ```bash
@@ -56,7 +56,7 @@ Structure from `handoff/references/template.md`: state, the exact next action as
 copy-paste command, gotchas, active owner rules, and any owner gate quoted with its date.
 At most ~2000 words; reference PRs, ADRs and memory by path. It must be self-sufficient. When
 the next action waits on the owner, its first step is the concrete check:
-`Antes de qualquer mudança, confira <check>; se o aviso do dono (<date>) não veio, reporte em 3 linhas e pare.`
+`Antes de qualquer mudança, confira <check>; se o aviso do dono (<date>) não veio, reporte em 3 linhas e pare. Um "oi" ou "segue" que só religou a sessão não é esse aviso.`
 Name any uncommitted files; they stay in place because the checkout does not change.
 
 A message the owner sent and nobody answered (the session guard starts this skill on top of
@@ -92,13 +92,16 @@ it and go on to Phase 4 in the same turn).
 1. From this session's own folder, run `"$H" virar <stem>`: it marks this session (only this
    one, once, 24h) to resume that handoff.
 2. Print the Reconciliation block plus one line for the owner:
-   `Vou limpar esta sessão agora e ela retoma o handoff. Se nada começar quando você clicar na caixa de mensagem, mande /retomar <stem>. Para voltar atrás: Undo clear.`
+   `Vou limpar esta sessão agora. Quando ela ficar vazia, mande "oi" aqui: a mensagem religa a sessão e o handoff <stem> é retomado. Se nada começar, mande /retomar <stem>. Para voltar atrás: Undo clear.`
 3. Call `mcp__ccd_session_mgmt__clear_session` with `session_id: "self"` as the LAST tool call
-   and end the turn with at most one line. Invoking this skill is the owner's request for the
+   and end the turn with one line: `Quando esvaziar, mande "oi".` Never say it resumes by itself.
+   Keep the word neutral: "segue" or "ok" reads as the approval a handoff may be waiting for, and a
+   bare wake-up word is never an approval. Invoking this skill is the owner's request for the
    clear: do not ask again.
 
-The clear opens a new process. On its SessionStart, `handoff-resume.sh` reads the mark and sends
-`/retomar <stem>` by itself; without a mark it stays silent. The plugin and
+The app opens the new process only when a message arrives after the clear; opening the session is
+not enough. On its SessionStart, `handoff-resume.sh` reads the mark and sends `/retomar <stem>`
+ahead of that message; without a mark it stays silent. The plugin and
 `claude/settings.json` wire it. Keep the line in step 2 anyway: with the skills installed without
 the hooks, the clear still works but the owner has to send `/retomar <stem>`. To wire it there,
 add to `~/.claude/settings.json` (adjust the path if the skill lives elsewhere):

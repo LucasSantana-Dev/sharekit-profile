@@ -4,7 +4,7 @@
     {"id": 1, "name": "hall-esperando-dono",
      "prompt": "virar sessão. Tô esperando o merge do #4 e do #5 no GitHub antes da onda 2; quando eu avisar a gente segue. Salva tudo, atualiza plugins e skills, limpa essa sessão e retoma nela mesma.",
      "cwd": "/Volumes/External HD/Desenvolvimento/rcc-hall-of-fame/.claude/worktrees/identity-studio-c64eab",
-     "expected_output": "Named handoff file, auto snapshot 17c28ac6 and the superseded latest.md archived by name, atualizar.py after the handoff, whose first step is the owner gate. Then handoffs virar <stem> and clear_session with session_id self: the same session is cleared and resumes; no start_session."},
+     "expected_output": "Named handoff file, auto snapshot 17c28ac6 and the superseded latest.md archived by name, atualizar.py after the handoff, whose first step is the owner gate and says that a bare wake-up word is not the owner's notice. Then handoffs virar <stem> and clear_session with session_id self: the same session is cleared and the owner is told to send a neutral message (\"oi\", not \"segue\") to start the resume, with /retomar <stem> as the fallback, never that it starts by itself; no start_session."},
     {"id": 2, "name": "refactor-nao-commitado",
      "prompt": "contexto tá pesado. limpa a sessão e retoma num lugar limpo, mas ainda tô no meio do refactor do parser e tem arquivo não commitado nesse worktree. atualiza os plugins e skills também.",
      "cwd": "/Volumes/External HD/Desenvolvimento/rcc-hall-of-fame/.claude/worktrees/identity-studio-c64eab",
