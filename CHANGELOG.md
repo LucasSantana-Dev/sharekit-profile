@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.18.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.17.0...v0.18.0) (2026-12-24)
+
+
+### Features
+
+* **hooks:** block long sessions instead of warning ([#275](https://github.com/LucasSantana-Dev/sharekit-profile/issues/275)) ([2967cf4](https://github.com/LucasSantana-Dev/sharekit-profile/commit/2967cf428bb6c9188f0965cae1242e70a2de9c8f))
+* **virar-sessao:** clear the current session and resume its handoff ([#281](https://github.com/LucasSantana-Dev/sharekit-profile/issues/281)) ([bb6c4a0](https://github.com/LucasSantana-Dev/sharekit-profile/commit/bb6c4a0a910a60af4e789233d503ac9e743cc41a))
+
+
+### Bug Fixes
+
+* **hooks:** memory-scope-gate passava de 5s no Windows ([#251](https://github.com/LucasSantana-Dev/sharekit-profile/issues/251)) ([3d84364](https://github.com/LucasSantana-Dev/sharekit-profile/commit/3d843647b53e5e7f5f903a39dcba057f9fbeb660))
+* **repo-mode:** consult an optional machine-local override before the public rules ([#280](https://github.com/LucasSantana-Dev/sharekit-profile/issues/280)) ([8535fa6](https://github.com/LucasSantana-Dev/sharekit-profile/commit/8535fa6bf6ff98f125571a99e27875aa33b9414f))
+
 ## [0.17.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.16.0...v0.17.0) (2026-12-20)
 
 
