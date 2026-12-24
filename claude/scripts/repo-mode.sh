@@ -6,6 +6,9 @@
 # no convention imposition, tightened autonomy. See standards/cooperative-mode.md.
 #
 # Resolution order:
+#   0. Optional machine-local override, ~/.claude/repo-mode.local.sh (path set by
+#      REPO_MODE_LOCAL), run with $DIR as $1. Its answer counts only when it exits 0
+#      within 3s and prints exactly "solo" or "cooperative"; else continue below.
 #   1. Explicit marker: <repo-root>/.agents/mode containing "cooperative" or "solo"
 #      (gitignore it in team repos; it is a personal posture flag, not team config).
 #   2. Remote-owner heuristic: owner in the personal allowlist => solo.
@@ -14,6 +17,29 @@
 set -u
 
 DIR="${1:-$PWD}"
+# Runs on every prompt, so the local file is bounded. perl, not timeout(1): stock
+# macOS has none. perl reads the answer itself, so a process that leaves the
+# group cannot hold this script past the alarm, and it checks the raw bytes,
+# which $() would trim.
+LOCAL="${REPO_MODE_LOCAL:-${HOME:+$HOME/.claude/repo-mode.local.sh}}"
+if [ -f "$LOCAL" ]; then
+  M=$(perl -e '
+    pipe(my $r, my $w) or exit 1;
+    my $p = fork // exit 1;
+    if (!$p) { setpgrp; open(STDOUT, ">&", $w) or exit 127; exec @ARGV; exit 127 }
+    close $w;
+    $SIG{ALRM} = sub { kill "KILL", -$p; exit 124 };
+    alarm 3;
+    waitpid $p, 0; my $rc = $?;
+    kill "KILL", -$p;  # stragglers in the group would hold the pipe open
+    my ($in, $out) = ("", "");  # only what is already there: no waiting for EOF
+    vec($in, fileno($r), 1) = 1;
+    sysread($r, $out, 64) if select($in, undef, undef, 0);
+    exit 1 if $rc || ($out // "") !~ /\A(solo|cooperative)\n?\z/;
+    print $1
+  ' bash "$LOCAL" "$DIR" </dev/null 2>/dev/null) && { echo "$M"; exit 0; }
+fi
+
 TOP=$(git -C "$DIR" rev-parse --show-toplevel 2>/dev/null) || { echo "solo"; exit 0; }
 
 MARKER="$TOP/.agents/mode"

@@ -4,6 +4,8 @@
 setup() {
   export REPO_ROOT="$(cd "${BATS_TEST_DIRNAME}/.." && pwd)"
   export TEST_TMP="$BATS_TEST_TMPDIR/teamkit-$$"
+  # Never let the runner's own local override leak into these tests.
+  export REPO_MODE_LOCAL="$TEST_TMP/no-local.sh"
   mkdir -p "$TEST_TMP/repo"
   cd "$TEST_TMP/repo"
   git init -q
@@ -79,6 +81,67 @@ setup() {
 {"operators": [{"name": "Dev One", "github": "dev-one", "emails": ["dev@corp.com"], "role": "owner"}]}
 EOF
   [ "$(bash "$REPO_ROOT/scripts/repo-mode.sh" "$TEST_TMP/repo")" = "solo" ]
+}
+
+@test "repo-mode: local file answer wins, even before the git check" {
+  plain="$TEST_TMP/plain"
+  mkdir -p "$plain"
+  printf '[ "$1" = "%s" ] && echo cooperative\n' "$plain" > "$TEST_TMP/local.sh"
+  [ "$(REPO_MODE_LOCAL="$TEST_TMP/local.sh" bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$plain")" = "cooperative" ]
+}
+
+@test "repo-mode: failing or garbage local file falls back" {
+  git remote add origin "git@github.com:some-corp/team-repo.git"
+  for body in 'echo solo; exit 1' 'echo solo; echo extra' 'echo "solo "' 'echo nonsense' 'syntax ((' ''; do
+    echo "$body" > "$TEST_TMP/local.sh"
+    out=$(REPO_MODE_LOCAL="$TEST_TMP/local.sh" bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/repo")
+    [ "$out" = "cooperative" ]
+  done
+}
+
+@test "repo-mode: hanging local file is cut off, children included" {
+  git remote add origin "git@github.com:some-corp/team-repo.git"
+  # The child keeps the stdout pipe open: killing only the shell is not enough.
+  printf 'echo solo\nsleep 30\necho late\n' > "$TEST_TMP/local.sh"
+  start=$SECONDS
+  out=$(REPO_MODE_LOCAL="$TEST_TMP/local.sh" bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/repo")
+  [ "$out" = "cooperative" ]
+  [ $((SECONDS - start)) -lt 10 ]
+}
+
+@test "repo-mode: default local file is ~/.claude/repo-mode.local.sh" {
+  mkdir -p "$TEST_TMP/home/.claude"
+  echo 'echo cooperative' > "$TEST_TMP/home/.claude/repo-mode.local.sh"
+  out=$(env -u REPO_MODE_LOCAL HOME="$TEST_TMP/home" bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/repo")
+  [ "$out" = "cooperative" ]
+}
+
+@test "repo-mode: unset HOME still answers" {
+  mkdir -p "$TEST_TMP/plain"
+  out=$(env -u HOME -u REPO_MODE_LOCAL bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/plain")
+  [ "$out" = "solo" ]
+}
+
+@test "repo-mode: a background child does not cost the local answer" {
+  echo 'sleep 6 3>&- & echo cooperative' > "$REPO_MODE_LOCAL"
+  SECONDS=0
+  out=$(bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/repo")
+  [ "$SECONDS" -lt 3 ]
+  [ "$out" = "cooperative" ]
+}
+
+@test "repo-mode: a child that leaves the process group neither stalls nor answers late" {
+  echo 'perl -e "setpgrp; sleep 2; print qq(cooperative\n)" 3>&- & sleep 1' > "$REPO_MODE_LOCAL"
+  SECONDS=0
+  out=$(bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/repo")
+  [ "$SECONDS" -lt 3 ]
+  [ "$out" = "solo" ]
+}
+
+@test "repo-mode: a local answer with extra newlines is ignored" {
+  printf '%s\n' 'printf "cooperative\n\n"' > "$REPO_MODE_LOCAL"
+  out=$(bash "$REPO_ROOT/claude/scripts/repo-mode.sh" "$TEST_TMP/repo")
+  [ "$out" = "solo" ]
 }
 
 @test "bootstrap-team: --with-review installs the ai-review workflow" {
