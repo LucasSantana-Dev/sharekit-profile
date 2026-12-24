@@ -97,12 +97,13 @@ it and go on to Phase 4 in the same turn).
    and end the turn with at most one line. Invoking this skill is the owner's request for the
    clear: do not ask again.
 
-The mark is read by `handoffs hook` on SessionStart, which then sends `/retomar <stem>` by
-itself. This profile does not wire that hook. Without it the clear still works and the owner
-sends `/retomar <stem>`, so keep the line in step 2. To wire it, add to `~/.claude/settings.json`
-(adjust the path if the skill lives elsewhere):
+The clear opens a new process. On its SessionStart, `handoff-resume.sh` reads the mark and sends
+`/retomar <stem>` by itself; without a mark it stays silent. The plugin and
+`claude/settings.json` wire it. Keep the line in step 2 anyway: with the skills installed without
+the hooks, the clear still works but the owner has to send `/retomar <stem>`. To wire it there,
+add to `~/.claude/settings.json` (adjust the path if the skill lives elsewhere):
 ```json
-{"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": "\"$HOME/.claude/skills/handoff/bin/handoffs\" hook"}]}]}}
+{"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": "\"$HOME/.claude/skills/handoff/bin/handoffs\" hook --so-marca"}]}]}}
 ```
 
 **CLI**, or `clear_session` missing, refused or denied: give two lines, `/clear` then

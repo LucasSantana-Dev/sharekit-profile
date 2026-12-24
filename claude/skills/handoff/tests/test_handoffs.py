@@ -125,6 +125,30 @@ class HandoffsTest(unittest.TestCase):
         self.assertEqual(self.hook("startup"), self.plain())
         self.assertTrue(self.marca.exists())
 
+    def test_so_marca_is_silent(self):
+        def quiet_hook():
+            r = self.run_cmd("hook", "--so-marca", source="startup")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return r.stdout
+
+        self.assertEqual(quiet_hook(), "")
+        self.virar()
+        self.assert_resumes(quiet_hook())
+        self.virar()
+        self.age_mark(25)
+        self.assertEqual(quiet_hook(), "")
+        self.assertFalse(self.marca.exists())
+
+    def test_resumes_when_stdio_is_not_utf8(self):
+        self.handoff.write_text("# Fase 1 \u2192 fase 2\n", encoding="utf-8")
+        self.virar()
+        payload = json.dumps({"source": "startup", "cwd": "/home/\u00c1lvaro"}, ensure_ascii=False)
+        r = self.run_cmd("hook", stdin=payload, env={**self.env, "PYTHONIOENCODING": "cp1252"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        saida = json.loads(r.stdout)["hookSpecificOutput"]
+        self.assertEqual(saida["initialUserMessage"], f"/retomar {STEM}")
+        self.assertIn("Fase 1 \u2192 fase 2", saida["additionalContext"])
+
     def test_cancel(self):
         self.virar()
         for esperado in ("marca cancelada\n", "sem marca\n"):

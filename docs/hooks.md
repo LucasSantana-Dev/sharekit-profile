@@ -18,6 +18,7 @@ Runs when you open Claude Code CLI. Prepares the operator environment.
 5. **Detect and reindex drifted files**: if files changed outside the session, update index
 6. **Alert if main branch has drifted**: warn if upstream main has commits not in local
 7. **Alert if memory index oversized**: flag if memory database >N entries (suggest `/memory-prune`)
+8. **Resume after `/virar-sessao`** (`handoff-resume.sh`): if `/virar-sessao` cleared this app session, send `/retomar <stem>` once as the first message of the new process; silent in every other session
 
 ### Purpose
 Ensure the operator starts with fresh context, no stale RAG chunks, up-to-date memories, and awareness of upstream changes.

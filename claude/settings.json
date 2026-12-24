@@ -103,6 +103,15 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/handoff-resume.sh\"",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }

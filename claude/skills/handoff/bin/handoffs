@@ -8,6 +8,7 @@
   handoffs virar trecho    marca a sessao atual do app para retomar o handoff depois de limpa
   handoffs hook            saida curta para o SessionStart (vazia se nada aberto);
                            com marca da sessao, sai JSON que dispara o /retomar (uma vez, 24h)
+  handoffs hook --so-marca  igual, mas calado sem marca valida (o hook que o perfil publica)
   handoffs virar --cancelar  apaga a marca da sessao atual
 
 Aberto = <projeto>/*.md com menos de 7 dias (latest.md entra como legado), mais <projeto>/auto/*.md
@@ -64,7 +65,7 @@ def rotulo(p: Path) -> str:
 
 
 def titulo(p: Path) -> str:
-    for linha in p.read_text(errors="replace").splitlines()[:15]:
+    for linha in p.read_text(encoding="utf-8", errors="replace").splitlines()[:15]:
         if linha.startswith("# "):
             return re.sub(r"\s+", " ", linha[2:]).strip()[:90]
     return p.stem
@@ -98,7 +99,7 @@ def retomada(proj: str) -> str | None:
         m = marca()
         if m is None or not m.is_file() or sys.stdin is None or sys.stdin.isatty():  # sem marca o stdin nao e lido
             return None
-        payload = json.load(sys.stdin)
+        payload = json.load(sys.stdin.buffer)  # bytes: o payload e UTF-8 ate no Windows
         fonte = payload.get("source") if isinstance(payload, dict) else None
         if not isinstance(fonte, str):  # alguem rodou o hook a mao: a marca fica
             return None
@@ -121,6 +122,7 @@ def retomada(proj: str) -> str | None:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # no Windows (cp1252) um titulo derrubaria o hook com a marca ja apagada
     cmd = sys.argv[1] if len(sys.argv) > 1 else "list"
     proj = projeto()
     lista = abertos(proj)
@@ -146,7 +148,7 @@ def main() -> None:
             saida = {"hookEventName": "SessionStart", "additionalContext": "\n".join(linhas),
                      "initialUserMessage": f"/retomar {stem}"}
             print(json.dumps({"hookSpecificOutput": saida}, ensure_ascii=False))
-        elif linhas:
+        elif linhas and "--so-marca" not in sys.argv[2:]:
             print("\n".join(linhas))
     elif cmd == "virar" and sys.argv[2:] == ["--cancelar"]:
         m = marca()

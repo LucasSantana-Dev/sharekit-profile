@@ -14,6 +14,7 @@ The plugin wires the hooks below from `hooks.json`. `npx @lucassantana/sharekit 
 | Event | Matcher | Script | On failure |
 |---|---|---|---|
 | SessionStart | startup\|clear\|compact | `adhd-session-start.sh` | allow |
+| SessionStart | * | `handoff-resume.sh` | allow |
 | UserPromptSubmit | * | `mode-reminder.sh` | allow |
 | UserPromptSubmit | * | `session-length-guard.sh` | allow |
 | PreToolUse | Read\|Grep\|Bash | `block-secret-reads.sh` | block |

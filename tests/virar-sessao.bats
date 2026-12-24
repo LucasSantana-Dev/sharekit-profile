@@ -13,3 +13,33 @@ setup() { REPO_ROOT="$(cd "${BATS_TEST_DIRNAME}/.." && pwd)"; }
   run python3 -I "$REPO_ROOT/claude/skills/handoff/tests/test_handoffs.py"
   [ "$status" -eq 0 ] || { echo "$output"; false; }
 }
+
+@test "handoff-resume: wired without a matcher, resumes once, silent without a mark" {
+  export HOME="$BATS_TEST_TMPDIR/home" CLAUDE_PLUGIN_ROOT="$REPO_ROOT/claude" CLAUDE_CODE_HOST_SESSION_ID=local_abc
+  export GIT_CEILING_DIRECTORIES="$BATS_TEST_TMPDIR"
+  local handoffs="$REPO_ROOT/claude/skills/handoff/bin/handoffs" file cmd
+  mkdir -p "$HOME/.claude/hooks" "$HOME/.claude/skills" "$HOME/.claude/handoffs/proj" "$BATS_TEST_TMPDIR/proj"
+  cp "$REPO_ROOT/claude/hooks/handoff-resume.sh" "$REPO_ROOT/claude/hooks/py-resolve.sh" "$HOME/.claude/hooks/"
+  cp -R "$REPO_ROOT/claude/skills/handoff" "$HOME/.claude/skills/"
+  printf '# Demo\n' > "$HOME/.claude/handoffs/proj/demo.md"
+  cd "$BATS_TEST_TMPDIR/proj"
+  hook() { printf '{"source":"%s"}' "$1" | bash -c "$cmd"; }
+  # A python3 that only leaves a trace: without a mark the hook must exit before starting Python.
+  mkdir -p "$BATS_TEST_TMPDIR/fake"
+  printf '#!/bin/sh\ntouch "%s/python-ran"\n' "$BATS_TEST_TMPDIR" > "$BATS_TEST_TMPDIR/fake/python3"
+  chmod +x "$BATS_TEST_TMPDIR/fake/python3"
+
+  for file in hooks/hooks.json settings.json; do
+    cmd="$(jq -r '.hooks.SessionStart[] | select(has("matcher") | not) | .hooks[].command | select(contains("/handoff-resume.sh"))' "$REPO_ROOT/claude/$file")"
+    [ -n "$cmd" ] || { echo "$file does not wire handoff-resume.sh without a matcher"; false; }
+    [ -z "$(hook startup)" ]    # an open handoff alone is not announced
+    PATH="$BATS_TEST_TMPDIR/fake:$PATH" hook startup
+    [ ! -e "$BATS_TEST_TMPDIR/python-ran" ]
+    "$handoffs" virar demo
+    hook startup | jq -e '.hookSpecificOutput.initialUserMessage == "/retomar demo"'
+    [ -z "$(hook startup)" ]    # one shot
+    "$handoffs" virar demo
+    [ -z "$(hook compact)" ]    # clear refused: compact drops the mark in silence
+    [ -z "$(hook startup)" ]
+  done
+}
