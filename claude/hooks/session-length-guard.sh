@@ -196,7 +196,8 @@ if reason:
              f"aviso automático ou relatório de agente, registre só o resultado no handoff. Se o /virar-sessao já "
              f"estiver em andamento, continue de onde parou. Se a mensagem pedir "
              f"para não virar a sessão, obedeça e responda normalmente.")
-    emit(f"⏱ {reason}. Vou rodar o /virar-sessao agora e responder sua mensagem na sessão limpa.",
+    emit(f"⏱ {reason}. Vou rodar o /virar-sessao agora. Sua mensagem não se "
+         f"perde, e no fim eu digo como retomar.",
          order)
 
 msg = None
