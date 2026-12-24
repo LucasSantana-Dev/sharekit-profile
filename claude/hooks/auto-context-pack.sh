@@ -23,7 +23,7 @@ if ! command -v timeout >/dev/null 2>&1; then
     timeout() { gtimeout "$@"; }
   elif [ -n "$PY" ]; then
     timeout() {
-      "$PY" -c 'import subprocess, sys
+      "$PY" -I -c 'import subprocess, sys
 try:
     sys.exit(subprocess.run(sys.argv[2:], timeout=float(sys.argv[1])).returncode)
 except subprocess.TimeoutExpired:
@@ -46,7 +46,7 @@ if [ "${CLAUDE_AUTO_CONTEXT_PACK:-on}" = "off" ]; then
 fi
 
 INPUT=$(cat 2>/dev/null || true)
-PROMPT=$("$PY" -c 'import json,sys
+PROMPT=$("$PY" -I -X utf8 -c 'import json,sys
 try:
  d=json.loads(sys.stdin.read() or "{}")
  print(d.get("prompt") or d.get("user_prompt") or "")
@@ -77,7 +77,7 @@ fi
 # Graph-first: if the project has a graphify knowledge graph, answer from it.
 # A BFS graph query is budget-capped and structural — cheaper and more precise
 # than the RAG pack for codebase questions. Falls through to RAG on any miss.
-CWD=$("$PY" -c 'import json,sys
+CWD=$("$PY" -I -X utf8 -c 'import json,sys
 try:
  d=json.loads(sys.stdin.read() or "{}")
  print(d.get("cwd") or "")

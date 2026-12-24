@@ -101,7 +101,7 @@ sys.exit(0)
 PYEOF
 
 rc=0
-msg="$(printf '%s' "$payload" | python3 -c "$PYSRC")" || rc=$?
+msg="$(printf '%s' "$payload" | python3 -I -X utf8 -c "$PYSRC")" || rc=$?
 [ "$rc" -eq 0 ] && exit 0
 # Fail closed: a crashed guard must not wave through desktop control.
 [ "$rc" -eq 2 ] || msg="computer-use-guard: internal error rc=$rc, denying request_access"

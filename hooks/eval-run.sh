@@ -135,14 +135,14 @@ while IFS= read -r task; do
         done
       fi
     fi
-    start_ns="$(date +%s%N 2>/dev/null || python3 -c 'import time;print(int(time.time()*1e9))')"
+    start_ns="$(date +%s%N 2>/dev/null || python3 -I -c 'import time;print(int(time.time()*1e9))')"
     if [[ -n "$state_file" ]]; then
       printf '%s' "$input" | STUCK_STATE_FILE="$state_file" bash "$invoke" >/dev/null 2>&1
     else
       printf '%s' "$input" | bash "$invoke" >/dev/null 2>&1
     fi
     rc=$?
-    end_ns="$(date +%s%N 2>/dev/null || python3 -c 'import time;print(int(time.time()*1e9))')"
+    end_ns="$(date +%s%N 2>/dev/null || python3 -I -c 'import time;print(int(time.time()*1e9))')"
     ms=$(( (end_ns - start_ns) / 1000000 ))
     [[ -n "$state_file" ]] && rm -f "$state_file"
     # exit 2 = block, exit 0 = allow, anything else = unexpected -> treat as allow

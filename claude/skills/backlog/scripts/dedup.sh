@@ -33,7 +33,7 @@ normalize() {
 # Levenshtein-like ratio via python (already present per agent-os setup)
 # Returns 1 if title_a vs title_b similarity >= threshold (default 0.85), else 0
 fuzzy_match() {
-  python3 -c "
+  python3 -I -X utf8 -c "
 import sys, difflib
 a, b = sys.argv[1], sys.argv[2]
 ratio = difflib.SequenceMatcher(None, a, b).ratio()

@@ -59,7 +59,7 @@ JSONL=$(find ~/.claude/projects -name "${SESSION_ID}.jsonl" 2>/dev/null | head -
 #     subagent-heavy sessions peak markedly higher (1M 64% vs 32%) -> SUB_HEAVY=20 adds reserve so
 #     warnings fire before a sudden return-jump.
 # Bands: ~79%/88% soft/hard on a typical 1M session; earlier when floor is heavy or subagents many.
-READOUT=$(JSONL="$JSONL" "$PY" -c "
+READOUT=$(JSONL="$JSONL" "$PY" -I -X utf8 -c "
 import json, os
 ctx=0; floor=0; model='sonnet'; subagents=0
 _SUB={'task','agent','workflow'}

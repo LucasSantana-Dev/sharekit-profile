@@ -200,7 +200,7 @@ try:
 except Exception:
     pass
 PYEOF
-field() { printf '%s' "$payload" | "$PY" -c "$PYSRC" 2>/dev/null; }
+field() { printf '%s' "$payload" | "$PY" -I -X utf8 -c "$PYSRC" 2>/dev/null; }
 
 f=()
 while IFS= read -r _line || [ -n "$_line" ]; do f+=("$_line"); done < <(field)

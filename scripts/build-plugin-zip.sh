@@ -14,7 +14,7 @@ mkdir -p "$pkg/.claude-plugin"
 cp -R "$root/claude/skills" "$root/claude/agents" "$root/claude/hooks" "$pkg/"
 rm -rf "$pkg/skills/.archive"
 
-python3 - "$root/.claude-plugin/marketplace.json" "$pkg/.claude-plugin/plugin.json" <<'PY'
+python3 -I -X utf8 - "$root/.claude-plugin/marketplace.json" "$pkg/.claude-plugin/plugin.json" <<'PY'
 import json, sys
 entry = next(p for p in json.load(open(sys.argv[1]))["plugins"] if p["name"] == "sharekit")
 keys = ("name", "description", "version", "author", "license", "keywords", "userConfig")

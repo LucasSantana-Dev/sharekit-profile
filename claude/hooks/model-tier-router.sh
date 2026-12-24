@@ -22,7 +22,7 @@ SID="${CLAUDE_CODE_SESSION_ID:-}"
 [ -z "$SID" ] && exit 0
 
 INPUT=$(cat 2>/dev/null || true)
-PROMPT=$(python3 -c 'import json,sys
+PROMPT=$(python3 -I -X utf8 -c 'import json,sys
 try:
  d=json.loads(sys.stdin.read() or "{}")
  print(d.get("prompt") or d.get("user_prompt") or "")
@@ -47,7 +47,7 @@ JSONL=$(find "$HOME/.claude/projects" -maxdepth 2 -name "${SID}.jsonl" -type f 2
 
 # Detect current model from last assistant turn — read file in Python (portable,
 # no SIGPIPE from tac|head). Tails last 400 lines to keep it fast on long sessions.
-CURRENT_MODEL=$(python3 - "$JSONL" <<'PY' 2>/dev/null || true
+CURRENT_MODEL=$(python3 -I -X utf8 - "$JSONL" <<'PY' 2>/dev/null || true
 import json, sys
 path = sys.argv[1]
 try:
@@ -96,4 +96,4 @@ fi
 echo "$FIRED" > "$STATE_FILE"
 
 jq -n --arg m "$ADVICE" '{"systemMessage": $m}' 2>/dev/null || \
-  python3 -c "import json,sys; print(json.dumps({'systemMessage': sys.argv[1]}))" "$ADVICE"
+  python3 -I -X utf8 -c "import json,sys; print(json.dumps({'systemMessage': sys.argv[1]}))" "$ADVICE"

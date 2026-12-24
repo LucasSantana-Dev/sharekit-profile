@@ -49,7 +49,7 @@ target="$(rg -m 1 '^# Proposal: ' "$proposal" | sed -E 's/^# Proposal:[[:space:]
 # 6's diff must be filled. Scope the check to section 6 only (python, quote-safe).
 command -v python3 >/dev/null 2>&1 || { echo "trial-apply: python3 not found — skipping" >&2; exit 2; }
 
-if python3 - "$proposal" <<'PY'
+if python3 -I -X utf8 - "$proposal" <<'PY'
 import sys, re
 text = open(sys.argv[1]).read()
 m = re.search(r'^## 6\..*?(?=^## 7\.)', text, re.S | re.M)
@@ -67,7 +67,7 @@ fi
 diff_file="$(mktemp -t trial-diff.XXXXXX)"
 trap 'rm -f "$diff_file"' EXIT
 
-python3 - "$proposal" "$diff_file" <<'PY'
+python3 -I -X utf8 - "$proposal" "$diff_file" <<'PY'
 import sys, re
 proposal, out = sys.argv[1], sys.argv[2]
 text = open(proposal).read()

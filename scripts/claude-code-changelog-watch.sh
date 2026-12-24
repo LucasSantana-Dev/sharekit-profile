@@ -19,7 +19,7 @@ else
   changelog="$(curl -fsSL "$URL")"
 fi
 
-printf '%s\n' "$changelog" | python3 -c '
+printf '%s\n' "$changelog" | python3 -I -X utf8 -c '
 import re, sys
 
 reviewed = tuple(int(x) for x in sys.argv[1].split("."))

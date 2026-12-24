@@ -24,7 +24,7 @@ if ! command -v timeout >/dev/null 2>&1; then
     timeout() { gtimeout "$@"; }
   elif command -v python3 >/dev/null 2>&1; then
     timeout() {
-      python3 -c 'import subprocess, sys
+      python3 -I -c 'import subprocess, sys
 try:
     sys.exit(subprocess.run(sys.argv[2:], timeout=float(sys.argv[1])).returncode)
 except subprocess.TimeoutExpired:
@@ -39,7 +39,7 @@ fi
 command -v jq &>/dev/null || exit 0
 
 INPUT=$(cat 2>/dev/null || true)
-PROMPT=$(printf '%s' "$INPUT" | python3 -c '
+PROMPT=$(printf '%s' "$INPUT" | python3 -I -X utf8 -c '
 import json, sys
 try:
   d = json.loads(sys.stdin.read() or "{}")
