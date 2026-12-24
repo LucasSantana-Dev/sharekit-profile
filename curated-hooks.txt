@@ -18,6 +18,7 @@ eval-run.sh
 eval-tasks.sh
 gate.sh
 grep-before-rag-nudge.sh
+handoff-resume.sh
 harness-vitals.sh
 history.sh
 mode-reminder.sh

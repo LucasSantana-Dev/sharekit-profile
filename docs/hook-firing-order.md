@@ -30,6 +30,7 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 4. Detect and reindex drifted files, if files changed outside the session, update index
 5. Alert if main branch has drifted, warn if upstream main has commits not in local
 6. Alert if memory index is oversized, flag if memory database exceeds threshold
+7. Resume after `/virar-sessao` (`handoff-resume.sh`), when this app session carries a mark less than 24 hours old, send `/retomar <stem>` once as the first message of the new process; silent otherwise. After a `/clear` typed in the same process Claude Code ignores that message, so the model gets the instruction as context and acts on the next prompt. No matcher: `startup` and `clear` resume, any other source only drops the mark. If the clear is refused, the skill drops it with `handoffs virar --cancelar`
 
 **Why first:** The agent needs fresh context before doing anything. Stale RAG chunks, outdated memories, or drifted upstream state will cause every subsequent decision to be based on wrong information. This is the foundation, nothing else works correctly without it.
 
@@ -186,6 +187,7 @@ Hooks fire in a deterministic order tied to lifecycle events. The order matters:
 
 ```
   1. SessionStart         , fresh context foundation
+    + handoff-resume     , send /retomar once after /virar-sessao cleared the session (silent without its mark)
   2. UserPromptSubmit     , per-turn context injection and routing
     + tool-shortlist     , bounded tool shortlist (context defense)
     + model-cache-guard  , (opt-in, not wired by default) flag cache-unsafe mid-conversation model switches
@@ -226,7 +228,7 @@ When enabled, PostCompact additionally runs `model-cache-guard.sh` (with `OBSERV
 
 *This contract is version-controlled. Changes to firing order require updating this document and the hook configuration in `settings.json`.*
 
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-24
 
 ---
 
