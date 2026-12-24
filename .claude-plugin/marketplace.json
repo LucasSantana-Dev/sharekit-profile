@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Sharekit operator harness profile: curated skills, hooks, agents, and standards packaged as a Claude Code marketplace: the full profile, a skills-only plugin, and the CI review pack.",
-    "version": "0.18.0"
+    "version": "0.19.0"
   },
   "plugins": [
     {
       "name": "sharekit",
       "source": "./claude",
       "description": "Full sharekit profile: curated skills, role agents (critic, reviewer, debugger, specialists) and portable hooks (secret-read gate, protected files, PR automation halt, loop and idempotency checks).",
-      "version": "0.18.0",
+      "version": "0.19.0",
       "author": {
         "name": "Sharekit Maintainers"
       },
@@ -44,7 +44,7 @@
       "name": "core-skills",
       "source": "./claude/skills",
       "description": "Skills only (curated-skills.txt): workflows, composites, and operator utilities. Install this or sharekit, not both.",
-      "version": "0.18.0",
+      "version": "0.19.0",
       "author": {
         "name": "Sharekit Maintainers"
       },
@@ -64,7 +64,7 @@
       "name": "review-pack",
       "source": "./plugins/review-pack",
       "description": "CI-native multi-agent review pack: risk-tiered reviewer fan-out plus a coordinator judge pass emitting one severity-rated review (critical-only blocking).",
-      "version": "0.18.0",
+      "version": "0.19.0",
       "author": {
         "name": "Sharekit Maintainers"
       },

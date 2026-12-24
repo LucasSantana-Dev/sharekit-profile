@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.19.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.18.0...v0.19.0) (2026-12-24)
+
+
+### Features
+
+* **hooks:** resume the handoff after /virar-sessao clears a session ([#282](https://github.com/LucasSantana-Dev/sharekit-profile/issues/282)) ([cdc14fd](https://github.com/LucasSantana-Dev/sharekit-profile/commit/cdc14fdb4071da5d300b1cc35cdc149ff34206a7))
+
+
+### Bug Fixes
+
+* **virar-sessao:** tell the owner a neutral message resumes a cleared session ([#284](https://github.com/LucasSantana-Dev/sharekit-profile/issues/284)) ([6efa39f](https://github.com/LucasSantana-Dev/sharekit-profile/commit/6efa39fceee4e11b1f9d047d2769826475948b9f))
+
 ## [0.18.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.17.0...v0.18.0) (2026-12-24)
 
 
