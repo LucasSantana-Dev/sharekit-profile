@@ -20,7 +20,7 @@ In the Claude desktop app (Code tab) the session model comes from the model pick
 Every request re-reads the whole context, so turn count, context size and session length are the cost (measured 2026-09-29: 93% of usage came from sessions open 8h+, one open 7 days).
 
 - One task per session. When it ships (PR merged, question answered), write the handoff and continue in a fresh session.
-- Never resume a session idle past the 1h cache TTL for new work: the first reply re-writes the whole context. Start fresh from the handoff. `session-length-guard.sh` warns on both cases.
+- Never resume a session idle past the 1h cache TTL for new work: the first reply re-writes the whole context. Start fresh from the handoff. `session-length-guard.sh` orders `/virar-sessao` on both cases.
 - Never spend a turn only to acknowledge an agent notification or say "still waiting". Act on the result or stay silent.
 - `/code-review` runs one pass by default. Panel only above its size gate (~600 LOC or ~15 files) or on security-sensitive diffs.
 - Batch independent tool calls into one message. Read only the lines needed.

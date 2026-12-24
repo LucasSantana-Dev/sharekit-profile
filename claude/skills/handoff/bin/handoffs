@@ -5,12 +5,19 @@
   handoffs path N|trecho   caminho do handoff (N da lista ou trecho do nome)
   handoffs done trecho     arquiva em <projeto>/done/ (nunca por numero: a ordem muda entre sessoes)
   handoffs dir             pasta do projeto (onde o /handoff grava)
-  handoffs hook            saida curta para o SessionStart (vazia se nada aberto)
+  handoffs virar trecho    marca a sessao atual do app para retomar o handoff depois de limpa
+  handoffs hook            saida curta para o SessionStart (vazia se nada aberto);
+                           com marca da sessao, sai JSON que dispara o /retomar (uma vez, 24h)
+  handoffs virar --cancelar  apaga a marca da sessao atual
 
 Aberto = <projeto>/*.md com menos de 7 dias (latest.md entra como legado), mais <projeto>/auto/*.md
 (snapshots da compactacao, marcados [auto]); done/ fica de fora.
 Projeto = pasta do repo principal (worktree resolve para o repo, nao para o worktree).
 """
+from __future__ import annotations
+
+import json
+import os
 import re
 import subprocess
 import sys
@@ -19,6 +26,7 @@ from pathlib import Path
 
 BASE = Path.home() / ".claude" / "handoffs"
 JANELA_DIAS = 7
+MARCA_HORAS = 24
 
 
 def projeto() -> str:
@@ -70,10 +78,46 @@ def idade(p: Path) -> str:
 def escolher(lista: list[Path], ref: str) -> Path:
     if ref.isdigit() and 1 <= int(ref) <= len(lista):
         return lista[int(ref) - 1]
+    exatos = [p for p in lista if p.stem.lower() == ref.lower()]
+    if len(exatos) == 1:
+        return exatos[0]
     casam = [p for p in lista if ref.lower() in p.name.lower()]
     if len(casam) == 1:
         return casam[0]
     sys.exit(f"'{ref}': {'nenhum' if not casam else 'mais de um'} handoff casa. Rode: handoffs list")
+
+
+def marca() -> Path | None:
+    host = os.environ.get("CLAUDE_CODE_HOST_SESSION_ID", "")
+    return BASE / ".retomar" / host if re.fullmatch(r"[A-Za-z0-9_-]+", host) else None
+
+
+def retomada(proj: str) -> str | None:
+    """Stem a retomar, se ha marca valida desta sessao. A marca e de um uso so."""
+    try:
+        m = marca()
+        if m is None or not m.is_file() or sys.stdin is None or sys.stdin.isatty():  # sem marca o stdin nao e lido
+            return None
+        payload = json.load(sys.stdin)
+        fonte = payload.get("source") if isinstance(payload, dict) else None
+        if not isinstance(fonte, str):  # alguem rodou o hook a mao: a marca fica
+            return None
+        fresca = time.time() - mtime(m) < MARCA_HORAS * 3600
+        try:
+            dados = json.loads(m.read_text())
+            alvo, stem = dados["proj"], dados["stem"]
+        except (ValueError, KeyError, TypeError):
+            m.unlink()
+            return None
+        if fresca and alvo != proj:  # outro projeto: fica ate expirar
+            return None
+        m.unlink()
+        existe = any((BASE / proj / sub / f"{stem}.md").is_file() for sub in ("", "auto"))
+        if fresca and fonte in ("startup", "clear") and existe:
+            return stem
+    except (OSError, ValueError):
+        pass
+    return None
 
 
 def main() -> None:
@@ -89,18 +133,43 @@ def main() -> None:
             print(f"{i}) {idade(p):>4}  {rotulo(p)}{p.stem}  |  {titulo(p)}")
     elif cmd == "hook":
         recentes = [p for p in lista if time.time() - mtime(p) < 3 * 86400]
+        linhas = []
         if recentes:
-            print(f"HANDOFFS ABERTOS em {proj} (escolha com /retomar N; nao assuma qual e o desta sessao):")
-            for i, p in enumerate(recentes[:6], 1):
-                print(f"{i}) {rotulo(p)}{p.stem} | {titulo(p)}")
-    elif cmd in ("path", "done"):
+            linhas.append(f"HANDOFFS ABERTOS em {proj} (escolha com /retomar N; nao assuma qual e o desta sessao):")
+            linhas += [f"{i}) {rotulo(p)}{p.stem} | {titulo(p)}" for i, p in enumerate(recentes[:6], 1)]
+        stem = retomada(proj)
+        if stem:
+            linhas.append(
+                f"Esta sessao foi limpa pelo /virar-sessao e o handoff dela e {stem}. Se ele ainda nao foi "
+                "retomado e a mensagem do dono nao for sobre outra coisa, invoque a skill retomar com o "
+                f"argumento {stem}, uma vez so.")
+            saida = {"hookEventName": "SessionStart", "additionalContext": "\n".join(linhas),
+                     "initialUserMessage": f"/retomar {stem}"}
+            print(json.dumps({"hookSpecificOutput": saida}, ensure_ascii=False))
+        elif linhas:
+            print("\n".join(linhas))
+    elif cmd == "virar" and sys.argv[2:] == ["--cancelar"]:
+        m = marca()
+        if m is not None and m.is_file():
+            m.unlink(missing_ok=True)
+            print("marca cancelada")
+        else:
+            print("sem marca")
+    elif cmd in ("path", "done", "virar"):
         if len(sys.argv) < 3:
             sys.exit(f"uso: handoffs {cmd} N|trecho")
-        if cmd == "done" and sys.argv[2].isdigit():
-            sys.exit("done pede um trecho do nome, nao o numero: outra sessao pode ter reordenado a lista")
+        if cmd in ("done", "virar") and sys.argv[2].isdigit():
+            sys.exit(f"{cmd} pede um trecho do nome, nao o numero: outra sessao pode ter reordenado a lista")
         p = escolher(lista, sys.argv[2])
         if cmd == "path":
             print(p)
+        elif cmd == "virar":
+            m = marca()
+            if m is None:
+                sys.exit(f"sem id de sessao do app: digite /clear e depois /retomar {p.stem}")
+            m.parent.mkdir(parents=True, exist_ok=True)
+            m.write_text(json.dumps({"proj": proj, "stem": p.stem}))
+            print(f"marcado: esta sessao retoma {p.stem} depois de limpa")
         else:
             destino = p.parent / "done"
             destino.mkdir(exist_ok=True)
