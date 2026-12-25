@@ -206,7 +206,7 @@ echo "gate: [6/8] checking self-modification safety contract (C1)..."
 if [[ -n "$proposal_file" && -f "$proposal_file" ]]; then
   # 6a. Rollback contract presence + non-empty check
   echo "  [6a/3] rollback contract..."
-  if python3 - "$proposal_file" <<'PY6A'
+  if python3 -I -X utf8 - "$proposal_file" <<'PY6A'
 import sys, re
 text = open(sys.argv[1]).read()
 # Extract section 7 (Rollback contract): between "## 7." and "## 8."
@@ -232,7 +232,7 @@ PY6A
 
   # 6b. Invariants touched declaration + non-empty check
   echo "  [6b/3] invariants touched..."
-  if python3 - "$proposal_file" <<'PY6B'
+  if python3 -I -X utf8 - "$proposal_file" <<'PY6B'
 import sys, re
 text = open(sys.argv[1]).read()
 # Extract section 8 (Invariants touched): between "## 8." and "## 9."

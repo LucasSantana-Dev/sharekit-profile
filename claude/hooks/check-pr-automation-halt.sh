@@ -731,7 +731,7 @@ for argv in simple:
         print("CHECKPR\t" + ref + "\t" + cwd_hint + "\t" + repo_flag)
         break
 PY
-verdict="$(HOOK_INPUT="$input" "$PY" -c "$PYSRC" 2>/dev/null)"
+verdict="$(HOOK_INPUT="$input" "$PY" -I -X utf8 -c "$PYSRC" 2>/dev/null)"
 
 kind="${verdict%%$'\t'*}"
 rest="${verdict#*$'\t'}"
@@ -823,7 +823,7 @@ if [[ "$kind" == "CHECKPR" ]] && command -v gh >/dev/null 2>&1; then
   # only ever sees text, cannot. Every one of them was patched with another `case` arm; the
   # arms are kept below because they still spare a needless block, but they are no longer
   # what the resolution rests on.
-  session_cwd="$(HOOK_INPUT="$input" "$PY" -c 'import json, os
+  session_cwd="$(HOOK_INPUT="$input" "$PY" -I -X utf8 -c 'import json, os
 try:
     print(json.loads(os.environ.get("HOOK_INPUT", "")).get("cwd", "") or "")
 except Exception:

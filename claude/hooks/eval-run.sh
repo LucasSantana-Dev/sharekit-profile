@@ -43,7 +43,7 @@ now_ns() {
   v="$(date +%s%N 2>/dev/null)"
   case "$v" in
     ''|*[!0-9]*)
-      v="$("$PY" -c 'import time;print(int(time.time()*1e9))' 2>/dev/null)"
+      v="$("$PY" -I -c 'import time;print(int(time.time()*1e9))' 2>/dev/null)"
       case "$v" in ''|*[!0-9]*) v="$(( $(date +%s) * 1000000000 ))" ;; esac ;;
   esac
   printf '%s' "$v"

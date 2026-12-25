@@ -86,6 +86,11 @@ jobs:
           command -v fd >/dev/null 2>&1 || sudo ln -sf "$(command -v fdfind)" /usr/local/bin/fd
       - name: Run gate script tests
         run: bats tests/
+      - name: Hook Python runs in isolated mode
+        # skill-quality-gate.sh needs PyYAML; the test fails in CI without it.
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --user --break-system-packages pyyaml
+          bash tests/test-python-isolation.sh
       - name: Check redirects.yaml / composites.md sync
         # Runs in this job because it needs rg (installed above); previously
         # orphaned — the script existed but no CI job or hook invoked it.
@@ -147,3 +152,7 @@ jobs:
           exit "$fail"
       - name: Registered hooks exist, are curated, and avoid bash 4 features
         run: python3 scripts/check-settings-hooks.py
+      - name: Hook Python runs in isolated mode (bash 3.2)
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --user --break-system-packages pyyaml
+          /bin/bash tests/test-python-isolation.sh

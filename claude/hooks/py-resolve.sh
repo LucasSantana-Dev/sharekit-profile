@@ -7,7 +7,7 @@
 #   [ -n "${PY:-}" ] || exit 0
 PY=""
 for _py_cand in python3 python; do
-  if command -v "$_py_cand" >/dev/null 2>&1 && "$_py_cand" -c '' >/dev/null 2>&1; then
+  if command -v "$_py_cand" >/dev/null 2>&1 && "$_py_cand" -I -c '' >/dev/null 2>&1; then
     PY="$_py_cand"
     break
   fi

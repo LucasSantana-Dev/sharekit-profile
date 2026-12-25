@@ -8,7 +8,7 @@ set -uo pipefail
 HOOK_JSON=$(cat); [ -n "$HOOK_JSON" ] || exit 0   # robust to no-trailing-newline stdin
 MARK="$HOME/.claude/.rag-recent"
 
-read TOOL CMD < <(printf '%s' "$HOOK_JSON" | python3 -c "
+read TOOL CMD < <(printf '%s' "$HOOK_JSON" | python3 -I -X utf8 -c "
 import sys,json
 try: d=json.load(sys.stdin)
 except: print(' '); sys.exit()

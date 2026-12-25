@@ -11,7 +11,7 @@
 
 set -uo pipefail
 
-PROMPT=$(python3 -c "
+PROMPT=$(python3 -I -X utf8 -c "
 import sys, json
 try:
     d = json.load(sys.stdin)
@@ -118,7 +118,7 @@ MSG
 	;;
 esac
 
-python3 -c "
+python3 -I -X utf8 -c "
 import json, sys
 msg = sys.stdin.read().strip()
 print(json.dumps({'systemMessage': msg}))

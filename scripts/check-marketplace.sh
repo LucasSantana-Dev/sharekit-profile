@@ -28,7 +28,7 @@ fi
 
 # Structural pass: parse JSON, enforce required fields and ./ source shape.
 # Emits one "SRC <name> <source>" line per plugin for the path pass below.
-src_lines=$(python3 - "$MK" <<'PY'
+src_lines=$(python3 -I -X utf8 - "$MK" <<'PY'
 import json, sys
 path = sys.argv[1]
 try:

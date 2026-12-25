@@ -234,5 +234,5 @@ emit("⏱ " + msg,
      "abre trabalho novo, ofereça em uma linha escrever o handoff e seguir em "
      "sessão nova. Não repita o aviso.")
 PY
-"$PY" -c "$GUARD_SRC"
+"$PY" -I -X utf8 -c "$GUARD_SRC"
 exit 0

@@ -30,7 +30,7 @@ if command -v git >/dev/null 2>&1 && git -C "$ROOT" rev-parse --is-inside-work-t
   done < <(jq -r '.files | keys[]' "$MANIFEST")
 fi
 
-python3 - "$ROOT" "$MANIFEST" <<'PYEOF'
+python3 -I -X utf8 - "$ROOT" "$MANIFEST" <<'PYEOF'
 import sys, json, hashlib, re
 from datetime import datetime, timezone
 

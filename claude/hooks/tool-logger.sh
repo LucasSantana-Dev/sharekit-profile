@@ -10,7 +10,7 @@
 set -uo pipefail
 [ -n "$PY" ] || exit 0
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-"$PY" -c '
+"$PY" -I -X utf8 -c '
 import json, os, re, sys, time
 root = sys.argv[1]
 try:

@@ -14,7 +14,7 @@ HOOK_JSON=$(cat); [ -n "$HOOK_JSON" ] || exit 0   # robust to no-trailing-newlin
 mkdir -p "$HOME/.claude/metrics"
 PRICING_DIR="$(cd "$(dirname "$0")/.." 2>/dev/null && pwd)/scripts"
 
-printf '%s' "$HOOK_JSON" | PRICING_DIR="$PRICING_DIR" python3 -I -c '
+printf '%s' "$HOOK_JSON" | PRICING_DIR="$PRICING_DIR" python3 -I -X utf8 -c '
 import sys, json, os, time, glob
 sys.path.insert(0, os.environ.get("PRICING_DIR", ""))
 sys.path.insert(1, os.path.expanduser("~/.claude/scripts"))

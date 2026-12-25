@@ -38,7 +38,7 @@ if [ -n "$CWD" ] && [ "$("$HOME/.claude/scripts/repo-mode.sh" "$CWD" 2>/dev/null
 fi
 
 TS=$(date -u +%Y-%m-%dT%H-%M-%SZ)
-OUT=$("$PY" - "$MODE" "$JSONL" "$SID" "$MEMORY_DIR" "$TS" <<'PY' 2>/dev/null || true
+OUT=$("$PY" -I -X utf8 - "$MODE" "$JSONL" "$SID" "$MEMORY_DIR" "$TS" <<'PY' 2>/dev/null || true
 import json, os, re, sys
 mode, path, sid, mdir, ts = sys.argv[1:6]
 

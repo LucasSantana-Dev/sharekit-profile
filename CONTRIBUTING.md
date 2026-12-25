@@ -48,6 +48,7 @@ See [`AGENTS.md § Harness files`](AGENTS.md#harness-files) for the full
 
 ```bash
 bats tests/                      # hook/gate test suite (what CI runs)
+bash tests/test-python-isolation.sh   # inline Python in hooks runs with python3 -I (CI runs it too)
 ```
 
 If you're adding a new hook that participates in a gate, add a `.bats` file

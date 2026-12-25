@@ -20,7 +20,7 @@ HANDOFF_DIR="${PROJ:-$HOME/.claude/handoffs/_sem-projeto}/auto"
 mkdir -p "$HANDOFF_DIR"
 HANDOFF_FILE="$HANDOFF_DIR/${SESSION_ID}.md"
 
-python3 - "$JSONL" "$HANDOFF_FILE" <<'EOF'
+python3 -I -X utf8 - "$JSONL" "$HANDOFF_FILE" <<'EOF'
 import json, sys, os
 from datetime import datetime, timezone
 
