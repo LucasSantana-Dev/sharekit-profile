@@ -369,10 +369,36 @@ not_compared() {
   commit 'echo blocked; exit 2'
   OLD="$(git -C "$REPO" rev-parse HEAD)"
   commit 'echo blocked; exit 2 # same'
-  cases '{"name":"a","stdin":"x","expect":{"exit":2}}' '{"name":"b","stdin":"y","expect":{"exit":2}}'
+  local must='"expect":{"exit":2,"output":"blocked"}'
+  cases "{\"name\":\"a\",\"stdin\":\"x\",$must}" "{\"name\":\"b\",\"stdin\":\"y\",$must}"
   tool
   [ "$status" -eq 0 ]
   has "2 same, 0 changed, 0 fixed, 0 broken, 0 failing, 0 not-run, 0 unstable, 0 warnings"
+}
+
+@test "a met expect of a failing exit code alone does not hide a mistyped command" {
+  mkdir "$REPO/hooks" && echo 'import sys; sys.exit(2)' > "$REPO/hooks/guard.py"
+  commit 'echo one'
+  OLD="$(git -C "$REPO" rev-parse HEAD)"
+  echo 'import sys; sys.exit(0)' > "$REPO/hooks/guard.py"
+  commit 'echo one'
+  cases '{"name":"a","stdin":"x","expect":{"exit":2}}' '{"name":"b","stdin":"y","expect":{"exit":2}}'
+  compare --new HEAD -- python3 hooks/gaurd.py
+  [ "$status" -eq 1 ]
+  has 'add a case that must pass, or an "output" to "expect"'
+  has "1 warnings"
+}
+
+@test "a hard link to a file outside the run folders leaves its mode alone" {
+  local outside="$BATS_TEST_TMPDIR/outside"
+  echo secret > "$outside" && chmod 200 "$outside"
+  commit "ln '$outside' \"\$1/h\"; echo ok"
+  OLD="$(git -C "$REPO" rev-parse HEAD)"
+  commit "ln '$outside' \"\$1/h\"; echo ok # same"
+  compare --new HEAD -- sh tool.sh '{dir}'
+  [[ "$(ls -l "$outside")" == --w-------* ]]
+  [ "$status" -eq 0 ]
+  has "1 same"
 }
 
 @test "a case that never ran and met no expect is not-run, with an expect too" {

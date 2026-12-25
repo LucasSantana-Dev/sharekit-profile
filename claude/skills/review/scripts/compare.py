@@ -85,7 +85,9 @@ def walk(folder, unlock=False):
         info = os.lstat(path)
         folder_like = stat.S_ISDIR(info.st_mode)
         need = 0o700 if folder_like else 0o400
-        if unlock and not stat.S_ISLNK(info.st_mode) and info.st_mode & need != need:
+        # A hard link may be a file outside the run folders, so its mode is not ours to change.
+        mine = folder_like or info.st_nlink == 1
+        if unlock and mine and not stat.S_ISLNK(info.st_mode) and info.st_mode & need != need:
             os.chmod(path, stat.S_IMODE(info.st_mode) | need)
         name = os.path.relpath(path, folder)
         return name + "/" if folder_like else name, path, info
@@ -147,7 +149,10 @@ def snapshot(folder, norm):
         elif not stat.S_ISREG(info.st_mode):
             seen[name] = mode + "(special file)"
         else:
-            seen[name] = mode + capture(path, norm)[0]
+            try:
+                seen[name] = mode + capture(path, norm)[0]
+            except PermissionError:
+                seen[name] = mode + "(unreadable)"
     return seen
 
 
@@ -299,10 +304,13 @@ def warn(results, roots, before):
         if any(o["cut"] for o in old + new):
             found.append(f"{case['name']}: output was cut at 1 MB per stream; only a checksum covers the rest")
     outcomes = [o for _, _, old, new in results for o in old + new]
-    evidence = any(proven(case, o) for case, _, old, new in results for o in old + new)
+    # A missing script can exit like a refusal, so a failing exit code alone does not show the code ran.
+    evidence = any(proven(case, o) and (o["exit"] == 0 or "output" in case["expect"])
+                   for case, _, old, new in results for o in old + new)
     if len(results) > 1 and not evidence and all(o == outcomes[0] for o in outcomes):
         found.append(f"all {len(results)} cases gave the same outcome on both versions; "
-                     "the inputs probably do not reach the code")
+                     "the inputs probably do not reach the code "
+                     '(add a case that must pass, or an "output" to "expect")')
     for side, root in roots.items():
         after = listing(root)
         touched = sorted(n for n in {*before[side], *after} if before[side].get(n) != after.get(n)
