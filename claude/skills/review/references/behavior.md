@@ -80,6 +80,11 @@ Exit 0 means every case is `same` or `fixed`, with no warning. Exit 1 means some
 `NOT COMPARED` means there is no result: never report it as clean. A `WARNING` names something the comparison may have missed: fix the
 case and run again, or quote the warning in the report.
 
+For CI or another program, pass `--json`. A completed comparison emits `status: "compared"` plus the existing summary,
+case differences and warnings; the exit code still determines whether the result is clean. If the comparison cannot run,
+it exits 2 and emits `{"status":"not-compared","reason":"..."}` rather than a summary. Handle that status as an incomplete
+verification, never as zero findings. Invalid CLI syntax is a usage error on stderr rather than a comparison result.
+
 ## 4. Judge every line that is not `same`
 
 | Label | Meaning | What to do |
