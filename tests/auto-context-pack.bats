@@ -125,6 +125,47 @@ PY
   [ "$status" -eq 0 ]; [ -z "$output" ]; grep -q '^repo-mode-unknown ' "$log"
 }
 
+@test "sqlrecall route never borrows its solo PWD for missing, nonstring, relative or invalid event cwd" {
+  package_fixture
+  mkdir -p "$project/42" "$project/child" "$BATS_TEST_TMPDIR/rag"
+  cat > "$site/pack.py" <<'PY'
+from pathlib import Path
+import os
+Path(os.environ["RAG_HOME"], "pack-called").touch()
+print("UNEXPECTED PACK")
+PY
+  cd "$project"  # A genuinely solo repo: the legacy PWD fallback would run here.
+  bad=0
+  for item in '{}' '{"cwd":null}' '{"cwd":""}' '{"cwd":42}' '{"cwd":[]}' '{"cwd":"child"}' '{"cwd":"/nonexistent/fixture"}' '{"cwd":"/bad\npath"}'; do
+    payload=$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); d["prompt"]=sys.argv[2]; print(json.dumps(d))' "$item" "$prompt")
+    run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+    if [ "$status" -ne 0 ] || [ -n "$output" ] || [ -e "$BATS_TEST_TMPDIR/rag/pack-called" ]; then
+      echo "unsafe cwd accepted: $item" >&2
+      bad=1
+    fi
+    rm -f "$BATS_TEST_TMPDIR/rag/pack-called"
+  done
+  [ "$bad" -eq 0 ]
+}
+
+@test "sqlrecall route rejects missing event cwd before the graph fallback too" {
+  package_fixture
+  mkdir -p "$project/graphify-out" "$BATS_TEST_TMPDIR/rag"
+  printf '{}' > "$project/graphify-out/graph.json"
+  stubs="$BATS_TEST_TMPDIR/stubs"; mkdir -p "$stubs"
+  cat > "$stubs/graphify" <<'SH'
+#!/bin/sh
+touch "$RAG_HOME/graph-called"
+printf 'UNEXPECTED GRAPH\n'
+SH
+  chmod +x "$stubs/graphify"
+  py_path="$stubs:$py_path"
+  cd "$project"
+  payload=$(python3 -c 'import json,sys; print(json.dumps({"prompt":sys.argv[1]}))' "$prompt")
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]; [ -z "$output" ]; [ ! -e "$BATS_TEST_TMPDIR/rag/graph-called" ]
+}
+
 @test "sqlrecall route requires an explicit local marker for a no-remote repo" {
   package_fixture
   mv "$project/.agents/mode" "$BATS_TEST_TMPDIR/saved-mode"
@@ -208,4 +249,8 @@ SH
   run invoke
   [ "$status" -eq 0 ]
   [ "$output" = 'LEGACY PACK FIXTURE' ]
+  cd "$project"
+  payload=$(python3 -c 'import json,sys; print(json.dumps({"prompt":sys.argv[1]}))' "$prompt")
+  run invoke
+  [ "$status" -eq 0 ]; [ "$output" = 'LEGACY PACK FIXTURE' ]
 }

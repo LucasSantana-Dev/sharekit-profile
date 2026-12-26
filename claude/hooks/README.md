@@ -113,7 +113,9 @@ keeping a private `rag-index` checkout:
   source-only or editable checkouts without that packaged file are not supported
   by this option. There is no separate `sqlrecall-pack` command today.
 - Run only in a repository classified `verified:solo` by `repo-mode.sh --strict`.
-  This requires a valid Git worktree, successful remote lookup and either a
+  The event must supply a nonempty absolute cwd string pointing to an existing
+  directory; there is no hook-process PWD fallback on the portable route. It
+  requires a valid Git worktree, successful remote lookup and either a
   verified personal origin/history or an explicit untracked, non-symlinked local
   `solo` marker (`.agents/mode`). A local repository without remotes requires the
   marker. Cooperative overrides are still honored; Git errors, unknown posture,

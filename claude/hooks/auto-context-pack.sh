@@ -78,13 +78,30 @@ fi
 # Graph-first: if the project has a graphify knowledge graph, answer from it.
 # A BFS graph query is budget-capped and structural — cheaper and more precise
 # than the RAG pack for codebase questions. Falls through to RAG on any miss.
-CWD=$("$PY" -I -X utf8 -c 'import json,sys
+CWD=$("$PY" -I -X utf8 -c 'import json,os,sys
+
+def event_cwd(value):
+ # Never borrow the hook process cwd for an unbound event. Reject non-string
+ # input and control characters before passing a path through shell stdout.
+ if not isinstance(value, str) or not value or any(c in value for c in ("\x00", "\r", "\n")):
+  return ""
+ if os.name == "nt":
+  # Native Windows payloads use backslashes. Git Bash accepts drive-rooted
+  # and UNC paths with forward slashes, but a single backslash is drive-relative.
+  if value.startswith("\\") and not value.startswith("\\\\"):
+   return ""
+  value = value.replace("\\", "/")
+  if len(value) >= 3 and value[0] in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" and value[1:3] == ":/":
+   return value
+ return value if value.startswith("/") else ""
+
 try:
  d=json.loads(sys.stdin.read() or "{}")
- print(d.get("cwd") or "")
+ raw=d.get("cwd")
+ print(event_cwd(raw) if os.environ.get("SQLRECALL_PACK_PYTHON") else (raw or ""))
 except Exception:
  print("")' <<< "$INPUT")
-[ -z "$CWD" ] && CWD="$PWD"
+if [ -z "${SQLRECALL_PACK_PYTHON:-}" ] && [ -z "$CWD" ]; then CWD="$PWD"; fi
 
 # Cooperative-mode guard (standards/cooperative-mode.md): the RAG pack contains
 # personal-vault content (memory/plans/handoffs). In team repos, allow only the
@@ -92,8 +109,8 @@ except Exception:
 if [ -n "${SQLRECALL_PACK_PYTHON:-}" ]; then
   # Resolve the same physical directory for verification and execution; do not
   # follow a relative or symlinked cwd a second time after classification.
-  if ! CWD=$(cd "$CWD" 2>/dev/null && pwd -P); then
-    echo "repo-mode-unknown $TS prompt-len=${#PROMPT}" >> "$LOG"
+  if [ -z "$CWD" ] || ! CWD=$(cd "$CWD" 2>/dev/null && pwd -P); then
+    echo "repo-mode-unknown $TS prompt-len=${#PROMPT} invalid-event-cwd" >> "$LOG"
     exit 0
   fi
   # Require the strict reply from the classifier, not a legacy solo reply
