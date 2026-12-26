@@ -77,10 +77,32 @@ for link in skills standards; do
 done
 
 # 4. RAG index freshness (stale retrieval => recall returns old context silently)
-# 2026-07-23: the index lives on the external disk now; the old ~/.claude/rag-index glob
-# silently no-opped for weeks (the monitor had the disease it monitors for).
-rag_db=$(ls -t "$RAG_ROOT"/*.sqlite "$RAG_ROOT"/*.db 2>/dev/null | head -1)
-if [ -n "${rag_db:-}" ]; then
+# Follow sqlrecall's data-dir contract for the general index: query logs, backups,
+# and client databases may be newer than a stale index, so select the index itself.
+# Keep the DEV_ROOT layout for existing private-engine installations, without
+# changing the separate legacy job/eval diagnostics below.
+if [ -n "${RAG_DB:-}" ]; then
+  rag_db="$RAG_DB"
+elif [ -n "${RAG_HOME:-}" ]; then
+  rag_home="$RAG_HOME"
+  case "$rag_home" in
+    \~) rag_home="$HOME" ;;
+    \~/*) rag_home="$HOME/${rag_home#\~/}" ;;
+  esac
+  rag_db="$rag_home/index.sqlite"
+elif [ -e "$HOME/.sqlrecall" ]; then
+  rag_db="$HOME/.sqlrecall/index.sqlite"
+elif [ -d "$HOME/.shelfmark" ]; then
+  rag_db="$HOME/.shelfmark/index.sqlite"
+elif [ -f "$RAG_ROOT/index.sqlite" ]; then
+  rag_db="$RAG_ROOT/index.sqlite"
+elif [ -f "$RAG_ROOT/index.db" ]; then
+  rag_db="$RAG_ROOT/index.db"
+else
+  # Older private installations may still use a differently named .db file.
+  rag_db=$(ls -t "$RAG_ROOT"/*.sqlite "$RAG_ROOT"/*.db 2>/dev/null | head -1)
+fi
+if [ -f "$rag_db" ]; then
   m=$(stat -c %Y "$rag_db" 2>/dev/null || stat -f %m "$rag_db" 2>/dev/null || echo "$now")
   d=$(( (now - m) / 86400 )); [ "$d" -gt 7 ] && warns+=("RAG index ${d}d old ($(basename "$rag_db")) — recall may miss recent work; reindex")
 fi
