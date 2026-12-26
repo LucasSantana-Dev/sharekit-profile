@@ -3,5 +3,5 @@
 # id, not an operator identity gate.
 [profile]
 name = "lucassantana"
-version = "0.19.0" # x-release-please-version
+version = "0.20.0" # x-release-please-version
 description = "An operator workflow — Claude Code CLAUDE.md + 65 portable skills + zero-setup file-based memory + Ledger; Gajae-Code (gjc) external runner config + role-agent references for the deep-interview → ralplan → ultragoal loop. Portable defaults that don't clobber personal configs."

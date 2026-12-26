@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.20.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.19.0...v0.20.0) (2026-12-26)
+
+
+### Features
+
+* **review:** compare old and new behavior on the same inputs ([#287](https://github.com/LucasSantana-Dev/sharekit-profile/issues/287)) ([3003473](https://github.com/LucasSantana-Dev/sharekit-profile/commit/3003473d4246149bf49be668935c7907ffe00d8e))
+
+
+### Bug Fixes
+
+* **hooks:** deduplicate startup context in active config ([#292](https://github.com/LucasSantana-Dev/sharekit-profile/issues/292)) ([773fdda](https://github.com/LucasSantana-Dev/sharekit-profile/commit/773fddaf5804f8948f143cde41ae1031457c41a1))
+* **hooks:** monitor the configured sqlrecall index freshness ([#289](https://github.com/LucasSantana-Dev/sharekit-profile/issues/289)) ([efb2b6b](https://github.com/LucasSantana-Dev/sharekit-profile/commit/efb2b6b8934847cfa6b4838e9b4e15ea5c48137d))
+* **hooks:** run hook Python in isolated mode ([#285](https://github.com/LucasSantana-Dev/sharekit-profile/issues/285)) ([b7060c8](https://github.com/LucasSantana-Dev/sharekit-profile/commit/b7060c824c6a35da7dcd4c24241b7e3efcb0bc17))
+* **hooks:** support opt-in packaged sqlrecall context packs ([#291](https://github.com/LucasSantana-Dev/sharekit-profile/issues/291)) ([b8b0d17](https://github.com/LucasSantana-Dev/sharekit-profile/commit/b8b0d17d053783477d1052daf22b9574bcf34b74))
+* **release:** keep sharekit profile version in sync ([#290](https://github.com/LucasSantana-Dev/sharekit-profile/issues/290)) ([e337fc5](https://github.com/LucasSantana-Dev/sharekit-profile/commit/e337fc579e33127ab216651cd91b34e53ca824ce))
+* **review:** report incomplete comparisons as JSON ([#288](https://github.com/LucasSantana-Dev/sharekit-profile/issues/288)) ([3ad6354](https://github.com/LucasSantana-Dev/sharekit-profile/commit/3ad6354d5dbee003b470b14a6c6a815118ae6c82))
+
 ## [0.19.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.18.0...v0.19.0) (2026-12-24)
 
 
