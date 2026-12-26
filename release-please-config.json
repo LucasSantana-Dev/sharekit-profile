@@ -5,6 +5,10 @@
       "release-type": "simple",
       "extra-files": [
         {
+          "type": "generic",
+          "path": "sharekit.toml"
+        },
+        {
           "type": "json",
           "path": ".claude-plugin/marketplace.json",
           "jsonpath": "$.metadata.version"
