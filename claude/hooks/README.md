@@ -59,7 +59,7 @@ To list what is really wired, read `~/.claude/settings.json`, not this file. Any
 | UserPromptSubmit | * | `session-length-guard.sh` | Never stops the prompt: past 200 calls since the last compaction, or idle past the cache TTL with 150k+ context, orders the model to run `/virar-sessao` first and answer the message after the clear; in cloud project threads orders a handoff to a new thread |
 | UserPromptSubmit | * | `composite-router.sh` | Match prompts to composite skills |
 | UserPromptSubmit | * | `team-mode-guard.sh` | Team mode and guest-repo detection |
-| SessionStart | * | `harness-vitals.sh` | Surface silent harness failures, MEMORY.md over 180 lines, memory notes the last sync push left out of the mirror (ADR-0065), and skills catalog integrity (`check-catalog-integrity.sh`, incl. retired names; skipped until `~/.agents/skills` has skills#105) |
+| SessionStart | * | `harness-vitals.sh` | Surface silent harness failures, stale sqlrecall general index (`RAG_DB`, `RAG_HOME`, `~/.sqlrecall`, or legacy fallback), MEMORY.md over 180 lines, memory notes the last sync push left out of the mirror (ADR-0065), and skills catalog integrity (`check-catalog-integrity.sh`, incl. retired names; skipped until `~/.agents/skills` has skills#105) |
 | SessionStart | * | `hook-selftest.sh` | Run the blocking hooks' regression suite |
 | SessionStart | compact | `reinject-compact.sh` | Re-inject session facts, auto-handoff, precompact snapshot pointer and team-mode tag after a compact |
 | PreCompact | * | `pre-compact-summary.sh`, `memory-extract.sh` | Handoff summary and memory snapshot before compaction |
