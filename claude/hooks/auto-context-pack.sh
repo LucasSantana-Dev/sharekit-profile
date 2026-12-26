@@ -9,8 +9,9 @@
 #   short        — prompt <24 chars (chitchat, slash commands)
 #   long-workflow — agentic skill prompt (parallel-phases etc.)
 #   no-match     — regex didn't match coding-intent keywords
-#   no-tool      — RAG venv or pack.py missing
-#   timeout      — pack.py ran past 20s or returned empty
+#   no-tool      — RAG venv or selected sqlrecall package missing
+#   repo-mode-unknown — explicit sqlrecall route could not establish solo mode
+#   timeout      — pack.py failed, ran past 20s, or returned empty
 #   oversize     — output exceeded 3500 bytes (discarded)
 #   graph        — graphify knowledge-graph context injected (RAG skipped)
 #   graph-miss   — graph exists but query empty/oversize; fell through to RAG
@@ -88,8 +89,18 @@ except Exception:
 # Cooperative-mode guard (standards/cooperative-mode.md): the RAG pack contains
 # personal-vault content (memory/plans/handoffs). In team repos, allow only the
 # repo-local graph context (handled above); skip the pack entirely.
-if [ "$("$HOME/.claude/scripts/repo-mode.sh" "$CWD" 2>/dev/null || echo solo)" = "cooperative" ]; then
+if ! REPO_MODE=$("$HOME/.claude/scripts/repo-mode.sh" "$CWD" 2>/dev/null); then
+  REPO_MODE=""
+fi
+if [ "$REPO_MODE" = "cooperative" ]; then
   echo "coop-skip $TS prompt-len=${#PROMPT}" >> "$LOG"
+  exit 0
+fi
+# The portable route is an explicit opt-in, not a reason to introduce a new
+# personal-memory injection when repository posture is unknown. Leave the
+# legacy route's existing behavior unchanged.
+if [ -n "${SQLRECALL_PACK_PYTHON:-}" ] && [ "$REPO_MODE" != "solo" ]; then
+  echo "repo-mode-unknown $TS prompt-len=${#PROMPT}" >> "$LOG"
   exit 0
 fi
 
@@ -115,16 +126,60 @@ if [ ${#PROMPT} -gt 2000 ]; then
   exit 0
 fi
 
-PACK_TOOL="${DEV_ROOT:-$HOME/dev}/rag-index/venv/bin/python"
-PACK_SCRIPT="${DEV_ROOT:-$HOME/dev}/rag-index/pack.py"
-if [ ! -x "$PACK_TOOL" ] || [ ! -f "$PACK_SCRIPT" ]; then
-  echo "no-tool $TS" >> "$LOG"
-  exit 0
-fi
-
 # Budget reduced 2026-05-15: 1800 -> 800 to stop autocompact thrash.
 # Hard cap on output bytes — discard if pack returns oversize.
-OUTPUT=$(timeout 20 "$PACK_TOOL" "$PACK_SCRIPT" "$PROMPT" --budget 800 --diff 2>/dev/null || true)
+if [ -n "${SQLRECALL_PACK_PYTHON:-}" ]; then
+  # sqlrecall ships pack.py as a Python module, not a console script. Use only
+  # the explicitly selected installed distribution, never an unrelated module
+  # named pack from the working tree or another Python environment.
+  PACK_TOOL="$SQLRECALL_PACK_PYTHON"
+  case "$PACK_TOOL" in
+    /*|[A-Za-z]:/*) ;;
+    *) echo "no-tool $TS sqlrecall-python-not-absolute" >> "$LOG"; exit 0 ;;
+  esac
+  if [ ! -x "$PACK_TOOL" ]; then
+    echo "no-tool $TS sqlrecall-python-missing" >> "$LOG"
+    exit 0
+  fi
+  # Client-layer selection in sqlrecall comes from the actual process cwd. The
+  # --cwd flag is also used for repo search. Do not pass --diff in this new
+  # route: the pack module can read unmatched explicit files outside its index.
+  if OUTPUT=$(cd "$CWD" 2>/dev/null && timeout 20 "$PACK_TOOL" -I -X utf8 -c '
+import os
+import runpy
+from importlib.metadata import PackageNotFoundError, distribution
+
+try:
+    dist = distribution("sqlrecall")
+except PackageNotFoundError:
+    raise SystemExit(127)
+entry = next((f for f in dist.files or () if f.as_posix() == "pack.py"), None)
+if entry is None:
+    raise SystemExit(127)
+path = dist.locate_file(entry)
+if not os.path.isfile(path):
+    raise SystemExit(127)
+runpy.run_path(os.fspath(path), run_name="__main__")
+' "$PROMPT" --budget 800 --cwd "$PWD" 2>/dev/null); then
+    :
+  else
+    pack_status=$?
+    if [ "$pack_status" -eq 127 ]; then
+      echo "no-tool $TS sqlrecall-pack-not-installed" >> "$LOG"
+    else
+      echo "timeout $TS prompt-len=${#PROMPT} pack-status=$pack_status" >> "$LOG"
+    fi
+    exit 0
+  fi
+else
+  PACK_TOOL="${DEV_ROOT:-$HOME/dev}/rag-index/venv/bin/python"
+  PACK_SCRIPT="${DEV_ROOT:-$HOME/dev}/rag-index/pack.py"
+  if [ ! -x "$PACK_TOOL" ] || [ ! -f "$PACK_SCRIPT" ]; then
+    echo "no-tool $TS" >> "$LOG"
+    exit 0
+  fi
+  OUTPUT=$(timeout 20 "$PACK_TOOL" "$PACK_SCRIPT" "$PROMPT" --budget 800 --diff 2>/dev/null || true)
+fi
 if [ -z "$OUTPUT" ]; then
   echo "timeout $TS prompt-len=${#PROMPT}" >> "$LOG"
   exit 0

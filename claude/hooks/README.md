@@ -92,10 +92,34 @@ Not bound in `settings.json`; each has a live caller or an open decision. Delete
 | `session-budget-guard.sh` | Unwired; calibrated by `scripts/session-budget-guard.calib.py` (its pair `rate-limit-watch.sh` is archived) |
 | `skill-index.sh` | Referenced by `scripts/skill-prune.sh` |
 | `grep-before-rag-nudge.sh` | Has 3 selftest checks; decide re-wire or drop with its tests |
-| `auto-context-pack.sh`, `complexity-classifier.sh` | Conflicting docs (a 2026-05-13 rescue decision, ``); owner decision pending |
+| `auto-context-pack.sh` | Unwired; optional manual sqlrecall integration (below), legacy path retained; wiring decision remains with the owner |
+| `complexity-classifier.sh` | Conflicting docs (a 2026-05-13 rescue decision, ``); owner decision pending |
 | `eval-run.sh`, `eval-tasks.sh`, `eval-baseline.sh`, `check-idempotency.sh` | Eval cluster, possibly in use by another session |
 
 Deleted in Wave B (recoverable from `~/.claude-env` git history): `tool-shortlist`, `cycle` and its callees (`deploy-watch`, `diagnose`, `distill`, `propose`, `memory-consolidate`, `dispatch`), `session-token-stop`, `message-counter`, `turn-counter`, `snapshot-compact`, `trajectory-log`, `skill-outcome-logger` and `rtk-miss-detector` (merged into tool-logger), `main-release-drift-nudge` and `memory-index-size-alert` (folded into harness-vitals), `sessionend-rag-sync`, `bash-repeat-cache`, `check-stuck-loop`, `compaction-guard`, `harness-drift-nudge`, `hotfix-followup-tracker`, `multiedit-nudge`, `post-compact-reset`, `rag-usage-tracker`, `release-branch-detector`, `repeat-read-guard`, `session-start-load`, and the inert `updatedToolOutput` hooks.
+
+### Optional sqlrecall context packs
+
+The `auto-context-pack.sh` hook is **not** enabled by this profile. If you manually
+wire it to `UserPromptSubmit`, you can optionally point it at an installed
+[sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) distribution without
+keeping a private `rag-index` checkout:
+
+- Install sqlrecall in its own virtual environment (for instance via `pipx`) and
+  build your chosen index according to its README. Use the absolute path to
+  that environment's Python interpreter as `SQLRECALL_PACK_PYTHON` (e.g.
+  `/path/to/sqlrecall/venv/bin/python` or `C:/path/to/venv/Scripts/python.exe`).
+  The hook resolves `pack.py` from the installed sqlrecall package metadata;
+  source-only or editable checkouts without that packaged file are not supported
+  by this option. There is no separate `sqlrecall-pack` command today.
+- Run only in a repository classified `solo` by `repo-mode.sh`. Cooperative or
+  unknown posture skips the portable pack. `RAG_HOME`/`RAG_DB` and client selection
+  remain sqlrecall's responsibility; the hook runs from the event's project cwd.
+- The portable route includes indexed context only (no `--diff` file-header
+  fallback), keeping the existing 800-token budget, output cap, timeout and
+  `CLAUDE_AUTO_CONTEXT_PACK=off` switch. If the selected package is absent it
+  logs a `no-tool` event rather than falling back to an unrelated index. If
+  `SQLRECALL_PACK_PYTHON` is unset the prior `DEV_ROOT/rag-index` behavior remains.
 
 ## Conventions
 

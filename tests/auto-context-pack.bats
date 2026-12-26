@@ -1,0 +1,122 @@
+#!/usr/bin/env bats
+# Exercise the unwired context pack hook with synthetic packages only. No
+# embeddings, index, model, or real user configuration is needed.
+setup() {
+  root="$(cd "${BATS_TEST_DIRNAME}/.." && pwd)"
+  home="$BATS_TEST_TMPDIR/home"
+  project="$BATS_TEST_TMPDIR/project with spaces"
+  dev="$BATS_TEST_TMPDIR/dev"
+  mkdir -p "$home/.claude/hooks" "$home/.claude/scripts" "$project" "$dev"
+  hook="$home/.claude/hooks/auto-context-pack.sh"
+  cp "$root/claude/hooks/auto-context-pack.sh" "$root/claude/hooks/py-resolve.sh" "$home/.claude/hooks/"
+  log="$home/.claude/hooks/auto-context-pack.log"
+  py_path="$(dirname "$(command -v python3)"):/usr/bin:/bin"
+  prompt='please implement the parser and fix the failing test'
+  payload=$(python3 -c 'import json,sys; print(json.dumps({"prompt":sys.argv[1],"cwd":sys.argv[2]}))' "$prompt" "$project")
+  printf '#!/bin/sh\nprintf "solo\\n"\n' > "$home/.claude/scripts/repo-mode.sh"
+  chmod +x "$home/.claude/scripts/repo-mode.sh"
+  # Deliberately not the payload cwd: the public pack must use the project's
+  # actual working directory for sqlrecall's process-level client selection.
+  cd "$BATS_TEST_TMPDIR"
+}
+
+invoke() {
+  printf '%s' "$payload" | env -i HOME="$home" PATH="$py_path" DEV_ROOT="$dev" RAG_HOME="$BATS_TEST_TMPDIR/rag" "$@" /bin/bash "$hook"
+}
+
+package_fixture() {
+  # A minimal installed-distribution fixture for Python's standard metadata
+  # resolver. No pip/download, no sqlrecall imports, and no index reads.
+  venv="$BATS_TEST_TMPDIR/sqlrecall env"
+  python3 -m venv --without-pip "$venv"
+  pack_python="$venv/bin/python"
+  site=$("$pack_python" -I -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+  mkdir -p "$site/sqlrecall-1.2.0.dist-info"
+  printf 'Name: sqlrecall\nVersion: 1.2.0\n' > "$site/sqlrecall-1.2.0.dist-info/METADATA"
+  printf 'pack.py,,\n' > "$site/sqlrecall-1.2.0.dist-info/RECORD"
+  cat > "$site/pack.py" <<'PY'
+from pathlib import Path
+import sys
+assert sys.argv[1] == 'please implement the parser and fix the failing test'
+assert sys.argv[2:5] == ['--budget', '800', '--cwd'], sys.argv
+assert len(sys.argv) == 6, sys.argv  # no --diff: do not read arbitrary changed files
+assert Path(sys.argv[5]).resolve() == Path.cwd(), sys.argv
+print('SQLRECALL PACK FIXTURE')
+PY
+}
+
+legacy_fixture() {
+  mkdir -p "$dev/rag-index/venv/bin"
+  ln -s "$(command -v python3)" "$dev/rag-index/venv/bin/python"
+  cat > "$dev/rag-index/pack.py" <<'PY'
+import sys
+assert sys.argv[2:] == ['--budget', '800', '--diff'], sys.argv
+print('LEGACY PACK FIXTURE')
+PY
+}
+
+@test "explicit sqlrecall interpreter runs the installed pack in the payload project" {
+  package_fixture
+  printf 'raise AssertionError("cwd module must not run")\n' > "$project/pack.py"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]
+  [ "$output" = 'SQLRECALL PACK FIXTURE' ]
+  grep -q '^green ' "$log"
+}
+
+@test "sqlrecall route is opt-in and respects the off switch" {
+  package_fixture
+  run invoke
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  grep -q '^no-tool ' "$log"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python" CLAUDE_AUTO_CONTEXT_PACK=off
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  grep -q '^off ' "$log"
+}
+
+@test "sqlrecall route refuses an unrelated pack module and never falls back to legacy" {
+  package_fixture
+  mv "$site/sqlrecall-1.2.0.dist-info" "$BATS_TEST_TMPDIR/not-installed.dist-info"
+  legacy_fixture
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  grep -q '^no-tool ' "$log"
+}
+
+@test "sqlrecall route skips cooperative repos and fails closed on unknown repo mode" {
+  package_fixture
+  printf '#!/bin/sh\nprintf "cooperative\\n"\n' > "$home/.claude/scripts/repo-mode.sh"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  grep -q '^coop-skip ' "$log"
+  printf '#!/bin/sh\nexit 1\n' > "$home/.claude/scripts/repo-mode.sh"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  grep -q '^repo-mode-unknown ' "$log"
+}
+
+@test "sqlrecall route discards oversize or partially failed pack output" {
+  package_fixture
+  printf 'print("x" * 3600)\n' > "$site/pack.py"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  grep -q '^oversize ' "$log"
+  printf 'print("partial failure")\nraise SystemExit(1)\n' > "$site/pack.py"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  grep -q '^timeout ' "$log"
+}
+
+@test "existing DEV_ROOT pack still works without the new opt-in" {
+  legacy_fixture
+  run invoke
+  [ "$status" -eq 0 ]
+  [ "$output" = 'LEGACY PACK FIXTURE' ]
+}
