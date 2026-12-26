@@ -386,7 +386,8 @@ def report(results, warnings, as_json):
     if as_json:
         cases = [{"name": case["name"], "label": label, "args": case.get("args", []),
                   "stdin": case.get("stdin", ""), "old": old, "new": new} for case, label, old, new in differing]
-        print(json.dumps({"cases": cases, "summary": counts, "total": len(results), "warnings": warnings}))
+        print(json.dumps({"status": "compared", "cases": cases, "summary": counts,
+                          "total": len(results), "warnings": warnings}))
         return
     lines = []
     for case, label, old, new in differing:
@@ -578,6 +579,15 @@ def interrupt(number, _frame):
     raise KeyboardInterrupt
 
 
+def not_compared(reason, as_json):
+    """Keep valid CLI invocations machine-readable even when comparison cannot run."""
+    if as_json:
+        print(json.dumps({"status": "not-compared", "reason": str(reason)}))
+    else:
+        print(visible(f"NOT COMPARED: {reason}"))
+    return 2
+
+
 def main(argv):
     args = parse(argv)
     for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
@@ -587,14 +597,11 @@ def main(argv):
         base = tempfile.mkdtemp(prefix="compare-")
         results, warnings = compare(args, base)
     except KeyboardInterrupt:
-        print("NOT COMPARED: interrupted")
-        return 2
+        return not_compared("interrupted", args.json)
     except NotCompared as reason:
-        print(visible(f"NOT COMPARED: {reason}"))
-        return 2
+        return not_compared(reason, args.json)
     except Exception as error:  # a crash must not exit 1, which means "compared, and it differs"
-        print(visible(f"NOT COMPARED: {type(error).__name__}: {error}"))
-        return 2
+        return not_compared(f"{type(error).__name__}: {error}", args.json)
     finally:
         if base:
             remove(base)

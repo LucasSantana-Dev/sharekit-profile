@@ -200,6 +200,36 @@ not_compared() {
   not_compared "both versions have identical content"
 }
 
+@test "JSON reports a comparison that did not run without a false clean result" {
+  tool --json
+  [ "$status" -eq 2 ]
+  printf '%s' "$output" | python3 -I -c '
+import json, sys
+result = json.load(sys.stdin)
+assert result["status"] == "not-compared"
+assert "identical content" in result["reason"]
+assert "summary" not in result and "cases" not in result'
+  commit 'echo bye'
+  compare --new HEAD --json -- ./no-such-program
+  [ "$status" -eq 2 ]
+  printf '%s' "$output" | python3 -I -c '
+import json, sys
+result = json.load(sys.stdin)
+assert result["status"] == "not-compared"
+assert "command cannot start" in result["reason"]'
+}
+
+@test "JSON distinguishes compared results from failures" {
+  commit 'echo hello # comment'
+  tool --json
+  [ "$status" -eq 0 ]
+  printf '%s' "$output" | python3 -I -c '
+import json, sys
+result = json.load(sys.stdin)
+assert result["status"] == "compared"
+assert result["summary"]["same"] == 1 and result["total"] == 1'
+}
+
 @test "a ref that does not resolve is not compared" {
   compare --new nope -- sh tool.sh
   not_compared "ref does not resolve: nope"
