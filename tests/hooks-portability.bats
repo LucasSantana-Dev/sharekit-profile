@@ -195,6 +195,81 @@ Co-Authored-By: Claude <noreply@anthropic.com>"')"
   [[ "$output" != *"NOT MOUNTED"* ]] || { echo "$output"; false; }
 }
 
+# The sqlrecall freshness check must inspect the selected general index, not a
+# newer query log, backup, or unrelated client index. Tests use empty fixture files.
+vitals() {
+  printf '{}' | env -i HOME="$TMP_HOME" PATH="$GH_PATH" "$@" "$SH" "$H/harness-vitals.sh"
+}
+
+@test "harness-vitals: RAG_HOME stale index is detected despite fresh auxiliary databases" {
+  rag="$BATS_TEST_TMPDIR/custom rag"; mkdir -p "$rag"
+  touch -t 202001010000 "$rag/index.sqlite"
+  touch "$rag/queries.sqlite" "$rag/index.client-other.sqlite" "$rag/index.backup.sqlite"
+  run vitals "RAG_HOME=$rag"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"RAG index "*"old (index.sqlite)"* ]]
+}
+
+@test "harness-vitals: RAG_HOME supports a home-relative tilde, like sqlrecall" {
+  mkdir -p "$TMP_HOME/custom rag"; touch -t 202001010000 "$TMP_HOME/custom rag/index.sqlite"
+  run vitals 'RAG_HOME=~/custom rag'
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"RAG index "*"old (index.sqlite)"* ]]
+}
+
+@test "harness-vitals: explicit RAG_DB takes precedence over RAG_HOME" {
+  rag="$TMP_HOME/.sqlrecall"; mkdir -p "$rag"
+  touch "$rag/index.sqlite"
+  custom="$BATS_TEST_TMPDIR/custom index.db"; touch -t 202001010000 "$custom"
+  run vitals "RAG_HOME=$rag" "RAG_DB=$custom"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"RAG index "*"old (custom index.db)"* ]]
+}
+
+@test "harness-vitals: default sqlrecall index wins over pre-rename shelfmark" {
+  mkdir -p "$TMP_HOME/.sqlrecall" "$TMP_HOME/.shelfmark"
+  touch -t 202001010000 "$TMP_HOME/.sqlrecall/index.sqlite"
+  touch "$TMP_HOME/.shelfmark/index.sqlite"
+  run vitals
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"RAG index "*"old (index.sqlite)"* ]]
+}
+
+@test "harness-vitals: uses legacy shelfmark home only if sqlrecall home is absent" {
+  mkdir -p "$TMP_HOME/.shelfmark"; touch -t 202001010000 "$TMP_HOME/.shelfmark/index.sqlite"
+  run vitals
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"RAG index "*"old (index.sqlite)"* ]]
+  mkdir -p "$TMP_HOME/.sqlrecall"; run vitals
+  [ "$status" -eq 0 ]
+  [[ "$output" != *"RAG index "*"old (index.sqlite)"* ]]
+}
+
+@test "harness-vitals: explicitly selected missing RAG_DB does not monitor an unrelated stale index" {
+  mkdir -p "$TMP_HOME/.sqlrecall"; touch -t 202001010000 "$TMP_HOME/.sqlrecall/index.sqlite"
+  run vitals "RAG_DB=$BATS_TEST_TMPDIR/not-created.sqlite"
+  [ "$status" -eq 0 ]
+  [[ "$output" != *"RAG index "*"old (index.sqlite)"* ]]
+}
+
+@test "harness-vitals: legacy DEV_ROOT index still receives freshness warning" {
+  dev="$BATS_TEST_TMPDIR/dev"; mkdir -p "$dev/rag-index"
+  touch -t 202001010000 "$dev/rag-index/index.sqlite"
+  touch "$dev/rag-index/queries.sqlite"
+  run vitals "DEV_ROOT=$dev"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"RAG index "*"old (index.sqlite)"* ]]
+}
+
+@test "harness-vitals: legacy DEV_ROOT index.db is not hidden by a fresh auxiliary DB" {
+  dev="$BATS_TEST_TMPDIR/dev"; mkdir -p "$dev/rag-index"
+  touch -t 202001010000 "$dev/rag-index/index.db"
+  touch "$dev/rag-index/queries.sqlite"
+  run vitals "DEV_ROOT=$dev"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"RAG index "*"old (index.db)"* ]]
+}
+
 # --- #192: python3 may be a broken Windows Store stub; resolve a working interpreter ---
 
 @test "py-resolve: skips a python3 that exits 49 and falls back to python" {

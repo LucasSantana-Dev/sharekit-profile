@@ -158,6 +158,20 @@ if [ -f "$RPM" ]; then
   if [ -n "$channel_version" ] && [ "$mk_version" != "$channel_version" ]; then
     err "marketplace metadata.version $mk_version != release channel $channel_version (.release-please-manifest.json)"
   fi
+  # The ShareKit installer reads sharekit.toml, not marketplace.json.
+  # Gate that public profile version against the same release channel.
+  if [ -n "$channel_version" ]; then
+    profile_version=""
+    if [ -f "$ROOT/sharekit.toml" ]; then
+      profile_version="$(awk -F '"' '
+        /^[[:space:]]*\[/ { profile = ($0 ~ /^[[:space:]]*\[profile\][[:space:]]*(#.*)?$/) }
+        profile && /^[[:space:]]*version[[:space:]]*=[[:space:]]*"/ { print $2 }
+      ' "$ROOT/sharekit.toml")"
+    fi
+    if [ "$profile_version" != "$channel_version" ]; then
+      err "sharekit.toml profile.version $profile_version != release channel $channel_version (.release-please-manifest.json)"
+    fi
+  fi
   # A plugin version that never moves keeps marketplace installs on the first
   # release forever ("already at the latest version"). Every plugin entry must
   # track the channel; release-please bumps them through extra-files jsonpaths.

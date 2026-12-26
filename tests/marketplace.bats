@@ -16,6 +16,7 @@ mk_fixture() { # $1 = fixture root
   printf '{"hooks":{}}\n' > "$1/claude/hooks/hooks.json"
   printf 'demo-skill\n' > "$1/curated-skills.txt"
   printf 'demo-hook.sh\nhooks.json\n' > "$1/curated-hooks.txt"
+  printf '[profile]\nversion = "1.0.0"\n' > "$1/sharekit.toml"
   cat > "$1/.claude-plugin/marketplace.json" <<'EOF'
 {
   "name": "fixture",
@@ -177,4 +178,33 @@ json.dump(data, open(p, "w"))
 PY
   result=$( bash "$REPO_ROOT/scripts/check-marketplace.sh" "$TEST_TMP/empty" 2>&1 || true )
   [[ "$result" == *"installs empty"* ]]
+}
+
+@test "check-marketplace: sharekit.toml version drift fails" {
+  mk_fixture "$TEST_TMP/profile-drift"
+  local root="$TEST_TMP/profile-drift"
+  jq '.metadata.version = "1.0.0"' "$root/.claude-plugin/marketplace.json" > "$root/marketplace.json"
+  mv "$root/marketplace.json" "$root/.claude-plugin/marketplace.json"
+  printf '{".":"1.0.0"}\n' > "$root/.release-please-manifest.json"
+  printf '[profile]\nversion = "0.5.0"\n' > "$root/sharekit.toml"
+  run bash "$REPO_ROOT/scripts/check-marketplace.sh" "$root"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"sharekit.toml profile.version 0.5.0 != release channel 1.0.0"* ]]
+}
+
+@test "check-marketplace: missing sharekit profile version fails" {
+  mk_fixture "$TEST_TMP/profile-missing"
+  local root="$TEST_TMP/profile-missing"
+  jq '.metadata.version = "1.0.0"' "$root/.claude-plugin/marketplace.json" > "$root/marketplace.json"
+  mv "$root/marketplace.json" "$root/.claude-plugin/marketplace.json"
+  printf '{".":"1.0.0"}\n' > "$root/.release-please-manifest.json"
+  printf '[profile]\nname = "fixture"\n[other]\nversion = "1.0.0"\n' > "$root/sharekit.toml"
+  run bash "$REPO_ROOT/scripts/check-marketplace.sh" "$root"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"sharekit.toml profile.version"* ]]
+}
+
+@test "release-please includes the sharekit profile version" {
+  jq -e 'any(.packages["."]["extra-files"][]; .type == "generic" and .path == "sharekit.toml")' "$REPO_ROOT/release-please-config.json"
+  grep -Eq '^version = "[0-9]+[.][0-9]+[.][0-9]+" # x-release-please-version$' "$REPO_ROOT/sharekit.toml"
 }
