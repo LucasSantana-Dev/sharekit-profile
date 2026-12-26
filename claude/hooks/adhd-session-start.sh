@@ -7,7 +7,7 @@ set -euo pipefail
 command -v jq >/dev/null 2>&1 || exit 0
 . "$(dirname "${BASH_SOURCE[0]}")/policy-mode.sh" 2>/dev/null || SHAREKIT_POLICY=default
 [ "$SHAREKIT_POLICY" = operator ] || exit 0
-if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && grep -qs 'hooks/adhd-session-start.sh' "${HOME:-}/.claude/settings.json"; then
+if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && grep -qs 'hooks/adhd-session-start.sh' "${CLAUDE_CONFIG_DIR:-${HOME:-}/.claude}/settings.json"; then
   exit 0   # user-level install already runs it; do not inject the rules twice
 fi
 
