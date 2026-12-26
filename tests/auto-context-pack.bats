@@ -13,11 +13,17 @@ setup() {
   py_path="$(dirname "$(command -v python3)"):/usr/bin:/bin"
   prompt='please implement the parser and fix the failing test'
   payload=$(python3 -c 'import json,sys; print(json.dumps({"prompt":sys.argv[1],"cwd":sys.argv[2]}))' "$prompt" "$project")
-  printf '#!/bin/sh\nprintf "solo\\n"\n' > "$home/.claude/scripts/repo-mode.sh"
-  chmod +x "$home/.claude/scripts/repo-mode.sh"
+  cp "$root/claude/scripts/repo-mode.sh" "$home/.claude/scripts/repo-mode.sh"
+  fixture_git init -q
+  mkdir -p "$project/.agents"
+  printf 'solo\n' > "$project/.agents/mode"
   # Deliberately not the payload cwd: the public pack must use the project's
   # actual working directory for sqlrecall's process-level client selection.
   cd "$BATS_TEST_TMPDIR"
+}
+
+fixture_git() {
+  env -i HOME="$home" PATH="$py_path" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null git -C "$project" "$@"
 }
 
 invoke() {
@@ -88,16 +94,94 @@ PY
 
 @test "sqlrecall route skips cooperative repos and fails closed on unknown repo mode" {
   package_fixture
-  printf '#!/bin/sh\nprintf "cooperative\\n"\n' > "$home/.claude/scripts/repo-mode.sh"
+  printf 'cooperative\n' > "$project/.agents/mode"
   run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
   [ "$status" -eq 0 ]
   [ -z "$output" ]
   grep -q '^coop-skip ' "$log"
-  printf '#!/bin/sh\nexit 1\n' > "$home/.claude/scripts/repo-mode.sh"
+  # Simulate an old runtime classifier that does not understand --strict.
+  printf '#!/bin/sh\nprintf "solo\\n"\n' > "$home/.claude/scripts/repo-mode.sh"
   run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
   [ "$status" -eq 0 ]
   [ -z "$output" ]
   grep -q '^repo-mode-unknown ' "$log"
+}
+
+@test "sqlrecall route refuses a non-repo cwd or Git unavailable" {
+  package_fixture
+  plain="$BATS_TEST_TMPDIR/not a repo"; mkdir -p "$plain"
+  original_payload="$payload"
+  payload=$(python3 -c 'import json,sys; print(json.dumps({"prompt":sys.argv[1],"cwd":sys.argv[2]}))' "$prompt" "$plain")
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]; [ -z "$output" ]; grep -q '^repo-mode-unknown ' "$log"
+  printf 'gitdir: /nonexistent/fixture\n' > "$plain/.git"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]; [ -z "$output" ]; grep -q '^repo-mode-unknown ' "$log"
+  payload="$original_payload"
+  stubs="$BATS_TEST_TMPDIR/stubs"; mkdir -p "$stubs"
+  printf '#!/bin/sh\nexit 127\n' > "$stubs/git"; chmod +x "$stubs/git"
+  py_path="$stubs:$py_path"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]; [ -z "$output" ]; grep -q '^repo-mode-unknown ' "$log"
+}
+
+@test "sqlrecall route requires an explicit local marker for a no-remote repo" {
+  package_fixture
+  mv "$project/.agents/mode" "$BATS_TEST_TMPDIR/saved-mode"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]; [ -z "$output" ]; grep -q '^repo-mode-unknown ' "$log"
+  mv "$BATS_TEST_TMPDIR/saved-mode" "$project/.agents/mode"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]; [ "$output" = 'SQLRECALL PACK FIXTURE' ]
+  fixture_git add .agents/mode
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]; [ -z "$output" ]; grep -q '^repo-mode-unknown ' "$log"
+}
+
+@test "sqlrecall route verifies solo origin and rejects remote lookup or shortlog failures" {
+  package_fixture
+  mv "$project/.agents/mode" "$BATS_TEST_TMPDIR/saved-mode"
+  fixture_git -c user.name='Lucas' -c user.email='t@example.com' commit -q --allow-empty -m init
+  fixture_git remote add origin https://github.com/example/fixture.git
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python" SOLO_OWNERS=example
+  [ "$status" -eq 0 ]; [ "$output" = 'SQLRECALL PACK FIXTURE' ]
+  stubs="$BATS_TEST_TMPDIR/stubs"; mkdir -p "$stubs"
+  real_git=$(command -v git)
+  for broken in remote: remote:get-url shortlog:-sne; do
+    cat > "$stubs/git" <<SH
+#!/bin/sh
+case "\${3:-}:\${4:-}" in $broken) exit 1 ;; esac
+exec "$real_git" "\$@"
+SH
+    chmod +x "$stubs/git"
+    run invoke "SQLRECALL_PACK_PYTHON=$pack_python" "PATH=$stubs:$py_path" SOLO_OWNERS=example
+    [ "$status" -eq 0 ]; [ -z "$output" ]; grep -q '^repo-mode-unknown ' "$log"
+  done
+}
+
+@test "sqlrecall route rejects Git location override and keeps local cooperative veto" {
+  package_fixture
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python" "GIT_DIR=$project/.git"
+  [ "$status" -eq 0 ]; [ -z "$output" ]; grep -q '^repo-mode-unknown ' "$log"
+  # Even with a local solo marker, a machine-local cooperative override wins.
+  printf '#!/bin/sh\nprintf "cooperative\\n"\n' > "$home/.claude/repo-mode.local.sh"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]; [ -z "$output" ]; grep -q '^coop-skip ' "$log"
+}
+
+@test "sqlrecall output cap counts UTF-8 bytes including final newline" {
+  package_fixture
+  utf8=$(locale -a | awk 'tolower($0) ~ /^en_us\.utf-?8$|^c\.utf-?8$/ { print; exit }')
+  [ -n "$utf8" ] || skip "UTF-8 locale unavailable"
+  printf 'print("á" * 1750)\n' > "$site/pack.py"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python" "LC_ALL=$utf8"
+  [ "$status" -eq 0 ]; [ -z "$output" ]
+  grep -q 'pack-bytes=3501 (discarded)' "$log"
+  printf 'print("á" * 1749 + "x")\n' > "$site/pack.py"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python" "LC_ALL=$utf8"
+  [ "$status" -eq 0 ]
+  [ "$(printf '%s\n' "$output" | wc -c | tr -d '[:space:]')" -eq 3500 ]
+  grep -q '^green .*pack-bytes=3500' "$log"
 }
 
 @test "sqlrecall route discards oversize or partially failed pack output" {
@@ -116,6 +200,11 @@ PY
 
 @test "existing DEV_ROOT pack still works without the new opt-in" {
   legacy_fixture
+  run invoke
+  [ "$status" -eq 0 ]
+  [ "$output" = 'LEGACY PACK FIXTURE' ]
+  plain="$BATS_TEST_TMPDIR/legacy non-repo"; mkdir -p "$plain"
+  payload=$(python3 -c 'import json,sys; print(json.dumps({"prompt":sys.argv[1],"cwd":sys.argv[2]}))' "$prompt" "$plain")
   run invoke
   [ "$status" -eq 0 ]
   [ "$output" = 'LEGACY PACK FIXTURE' ]

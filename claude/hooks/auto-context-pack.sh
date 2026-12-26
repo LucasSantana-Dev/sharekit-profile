@@ -89,19 +89,28 @@ except Exception:
 # Cooperative-mode guard (standards/cooperative-mode.md): the RAG pack contains
 # personal-vault content (memory/plans/handoffs). In team repos, allow only the
 # repo-local graph context (handled above); skip the pack entirely.
-if ! REPO_MODE=$("$HOME/.claude/scripts/repo-mode.sh" "$CWD" 2>/dev/null); then
-  REPO_MODE=""
-fi
-if [ "$REPO_MODE" = "cooperative" ]; then
-  echo "coop-skip $TS prompt-len=${#PROMPT}" >> "$LOG"
-  exit 0
-fi
-# The portable route is an explicit opt-in, not a reason to introduce a new
-# personal-memory injection when repository posture is unknown. Leave the
-# legacy route's existing behavior unchanged.
-if [ -n "${SQLRECALL_PACK_PYTHON:-}" ] && [ "$REPO_MODE" != "solo" ]; then
-  echo "repo-mode-unknown $TS prompt-len=${#PROMPT}" >> "$LOG"
-  exit 0
+if [ -n "${SQLRECALL_PACK_PYTHON:-}" ]; then
+  # Resolve the same physical directory for verification and execution; do not
+  # follow a relative or symlinked cwd a second time after classification.
+  if ! CWD=$(cd "$CWD" 2>/dev/null && pwd -P); then
+    echo "repo-mode-unknown $TS prompt-len=${#PROMPT}" >> "$LOG"
+    exit 0
+  fi
+  # Require the strict reply from the classifier, not a legacy solo reply
+  # which can also mean that Git or the remote lookup failed.
+  if ! REPO_MODE=$("$HOME/.claude/scripts/repo-mode.sh" "$CWD" --strict 2>/dev/null); then
+    REPO_MODE=""
+  fi
+  case "$REPO_MODE" in
+    verified:solo) ;;
+    verified:cooperative|cooperative) echo "coop-skip $TS prompt-len=${#PROMPT}" >> "$LOG"; exit 0 ;;
+    *) echo "repo-mode-unknown $TS prompt-len=${#PROMPT}" >> "$LOG"; exit 0 ;;
+  esac
+else
+  if [ "$("$HOME/.claude/scripts/repo-mode.sh" "$CWD" 2>/dev/null || echo solo)" = "cooperative" ]; then
+    echo "coop-skip $TS prompt-len=${#PROMPT}" >> "$LOG"
+    exit 0
+  fi
 fi
 
 if [ -f "$CWD/graphify-out/graph.json" ] && command -v graphify &>/dev/null; then
@@ -184,10 +193,16 @@ if [ -z "$OUTPUT" ]; then
   echo "timeout $TS prompt-len=${#PROMPT}" >> "$LOG"
   exit 0
 fi
-if [ ${#OUTPUT} -gt 3500 ]; then
-  echo "oversize $TS prompt-len=${#PROMPT} pack-bytes=${#OUTPUT} (discarded)" >> "$LOG"
+PACK_SIZE=${#OUTPUT}
+if [ -n "${SQLRECALL_PACK_PYTHON:-}" ]; then
+  # Count actual emitted UTF-8 bytes, including the final newline, instead of
+  # locale-dependent shell character length. Leave legacy accounting unchanged.
+  PACK_SIZE=$(printf '%s\n' "$OUTPUT" | wc -c | tr -d '[:space:]')
+fi
+if [ "$PACK_SIZE" -gt 3500 ]; then
+  echo "oversize $TS prompt-len=${#PROMPT} pack-bytes=$PACK_SIZE (discarded)" >> "$LOG"
   exit 0
 fi
 
-echo "green $TS prompt-len=${#PROMPT} pack-bytes=${#OUTPUT}" >> "$LOG"
+echo "green $TS prompt-len=${#PROMPT} pack-bytes=$PACK_SIZE" >> "$LOG"
 printf '%s\n' "$OUTPUT"

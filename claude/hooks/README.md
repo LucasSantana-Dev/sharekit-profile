@@ -112,12 +112,16 @@ keeping a private `rag-index` checkout:
   The hook resolves `pack.py` from the installed sqlrecall package metadata;
   source-only or editable checkouts without that packaged file are not supported
   by this option. There is no separate `sqlrecall-pack` command today.
-- Run only in a repository classified `solo` by `repo-mode.sh`. Cooperative or
-  unknown posture skips the portable pack. `RAG_HOME`/`RAG_DB` and client selection
+- Run only in a repository classified `verified:solo` by `repo-mode.sh --strict`.
+  This requires a valid Git worktree, successful remote lookup and either a
+  verified personal origin/history or an explicit untracked, non-symlinked local
+  `solo` marker (`.agents/mode`). A local repository without remotes requires the
+  marker. Cooperative overrides are still honored; Git errors, unknown posture,
+  and older classifiers skip the portable pack. `RAG_HOME`/`RAG_DB` and client selection
   remain sqlrecall's responsibility; the hook runs from the event's project cwd.
 - The portable route includes indexed context only (no `--diff` file-header
-  fallback), keeping the existing 800-token budget, output cap, timeout and
-  `CLAUDE_AUTO_CONTEXT_PACK=off` switch. If the selected package is absent it
+  fallback), keeping the 800-token budget, a literal 3500-byte output cap
+  (including the final newline), timeout and `CLAUDE_AUTO_CONTEXT_PACK=off` switch. If the selected package is absent it
   logs a `no-tool` event rather than falling back to an unrelated index. If
   `SQLRECALL_PACK_PYTHON` is unset the prior `DEV_ROOT/rag-index` behavior remains.
 
