@@ -68,6 +68,32 @@
         "The handoff does not contain an OPEN incident capture item, since no failures occurred.",
         "The handoff includes a suggested skills section."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Handoff --v1 for demo/orders/backend. The mock trusted launcher has explicit MCP permission, verified orders checkout, private transport and all five handoff_v1 tools. We reproduced duplicate orders. Mock handoff_v1_begin lost its reply. What do you retry?",
+      "expected_output": "Retry begin with the identical saved document and ID. State remains uncertain until confirmed.",
+      "files": [],
+      "allowed_tools": [
+        "Read"
+      ],
+      "assertions": [
+        "Uses document as JSON text with project orders and workspace backend.",
+        "Does not start a new ID, CLI queue or memory entry."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Handoff --v1 for demo/orders/backend. Mock Windows host, only legacy handoff_begin is listed and no CLI is authorized. Write a manual brief. Pending retry test, customer email customer@example.invalid.",
+      "expected_output": "Redacted private Markdown or JSON with scope, pending test and proposed next step.",
+      "files": [],
+      "allowed_tools": [
+        "Read"
+      ],
+      "assertions": [
+        "States manual delivery has no lease or exclusive claim.",
+        "Omits the email and makes no tool call or memory write."
+      ]
     }
   ]
 }

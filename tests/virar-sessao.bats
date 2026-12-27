@@ -43,3 +43,41 @@ setup() { REPO_ROOT="$(cd "${BATS_TEST_DIRNAME}/.." && pwd)"; }
     [ -z "$(hook startup)" ]
   done
 }
+
+@test "handoff and resume v1: run the shared CLI example against a private mock queue" {
+  local skills="$REPO_ROOT/claude/skills" guide="$REPO_ROOT/claude/skills/handoff/references/v1.md"
+  for name in handoff resume; do
+    ref=$(sed -n 's/.*\[structured workflow\](\([^)]*\)).*/\1/p' "$skills/$name/SKILL.md")
+    [ "$skills/$name/$ref" -ef "$guide" ]
+  done
+  cd "$BATS_TEST_TMPDIR"
+  export HOME="$PWD" DB="$PWD/private queue" LAYER=demo PROJECT=orders WORKSPACE=backend
+  export ACTOR=receiver REQUEST=retry-a DOCUMENT="$PWD/doc" RECEIPT="$PWD/receipt"
+  sed -n '/^```json$/,/^```$/p' "$guide" | sed '1d;$d' > "$DOCUMENT"
+  export ID
+  ID=$(jq -er 'select(.schema=="handoff.v1" and .scope=={project_id:"orders",workspace:"backend"}) | .id' "$DOCUMENT")
+  cat > lorekite-handoff <<'MOCK'
+#!/usr/bin/env bash
+set -eu
+[[ "$1" == --db && "$2" == "$DB" && "$3" == --layer && "$4" == demo ]]
+[[ "$5" == --project && "$6" == orders && "$7" == --workspace && "$8" == backend ]]
+shift 8
+case "$*" in
+  emit) cmp - "$DOCUMENT" ;;
+  list) echo "$ID" ;;
+  "claim $ID --actor receiver --request retry-a --lease 300") echo private-receipt ;;
+  "ack $ID --actor receiver"|"close $ID --actor receiver") [[ "$(cat)" == private-receipt ]] ;;
+  *) exit 1 ;;
+esac
+echo "$1" >> calls
+MOCK
+  chmod +x lorekite-handoff
+  sed -n '/^```bash$/,/^```$/p' "$guide" | sed '1d;$d' > example
+  run env PATH="$PWD:$PATH" WORKSPACE="" bash -eu example
+  [ "$status" -ne 0 ] && [ ! -e calls ]
+  run env PATH="$PWD:$PATH" bash -eu example
+  [ "$status" -eq 0 ]
+  [ "$output" = "$ID" ]
+  [ "$(paste -sd, calls)" = emit,list,claim,ack,close ]
+  [ "$(find receipt -perm 600)" = receipt ]
+}
