@@ -105,13 +105,25 @@ wire it to `UserPromptSubmit`, you can optionally point it at an installed
 [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) distribution without
 keeping a private `rag-index` checkout:
 
-- Install sqlrecall in its own virtual environment (for instance via `pipx`) and
-  build your chosen index according to its README. Use the absolute path to
-  that environment's Python interpreter as `SQLRECALL_PACK_PYTHON` (e.g.
-  `/path/to/sqlrecall/venv/bin/python` or `C:/path/to/venv/Scripts/python.exe`).
-  The hook resolves `pack.py` from the installed sqlrecall package metadata;
-  source-only or editable checkouts without that packaged file are not supported
-  by this option. There is no separate `sqlrecall-pack` command today.
+If pip cannot find `sqlrecall` on PyPI, install the pinned 1.2.0 source
+revision below with Git and Python 3.10+ (macOS or Linux). Use a regular
+install so the distribution metadata lists `pack.py`, which the hook needs.
+An editable checkout can omit that file from the metadata.
+
+```bash
+python3 -m venv "$HOME/.venvs/sqlrecall"
+export SQLRECALL_PACK_PYTHON="$HOME/.venvs/sqlrecall/bin/python"
+"$SQLRECALL_PACK_PYTHON" -m pip install "git+https://github.com/LucasSantana-Dev/sqlrecall.git@2a3ca6a9692642508279e7a20eafa8c763b12e3b"
+"$HOME/.venvs/sqlrecall/bin/sqlrecall-build"
+```
+
+On first run, edit the generated `sources.yaml` under `RAG_HOME` (default
+`~/.sqlrecall`) to select your sources, then rerun
+`"$HOME/.venvs/sqlrecall/bin/sqlrecall-build"`. Launch Claude Code with
+the same `RAG_HOME` and exported `SQLRECALL_PACK_PYTHON`. The latter must
+be an absolute interpreter path (on Windows, e.g. `C:/path/to/venv/Scripts/python.exe`).
+There is no separate `sqlrecall-pack` command.
+
 - Run only in a repository classified `verified:solo` by `repo-mode.sh --strict`.
   The event must supply a nonempty absolute cwd string pointing to an existing
   directory; there is no hook-process PWD fallback on the portable route. It
