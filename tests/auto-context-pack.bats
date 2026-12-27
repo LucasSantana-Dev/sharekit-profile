@@ -32,14 +32,16 @@ invoke() {
 
 package_fixture() {
   # A minimal installed-distribution fixture for Python's standard metadata
-  # resolver. No pip/download, no sqlrecall imports, and no index reads.
+  # resolver. No pip/download, no package imports, and no index reads.
   venv="$BATS_TEST_TMPDIR/sqlrecall env"
   python3 -m venv --without-pip "$venv"
   pack_python="$venv/bin/python"
   site=$("$pack_python" -I -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
-  mkdir -p "$site/sqlrecall-1.2.0.dist-info"
-  printf 'Name: sqlrecall\nVersion: 1.2.0\n' > "$site/sqlrecall-1.2.0.dist-info/METADATA"
-  printf 'pack.py,,\n' > "$site/sqlrecall-1.2.0.dist-info/RECORD"
+  local package_name="${1:-sqlrecall}"
+  local info="$site/$package_name-1.2.0.dist-info"
+  mkdir -p "$info"
+  printf 'Name: %s\nVersion: 1.2.0\n' "$package_name" > "$info/METADATA"
+  printf 'pack.py,,\n' > "$info/RECORD"
   cat > "$site/pack.py" <<'PY'
 from pathlib import Path
 import sys
@@ -255,8 +257,8 @@ SH
   [ "$status" -eq 0 ]; [ "$output" = 'LEGACY PACK FIXTURE' ]
 }
 
-@test "uploaded plugin can run the optional sqlrecall hook without a profile install" {
-  package_fixture
+check_plugin_pack() {
+  package_fixture "$1"
   home="$BATS_TEST_TMPDIR/clean home"
   mkdir -p "$home"
   plugin="$BATS_TEST_TMPDIR/unpacked plugin"
@@ -277,4 +279,12 @@ SH
   [ "$status" -eq 0 ]
   [ -z "$output" ]
   grep -q '^coop-skip ' "$log"
+}
+
+@test "uploaded plugin can run the optional LoreKite hook without a profile install" {
+  check_plugin_pack lorekite
+}
+
+@test "uploaded plugin can run the optional sqlrecall hook without a profile install" {
+  check_plugin_pack sqlrecall
 }

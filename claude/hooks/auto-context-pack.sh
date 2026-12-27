@@ -9,8 +9,8 @@
 #   short        — prompt <24 chars (chitchat, slash commands)
 #   long-workflow — agentic skill prompt (parallel-phases etc.)
 #   no-match     — regex didn't match coding-intent keywords
-#   no-tool      — RAG venv or selected sqlrecall package missing
-#   repo-mode-unknown — explicit sqlrecall route could not establish solo mode
+#   no-tool      — RAG venv or selected context pack package missing
+#   repo-mode-unknown — explicit package route could not establish solo mode
 #   timeout      — pack.py failed, ran past 20s, or returned empty
 #   oversize     — output exceeded 3500 bytes (discarded)
 #   graph        — graphify knowledge-graph context injected (RAG skipped)
@@ -157,7 +157,7 @@ fi
 # Budget reduced 2026-05-15: 1800 -> 800 to stop autocompact thrash.
 # Hard cap on output bytes — discard if pack returns oversize.
 if [ -n "${SQLRECALL_PACK_PYTHON:-}" ]; then
-  # sqlrecall ships pack.py as a Python module, not a console script. Use only
+  # LoreKite ships pack.py as a Python module, not a console script. Use only
   # the explicitly selected installed distribution, never an unrelated module
   # named pack from the working tree or another Python environment.
   PACK_TOOL="$SQLRECALL_PACK_PYTHON"
@@ -169,7 +169,7 @@ if [ -n "${SQLRECALL_PACK_PYTHON:-}" ]; then
     echo "no-tool $TS sqlrecall-python-missing" >> "$LOG"
     exit 0
   fi
-  # Client-layer selection in sqlrecall comes from the actual process cwd. The
+  # Client-layer selection in LoreKite comes from the actual process cwd. The
   # --cwd flag is also used for repo search. Do not pass --diff in this new
   # route: the pack module can read unmatched explicit files outside its index.
   if OUTPUT=$(cd "$CWD" 2>/dev/null && timeout 20 "$PACK_TOOL" -I -X utf8 -c '
@@ -177,9 +177,13 @@ import os
 import runpy
 from importlib.metadata import PackageNotFoundError, distribution
 
-try:
-    dist = distribution("sqlrecall")
-except PackageNotFoundError:
+for name in ("lorekite", "sqlrecall"):
+    try:
+        dist = distribution(name)
+        break
+    except PackageNotFoundError:
+        continue
+else:
     raise SystemExit(127)
 entry = next((f for f in dist.files or () if f.as_posix() == "pack.py"), None)
 if entry is None:
