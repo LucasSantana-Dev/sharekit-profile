@@ -115,7 +115,9 @@ if [ -n "${SQLRECALL_PACK_PYTHON:-}" ]; then
   fi
   # Require the strict reply from the classifier, not a legacy solo reply
   # which can also mean that Git or the remote lookup failed.
-  if ! REPO_MODE=$("$HOME/.claude/scripts/repo-mode.sh" "$CWD" --strict 2>/dev/null); then
+  # Use the classifier shipped beside this hook, including in a standalone plugin.
+  classifier="$(dirname "${BASH_SOURCE[0]}")/../scripts/repo-mode.sh"
+  if ! REPO_MODE=$("$classifier" "$CWD" --strict 2>/dev/null); then
     REPO_MODE=""
   fi
   case "$REPO_MODE" in
