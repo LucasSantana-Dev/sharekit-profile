@@ -10,7 +10,8 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 pkg="$work/sharekit"
-mkdir -p "$pkg/.claude-plugin"
+mkdir -p "$pkg/.claude-plugin" "$pkg/scripts"
+cp "$root/claude/scripts/repo-mode.sh" "$pkg/scripts/"
 cp -R "$root/claude/skills" "$root/claude/agents" "$root/claude/hooks" "$pkg/"
 rm -rf "$pkg/skills/.archive"
 

@@ -254,3 +254,27 @@ SH
   run invoke
   [ "$status" -eq 0 ]; [ "$output" = 'LEGACY PACK FIXTURE' ]
 }
+
+@test "uploaded plugin can run the optional sqlrecall hook without a profile install" {
+  package_fixture
+  home="$BATS_TEST_TMPDIR/clean home"
+  mkdir -p "$home"
+  plugin="$BATS_TEST_TMPDIR/unpacked plugin"
+  bash "$root/scripts/build-plugin-zip.sh" "$BATS_TEST_TMPDIR/plugin.zip"
+  unzip -q "$BATS_TEST_TMPDIR/plugin.zip" -d "$plugin"
+  hook="$plugin/hooks/auto-context-pack.sh"
+  log="$home/.claude/hooks/auto-context-pack.log"
+  run grep -Fq 'auto-context-pack.sh' "$plugin/hooks/hooks.json"
+  [ "$status" -eq 1 ]
+
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python" "CLAUDE_PLUGIN_ROOT=$plugin"
+  [ "$status" -eq 0 ]
+  [ "$output" = 'SQLRECALL PACK FIXTURE' ] || { cat "$log"; return 1; }
+  cmp "$root/claude/scripts/repo-mode.sh" "$plugin/scripts/repo-mode.sh"
+
+  printf 'cooperative\n' > "$project/.agents/mode"
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python" "CLAUDE_PLUGIN_ROOT=$plugin"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ]
+  grep -q '^coop-skip ' "$log"
+}
