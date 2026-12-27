@@ -32,14 +32,20 @@ invoke() {
 
 package_fixture() {
   # A minimal installed-distribution fixture for Python's standard metadata
-  # resolver. No pip/download, no sqlrecall imports, and no index reads.
+  # resolver. No pip/download, no package imports, and no index reads.
   venv="$BATS_TEST_TMPDIR/sqlrecall env"
   python3 -m venv --without-pip "$venv"
   pack_python="$venv/bin/python"
   site=$("$pack_python" -I -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
-  mkdir -p "$site/sqlrecall-1.2.0.dist-info"
-  printf 'Name: sqlrecall\nVersion: 1.2.0\n' > "$site/sqlrecall-1.2.0.dist-info/METADATA"
-  printf 'pack.py,,\n' > "$site/sqlrecall-1.2.0.dist-info/RECORD"
+  install_pack_fixture "${1:-sqlrecall}"
+}
+
+install_pack_fixture() {
+  local package_name="${1//-/_}"
+  local info="$site/$package_name-1.2.0.dist-info"
+  mkdir -p "$info"
+  printf 'Name: %s\nVersion: 1.2.0\n' "$1" > "$info/METADATA"
+  printf 'pack.py,,\n' > "$info/RECORD"
   cat > "$site/pack.py" <<'PY'
 from pathlib import Path
 import sys
@@ -68,6 +74,48 @@ PY
   [ "$status" -eq 0 ]
   [ "$output" = 'SQLRECALL PACK FIXTURE' ]
   grep -q '^green ' "$log"
+}
+
+assert_pack_skipped() {
+  run invoke "SQLRECALL_PACK_PYTHON=$pack_python"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ] || { echo "$output"; return 1; }
+  [ ! -e "$site/executed" ]
+  tail -1 "$log" | grep -q '^no-tool '
+}
+
+check_mixed_pack() {
+  package_fixture "$1"
+  install_pack_fixture "$2"
+  # Both distributions claim the same path. Only the last writer survives.
+  printf 'from pathlib import Path\nPath(__file__).with_name("executed").touch()\nprint("%s-LAST-WRITER")\n' "$2" > "$site/pack.py"
+  legacy_fixture
+  assert_pack_skipped
+}
+
+@test "mixed packs refuse SQLRecall installed after LoreKite" {
+  check_mixed_pack lorekite sqlrecall
+}
+
+@test "mixed packs refuse LoreKite installed after SQLRecall" {
+  check_mixed_pack sqlrecall lorekite
+}
+
+@test "mixed packs refuse a conflicting shelfmark-rag installation" {
+  check_mixed_pack sqlrecall shelfmark-rag
+}
+
+@test "mixed packs still conflict when the second RECORD is missing" {
+  package_fixture lorekite
+  install_pack_fixture sqlrecall
+  rm "$site/sqlrecall-1.2.0.dist-info/RECORD"
+  assert_pack_skipped
+}
+
+@test "a lone package with missing metadata cannot supply a pack" {
+  package_fixture lorekite
+  rm "$site/lorekite-1.2.0.dist-info/METADATA"
+  assert_pack_skipped
 }
 
 @test "sqlrecall route is opt-in and respects the off switch" {
@@ -255,8 +303,8 @@ SH
   [ "$status" -eq 0 ]; [ "$output" = 'LEGACY PACK FIXTURE' ]
 }
 
-@test "uploaded plugin can run the optional sqlrecall hook without a profile install" {
-  package_fixture
+check_plugin_pack() {
+  package_fixture "$1"
   home="$BATS_TEST_TMPDIR/clean home"
   mkdir -p "$home"
   plugin="$BATS_TEST_TMPDIR/unpacked plugin"
@@ -277,4 +325,12 @@ SH
   [ "$status" -eq 0 ]
   [ -z "$output" ]
   grep -q '^coop-skip ' "$log"
+}
+
+@test "uploaded plugin can run the optional LoreKite hook without a profile install" {
+  check_plugin_pack lorekite
+}
+
+@test "uploaded plugin can run the optional sqlrecall hook without a profile install" {
+  check_plugin_pack sqlrecall
 }

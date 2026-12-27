@@ -98,31 +98,37 @@ Not bound in `settings.json`; each has a live caller or an open decision. Delete
 
 Deleted in Wave B (recoverable from `~/.claude-env` git history): `tool-shortlist`, `cycle` and its callees (`deploy-watch`, `diagnose`, `distill`, `propose`, `memory-consolidate`, `dispatch`), `session-token-stop`, `message-counter`, `turn-counter`, `snapshot-compact`, `trajectory-log`, `skill-outcome-logger` and `rtk-miss-detector` (merged into tool-logger), `main-release-drift-nudge` and `memory-index-size-alert` (folded into harness-vitals), `sessionend-rag-sync`, `bash-repeat-cache`, `check-stuck-loop`, `compaction-guard`, `harness-drift-nudge`, `hotfix-followup-tracker`, `multiedit-nudge`, `post-compact-reset`, `rag-usage-tracker`, `release-branch-detector`, `repeat-read-guard`, `session-start-load`, and the inert `updatedToolOutput` hooks.
 
-### Optional sqlrecall context packs
+<a id="optional-sqlrecall-context-packs"></a>
 
-The `auto-context-pack.sh` hook is **not** enabled by this profile. If you manually
-wire it to `UserPromptSubmit`, you can optionally point it at an installed
-[sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) distribution without
-keeping a private `rag-index` checkout:
+### Optional LoreKite context packs
 
-If pip cannot find `sqlrecall` on PyPI, install the pinned 1.2.0 source
-revision below with Git and Python 3.10+ (macOS or Linux). Use a regular
+This profile leaves `auto-context-pack.sh` disabled. If you manually wire it to
+`UserPromptSubmit`, set `SQLRECALL_PACK_PYTHON` to an interpreter with
+[LoreKite](https://github.com/LucasSantana-Dev/lorekite) installed. The hook
+accepts either `lorekite` or an existing `sqlrecall` installation. Use a separate
+environment for each. Both packages and the older `shelfmark-rag` share
+`pack.py`. If more than one is present, the hook logs `no-tool` and skips
+context injection. Point it at a clean environment with a single supported
+package. The hook never modifies your installation.
+
+For a new environment, install the pinned LoreKite 1.2.0 source revision with
+Git and Python 3.10+ (macOS or Linux). Use a regular
 install so the distribution metadata lists `pack.py`, which the hook needs.
 An editable checkout can omit that file from the metadata.
 
 ```bash
-python3 -m venv "$HOME/.venvs/sqlrecall"
-export SQLRECALL_PACK_PYTHON="$HOME/.venvs/sqlrecall/bin/python"
-"$SQLRECALL_PACK_PYTHON" -m pip install "git+https://github.com/LucasSantana-Dev/sqlrecall.git@2a3ca6a9692642508279e7a20eafa8c763b12e3b"
-"$HOME/.venvs/sqlrecall/bin/sqlrecall-build"
+python3 -m venv "$HOME/.venvs/lorekite"
+export SQLRECALL_PACK_PYTHON="$HOME/.venvs/lorekite/bin/python"
+"$SQLRECALL_PACK_PYTHON" -m pip install "git+https://github.com/LucasSantana-Dev/lorekite.git@68ae4c78c058b9f4d7023c78d8526a8626c47f28"
+"$HOME/.venvs/lorekite/bin/lorekite-build"
 ```
 
 On first run, edit the generated `sources.yaml` under `RAG_HOME` (default
 `~/.sqlrecall`) to select your sources, then rerun
-`"$HOME/.venvs/sqlrecall/bin/sqlrecall-build"`. Launch Claude Code with
+`"$HOME/.venvs/lorekite/bin/lorekite-build"`. Launch Claude Code with
 the same `RAG_HOME` and exported `SQLRECALL_PACK_PYTHON`. The latter must
 be an absolute interpreter path (on Windows, e.g. `C:/path/to/venv/Scripts/python.exe`).
-There is no separate `sqlrecall-pack` command.
+The hook runs the installed `pack.py` directly.
 
 - Run only in a repository classified `verified:solo` by `repo-mode.sh --strict`.
   The event must supply a nonempty absolute cwd string pointing to an existing
@@ -132,7 +138,7 @@ There is no separate `sqlrecall-pack` command.
   `solo` marker (`.agents/mode`). A local repository without remotes requires the
   marker. Cooperative overrides are still honored; Git errors, unknown posture,
   and older classifiers skip the portable pack. `RAG_HOME`/`RAG_DB` and client selection
-  remain sqlrecall's responsibility; the hook runs from the event's project cwd.
+  remain the installed package's responsibility; the hook runs from the event's project cwd.
 - The portable route includes indexed context only (no `--diff` file-header
   fallback), keeping the 800-token budget, a literal 3500-byte output cap
   (including the final newline), timeout and `CLAUDE_AUTO_CONTEXT_PACK=off` switch. If the selected package is absent it
