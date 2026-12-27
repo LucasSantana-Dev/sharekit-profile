@@ -9,7 +9,7 @@ Install as a plugin (Claude Code 2.1.275 or later):
 /plugin install sharekit@sharekit-profile
 ```
 
-The plugin wires the hooks below from `hooks.json`. `npx @lucassantana/sharekit install --include-hooks` wires the same set from `claude/settings.json`; use one route, not both. "On failure" says what happens when the hook crashes or times out.
+The plugin wires the hooks below from `hooks.json`. `npx @lucassantana/sharekit install LucasSantana-Dev --include-hooks` wires the same set from `claude/settings.json`; use one route, not both. "On failure" says what happens when the hook crashes or times out.
 
 | Event | Matcher | Script | On failure |
 |---|---|---|---|
