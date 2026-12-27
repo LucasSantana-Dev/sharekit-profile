@@ -175,17 +175,23 @@ if [ -n "${SQLRECALL_PACK_PYTHON:-}" ]; then
   if OUTPUT=$(cd "$CWD" 2>/dev/null && timeout 20 "$PACK_TOOL" -I -X utf8 -c '
 import os
 import runpy
-from importlib.metadata import PackageNotFoundError, distribution
+from importlib.metadata import distributions
 
-for name in ("lorekite", "sqlrecall"):
-    try:
-        dist = distribution(name)
-        break
-    except PackageNotFoundError:
-        continue
-else:
+# These packages share pack.py. A RECORD cannot tell which one wrote it last.
+owners = [(name, dist) for name in ("lorekite", "sqlrecall", "shelfmark-rag")
+          for dist in distributions(name=name)]
+if len(owners) != 1:
     raise SystemExit(127)
-entry = next((f for f in dist.files or () if f.as_posix() == "pack.py"), None)
+name, dist = owners[0]
+try:
+    metadata = dist.metadata
+    files = dist.files
+except (OSError, ValueError):
+    raise SystemExit(127)
+if (name == "shelfmark-rag" or not metadata or
+        metadata.get("Name", "").lower() != name or not metadata.get("Version")):
+    raise SystemExit(127)
+entry = next((f for f in files or () if f.as_posix() == "pack.py"), None)
 if entry is None:
     raise SystemExit(127)
 path = dist.locate_file(entry)

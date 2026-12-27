@@ -105,9 +105,11 @@ Deleted in Wave B (recoverable from `~/.claude-env` git history): `tool-shortlis
 This profile leaves `auto-context-pack.sh` disabled. If you manually wire it to
 `UserPromptSubmit`, set `SQLRECALL_PACK_PYTHON` to an interpreter with
 [LoreKite](https://github.com/LucasSantana-Dev/lorekite) installed. The hook
-looks for `lorekite` first, then `sqlrecall` if absent. Existing SQLRecall
-environments need no changes. Install only one distribution per environment
-because both ship `pack.py`.
+accepts either `lorekite` or an existing `sqlrecall` installation. Use a separate
+environment for each. Both packages and the older `shelfmark-rag` share
+`pack.py`. If more than one is present, the hook logs `no-tool` and skips
+context injection. Point it at a clean environment with a single supported
+package. The hook never modifies your installation.
 
 For a new environment, install the pinned LoreKite 1.2.0 source revision with
 Git and Python 3.10+ (macOS or Linux). Use a regular
