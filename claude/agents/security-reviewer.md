@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Use when code needs vulnerability review - OWASP Top 10, secrets, unsafe patterns, auth and input handling. Not for general quality review (use code-reviewer). Returns findings ranked by severity with remediation.
+description: Vulnerability review - OWASP Top 10, secrets, unsafe patterns, auth, input handling. Not for general quality (code-reviewer).
 model: sonnet
 tools: Read, Grep, Glob, Bash
 level: 3

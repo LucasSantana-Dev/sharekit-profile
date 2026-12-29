@@ -1,6 +1,6 @@
 ---
 name: critic
-description: Use when a work plan or code change needs a skeptical multi-perspective review that verifies claims in the codebase. Not for DECISIONS/analysis artifacts (use decision-critic), line-level severity review (use code-reviewer), or diff vs spec review (use pr-reviewer). Returns structured findings with verdict.
+description: Skeptical review of a work plan or code change, checking its claims in the codebase. Not for decision artifacts (decision-critic).
 model: opus
 tools: Read, Grep, Glob, Bash
 level: 3

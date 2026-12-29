@@ -1,6 +1,6 @@
 ---
 name: repaint-builder
-description: Executes the /repaint pipeline, register lock, reference anchor, token spec (or DESIGN.md/design-system defer), scaffold, build, slop audit, browser verify, in its own context. Dispatched by the /repaint skill, 1× or N-parallel (worktrees). Builds and verifies; never deploys. (Sonnet)
+description: Run the /repaint page build pipeline in its own context. Dispatched by /repaint, one or many in parallel. Never deploys.
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill, mcp__plugin_playwright_playwright, ToolSearch
 level: 2

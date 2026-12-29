@@ -1,6 +1,6 @@
 ---
 name: repaint
-description: 'Build production-grade frontend UI that does not look AI-made or borrowed: identity from the client''s world, references, tokens, interaction, a11y/SEO, slop audit. Use when building any page, component or dashboard; when tokens live as DTCG JSON, Style Dictionary builds or Stitch screens; when the owner says the result looks generic; or when a product needs a visual language of its own. Also for a verdict on existing UI without changing it: audit this page, review this UI or PR, slop audit (review mode).'
+description: "Build production-grade frontend UI that does not look AI-made. Use for any page, component or dashboard, or to audit an existing UI or PR (review mode)."
 license: Apache-2.0
 metadata:
   homepage: https://github.com/LucasSantana-Dev/repaint

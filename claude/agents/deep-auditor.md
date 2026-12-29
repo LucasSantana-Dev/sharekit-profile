@@ -1,6 +1,6 @@
 ---
 name: deep-auditor
-description: Composite health audit that runs test-health, config-drift-detect, hook-effectiveness, security-audit, mcp-audit, plugin-audit, and socket-audit in parallel, reconciles into severity-ranked findings, cross-checks against prior decisions via RAG, and produces a prioritized remediation plan. Use for "is this project healthy", before releases, or weekly per active repo.
+description: Full project health audit (tests, config, hooks, security, MCP, plugins) with a prioritized remediation plan.
 model: sonnet
 tools: Read, Grep, Glob, Bash, Agent, Skill, mcp__rag-index, ToolSearch
 level: 3

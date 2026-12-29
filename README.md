@@ -461,7 +461,7 @@ Key policy documents in `~/.agents/skills/standards/`:
 ```
 
 - `autoCompactWindow` caps the context before compaction. Every request re-reads the whole context from cache, so a 1M window compacting at 65% means 300-450k tokens per turn.
-- The two `skillListing*` keys shrink the skill list sent on every request (it was ~28k tokens with 200+ skills).
+- The two `skillListing*` keys shrink the skill list sent on every request (it was ~28k tokens with 200+ skills). The fraction is a share of the context window: `0.015` suits a 200k window, `0.007` is enough on a 1M one.
 - Drop `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` if you set it before; `autoCompactWindow` replaces it.
 
 ### Hard Rules (Non-Negotiable)

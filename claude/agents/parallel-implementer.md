@@ -1,6 +1,6 @@
 ---
 name: parallel-implementer
-description: Use when you have a written plan of mostly independent tasks and want a fresh subagent per task with spec-compliance then code-quality review after each. Not for wave-gated plan execution (use phase-runner) or refactors (use refactor-orchestrator). Returns per-task review verdicts and final status.
+description: Run a written plan of independent tasks, one fresh subagent per task, with spec and quality review. Not for refactors (refactor-orchestrator).
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill, Agent
 level: 3

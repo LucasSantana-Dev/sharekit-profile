@@ -1,6 +1,6 @@
 ---
 name: document-specialist
-description: Use when you need external documentation, API or framework reference, package evaluation, or version facts, checked against local docs first. Not for editing docs (use writer). Returns cited findings with sources.
+description: Look up external docs, API references, packages and version facts, with sources. Not for editing docs (writer).
 model: sonnet
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, ToolSearch
 level: 2

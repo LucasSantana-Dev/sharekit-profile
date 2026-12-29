@@ -1,6 +1,6 @@
 ---
 name: qa-tester
-description: Use when you need interactive CLI or service testing through tmux sessions - start, drive, observe, clean up. Not for unit test authoring (use test-engineer). Returns a pass/fail report with captured output.
+description: Test a CLI or service interactively through tmux and report pass or fail. Not for writing tests (test-engineer).
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill, Artifact, ToolSearch
 level: 3

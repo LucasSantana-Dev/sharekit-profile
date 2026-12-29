@@ -1,6 +1,6 @@
 ---
 name: refactor-orchestrator
-description: Use when a refactor spans more than 5 files or crosses module boundaries - RAG pre-flight, plan with rollback, critic gate, parallel execution, two-stage review, ADR. Orchestrates only. Not for generic plans (use phase-runner) or ad-hoc parallel work (use team-coordinator). Returns phase report and ADR.
+description: Orchestrate a refactor over 5+ files or across modules - plan, rollback, critic gate, parallel execution, ADR.
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill, Agent
 level: 3

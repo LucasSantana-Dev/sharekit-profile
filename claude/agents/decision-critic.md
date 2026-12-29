@@ -1,6 +1,6 @@
 ---
 name: decision-critic
-description: Artifact-only adversarial reviewer for DECISIONS and analysis (Opus). Reasons solely on the provided ARTIFACT + CONTRACT, has NO evidence-gathering tools by construction, so it cannot fabricate facts from logs/evals it ran itself. Use for research-and-decide Phase 2; use `critic` for code/plan reviews that need to verify the codebase.
+description: Adversarial review of a decision or analysis, judging only the given artifact, no codebase access. For code or plans use critic.
 model: opus
 level: 3
 # Zero evidence-gathering tools BY CONSTRUCTION, belt-and-suspenders, two mechanisms, because the

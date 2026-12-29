@@ -1,6 +1,6 @@
 ---
 name: tdd-practitioner
-description: Use when writing production code that must follow strict Red-Green-Refactor - failing test first, minimal code, refactor green. Not for test strategy or e2e coverage (use test-engineer), pair cadence (use xp-navigator), or mutation checks (use mutation-tester). Returns code with tests and the red/green log.
+description: Write production code test-first, strict Red-Green-Refactor. Not for test strategy or e2e (test-engineer).
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 level: 3

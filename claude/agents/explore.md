@@ -1,6 +1,6 @@
 ---
 name: explore
-description: Use when you need to find files, symbols, or code patterns in a codebase. Read-only (Bash for search only). Not for review or audit judgments (use code-reviewer or critic) or for edits. Returns file paths with line references and a short summary.
+description: Read-only search for files, symbols and code patterns. Returns paths with lines. Not for review or edits.
 model: sonnet
 tools: Read, Grep, Glob, Bash
 level: 3

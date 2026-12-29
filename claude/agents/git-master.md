@@ -1,6 +1,6 @@
 ---
 name: git-master
-description: Git expert for atomic commits, rebasing, and history management with style detection
+description: Atomic commits, rebasing and git history management, matching the repo's style.
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 level: 3

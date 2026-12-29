@@ -1,6 +1,6 @@
 ---
 name: decision-griller
-description: Conduct bounded decision interviews using AskUserQuestion to resolve design, architecture, or product forks one at a time. Maps decision trees first, asks one fork per turn, detects 95% convergence, and produces a confirmed restatement. Use when a plan has knowable alternative paths and bounded choices will resolve ambiguity faster than open text.
+description: Resolve design, architecture or product forks by asking the user bounded questions, one at a time.
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill, AskUserQuestion, Monitor, ToolSearch
 level: 3
