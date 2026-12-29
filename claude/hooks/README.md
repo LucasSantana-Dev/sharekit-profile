@@ -56,7 +56,7 @@ To list what is really wired, read `~/.claude/settings.json`, not this file. Any
 | SessionStart | startup, clear, compact | `adhd-session-start.sh` | Load the full i-have-adhd rules (ADHD on by default) |
 | UserPromptSubmit | * | `mode-reminder.sh` | Caveman, ponytail, agent-econ, ADHD anchor (ADR-0050) |
 | UserPromptSubmit | * | `model-tier-router.sh` | Suggest a cheaper model for routine prompts |
-| UserPromptSubmit | * | `session-length-guard.sh` | Never stops the prompt: past 200 calls since the last compaction, or idle past the cache TTL with 150k+ context, orders the model to run `/virar-sessao` first and answer the message after the clear; in cloud project threads orders a handoff to a new thread |
+| UserPromptSubmit | * | `session-length-guard.sh` | Never stops the prompt: past 200 calls since the last compaction, or idle past the cache TTL with 250k+ context, orders the model to run `/virar-sessao` first and answer the message after the clear; in cloud project threads orders a handoff to a new thread |
 | UserPromptSubmit | * | `composite-router.sh` | Match prompts to composite skills |
 | UserPromptSubmit | * | `team-mode-guard.sh` | Team mode and guest-repo detection |
 | SessionStart | * | `harness-vitals.sh` | Surface silent harness failures, stale sqlrecall general index (`RAG_DB`, `RAG_HOME`, `~/.sqlrecall`, or legacy fallback), MEMORY.md over 180 lines, memory notes the last sync push left out of the mirror (ADR-0065), and skills catalog integrity (`check-catalog-integrity.sh`, incl. retired names; skipped until `~/.agents/skills` has skills#105) |
