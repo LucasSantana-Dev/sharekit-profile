@@ -1,6 +1,6 @@
 ---
 name: designer
-description: Use when building or refining UI/UX with working code - layout, components, visual polish. Not for animation craft (use frontend-motion-specialist) or full pipeline page builds (use repaint-builder). Returns implemented interface changes.
+description: Build or refine UI/UX in working code - layout, components, visual polish. Not for full page builds (repaint-builder).
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 level: 2

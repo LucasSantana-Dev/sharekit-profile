@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Use when code needs severity-rated review - logic defects, SOLID, style, performance, quality. Not for plan or architecture critique (use critic), standards-plus-spec review of a whole diff (use pr-reviewer), or vulnerability hunting (use security-reviewer). Returns findings ranked by severity.
+description: Severity-rated code review - logic, SOLID, style, performance. Not for plans (critic) or vulnerabilities (security-reviewer).
 model: sonnet
 tools: Read, Grep, Glob, Bash
 level: 3

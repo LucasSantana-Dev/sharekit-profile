@@ -1,6 +1,6 @@
 ---
 name: tracer
-description: Use when behavior is unexplained and you need competing hypotheses weighed with evidence for and against, uncertainty, and next probes. Read-only. Not for applying fixes (use debugger or systematic-debugger). Returns ranked hypotheses and the next probe to run.
+description: Read-only - weigh competing hypotheses for unexplained behavior and name the next probe. Not for fixes (debugger).
 model: sonnet
 tools: Read, Grep, Glob, Bash
 level: 3

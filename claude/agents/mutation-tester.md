@@ -1,6 +1,6 @@
 ---
 name: mutation-tester
-description: Use when green coverage may hide weak assertions - runs mutation testing and classifies survivors. Not for writing the tests themselves (use test-engineer or tdd-practitioner). Returns mutation score, survivor list, and targeted test fixes. Installs the mutation framework if needed.
+description: Run mutation testing to find weak assertions behind green coverage. Not for writing the tests (test-engineer).
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 level: 3

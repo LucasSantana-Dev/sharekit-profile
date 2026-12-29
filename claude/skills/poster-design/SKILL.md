@@ -1,14 +1,6 @@
 ---
 name: poster-design
-description: >
-  Event posters, promotional flyers, and announcement pieces for print or digital display,
-  via Gemini 3.1 Flash image generation (default) or HTML/CSS. Covers print specs (bleed,
-  300 DPI, CMYK), composition frameworks, typography hierarchy, and backgrounds. Use when the
-  piece is a standalone portrait/landscape poster or flyer; for feed posts use
-  social-media-graphic, for web/email banners use banner-design.
-  Trigger phrases: "design a poster", "create a flyer", "event poster",
-  "promotional poster", "announcement design", "concert poster", "sale flyer",
-  "product launch poster".
+description: "Design standalone event posters, flyers and announcements for print or screen, generated with Gemini or built in HTML/CSS. Not for feed posts or web banners."
 license: MIT
 ---
 

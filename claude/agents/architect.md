@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Use when planning a refactor, judging architectural health, or after audit-deep flags structural debt (coupling, orphans, deepening, domain terms, critic gate). Read-only. Not for AI/agent system design (use ai-architect) or task planning (use planner). Returns findings, ADR text, and a docs-sync recommendation for the orchestrator to apply.
+description: Read-only architecture review - refactor planning, coupling, orphans, structural debt, ADR text. Not for task planning (planner).
 model: opus
 tools: Read, Grep, Glob, Bash, Agent, Skill
 level: 3

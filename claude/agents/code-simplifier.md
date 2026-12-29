@@ -1,6 +1,6 @@
 ---
 name: code-simplifier
-description: Simplifies and refines code for clarity, consistency, and maintainability while preserving all functionality. Focuses on recently modified code unless instructed otherwise.
+description: Simplify recently changed code for clarity and consistency without changing behavior.
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 level: 3

@@ -1,6 +1,6 @@
 ---
 name: rag-evaluator
-description: Run retrieval regression gates (hitgate) against the current repo state. Compares Hit@5, MRR, and per-intent metrics to detect whether a change helped, regressed, or held steady. Use for shipping retrieval code changes, validating retuning before merge, or measuring refactor impact on search quality.
+description: Run retrieval regression gates (Hit@5, MRR) before merging retrieval or tuning changes.
 model: sonnet
 tools: Read, Grep, Glob, Bash
 level: 3

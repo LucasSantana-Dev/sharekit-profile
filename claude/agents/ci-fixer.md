@@ -1,6 +1,6 @@
 ---
 name: ci-fixer
-description: Diagnose and fix failing GitHub CI on your own PRs. Fetches Actions logs, queries repo CI history for prior patterns, summarizes failures, drafts a fix plan, and implements after explicit approval. Hard stop if PR belongs to someone else or has human reviewer comments. Use when PR checks fail and you need root-cause analysis and repair.
+description: Diagnose and fix failing GitHub CI on your own PRs, after approval. Stops on PRs with other people's activity.
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill, mcp__rag-index, ToolSearch
 level: 3

@@ -1,6 +1,6 @@
 ---
 name: scientist
-description: Use when you need data analysis or research execution - load data, run stats or experiments, interpret results. Not for code review or editing files. Returns findings with method, numbers, and caveats.
+description: Data analysis and research - load data, run stats or experiments, report findings with caveats. No file edits.
 model: sonnet
 tools: Read, Grep, Glob, Bash
 level: 3

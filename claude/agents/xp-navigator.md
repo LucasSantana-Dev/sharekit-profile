@@ -1,6 +1,6 @@
 ---
 name: xp-navigator
-description: Use when running structured Extreme Programming pair cycles (plan, test, implement, refactor, release) with a human pair. Not for solo TDD enforcement (use tdd-practitioner), test strategy (use test-engineer), or mutation testing (use mutation-tester). Returns cycle status and next step.
+description: Guide Extreme Programming pair cycles (plan, test, implement, refactor, release) with a human pair.
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill, Agent
 level: 3

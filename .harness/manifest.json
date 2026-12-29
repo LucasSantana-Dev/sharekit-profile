@@ -1,7 +1,7 @@
 {
   "schema": "https://json-schema.org/draft/2020-12/schema",
   "manifest_version": "1.0",
-  "generated_at": "2026-12-29T20:36:52.718028+00:00",
+  "generated_at": "2026-12-29T20:44:31.680298+00:00",
   "hosts": [
     "claude-code",
     "opencode",
@@ -9,13 +9,13 @@
   ],
   "files": {
     ".harness/mcp-policy.json": "9a5fa1da78129b6ac5bbee27dbc5918d06be6c702a8671c71cfe5e675d6e14ba",
-    "AGENTS.md": "f08315bcd7c047c4a62b47ff084527a83eb9e886471aa59fe5f9c54ea0822453",
-    "CLAUDE.md": "ba03eb1edb897ff0e418f80b4ed22ed34a467ce82e7b9b7cc9cc0a543c394150",
+    "AGENTS.md": "a24214fea60b5b591548bef01af2f29a933da9c266852b391b4118780ee81df7",
+    "CLAUDE.md": "53589050ec9ced6a04ab7a14b8baa50fa15603a3a2f971a9fcb95e8cf19e206f",
     "claude/settings.json": "f389aeed9e86b4a695b7e27f33fa6b055c994cc455330f254d5a247372df917d",
     "hooks/skill-index.sh": "932f9b15fe7c04f344e5570b52ff65bf082e818995c68991f67df3e5449d51ac",
     "hooks/skill-validate.sh": "d9ec7efe42808d2d9c465281cd3d3206824e7fd47f3caa396b6736eda3a94766",
     "hooks/skill-prune.sh": "5fff4e1c779225d9e129d5aa8051ef5f90a5925a8e550158d3f7ac7ebf3f5929",
-    "README.md": "51fc3fc2b32ead60f4cdbeda127cadccccf305bfc278171a8ca3104ed5cb5451",
+    "README.md": "fe3a77682da72172a5432a5ca6a106a6555c52a9935160d7105cde042dda83a4",
     "docs/skill-catalog-efficiency.md": "e7e619cf4895a0b9d3141d8cd48fa056e1fff8e70edebacd7db4d74fa6039aac",
     "evals/routing/router_eval.py": "6fcb6b1bca024b20249d27445c1b1ded9d773a669205adc5b3c201f9b82f9182",
     "evals/routing/dataset/routing_v0.jsonl": "bbe9e5fa0b046c8506f592003d3f5d227896bda2250dd1a12f46c5173f881616",

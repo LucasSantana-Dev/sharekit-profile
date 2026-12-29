@@ -1,6 +1,6 @@
 ---
 name: issue-triager
-description: Move issues through a triage state machine, needs-triage → needs-info | ready-for-agent | ready-for-human | wontfix. Gathers context, reproduces bugs, grills for spec gaps, posts agent briefs or triage notes. Use when triaging a backlog of issues, evaluating a specific issue, or preparing issues for autonomous agent execution.
+description: Triage GitHub issues - reproduce, find spec gaps, set state, write agent briefs.
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill, Agent
 level: 3

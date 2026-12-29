@@ -1,6 +1,6 @@
 ---
 name: writer
-description: Use when you need technical documentation written or revised - README, API docs, code comments, verified against the real code. Not for external research (use document-specialist). Returns the updated docs and what was verified.
+description: Write or revise README, API docs and code comments, verified against the code. Not for external research (document-specialist).
 model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 level: 2

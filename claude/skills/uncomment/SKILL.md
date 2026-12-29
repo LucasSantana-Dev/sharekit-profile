@@ -1,6 +1,6 @@
 ---
 name: uncomment
-description: "Strip comments from source code with uncomment (github.com/Goldziher/uncomment), a tree-sitter CLI that removes only real comment nodes across 300+ languages, never text inside strings, and keeps TODO/FIXME, doc comments and lint directives by default. Use for 'remove the comments', 'this file is drowning in AI comments', 'strip the narration', cleaning generated code before review. Always dry-run first; it deletes WHY-comments too, so it is a scoped tool, not a repo-wide pass."
+description: "Strip narration comments from source code with the uncomment CLI. Use for 'remove the comments' or cleaning generated code. Scoped tool, dry-run first."
 ---
 
 # uncomment

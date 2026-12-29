@@ -461,7 +461,7 @@ Key policy documents in `~/.agents/skills/standards/`:
 ```
 
 - `autoCompactWindow` caps the context before compaction. Every request re-reads the whole context from cache, but each compaction rewrites the prefix at 40x the cache-read price (Opus 5.6, 1h cache), so too small costs more than too large. Measured on one heavy setup that kept 197k after each compaction: a 300k window compacted every 16 calls and spent 28% of the bill on it; replaying the same sessions, 400k cost 17% less. Aim for about 200k above the context of the first request after a compaction.
-- The two `skillListing*` keys shrink the skill list sent on every request (it was ~28k tokens with 200+ skills).
+- The two `skillListing*` keys shrink the skill list sent on every request (it was ~28k tokens with 200+ skills). The fraction is a share of the context window: `0.015` suits a 200k window, `0.007` is enough on a 1M one.
 - Drop `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` if you set it before; `autoCompactWindow` replaces it.
 
 ### Hard Rules (Non-Negotiable)

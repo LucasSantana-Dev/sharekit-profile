@@ -1,6 +1,6 @@
 ---
 name: copywriting-frameworks
-description: Framework-driven copywriting for ads, landing pages, emails, sales pages, and CTAs. Includes AIDA, PAS, BAB, 4Ps, StoryBrand, QUEST, FAB, and more. Use when writing conversion-focused copy, ad creative, headlines, email sequences, sales pages, or when the user mentions copywriting frameworks, persuasive writing, or direct response copy.
+description: "Conversion copy with frameworks (AIDA, PAS, BAB, StoryBrand): ads, landing pages, headlines, email sequences, sales pages, CTAs."
 license: MIT
 origin: custom
 author: Rebecca Rae Barton
