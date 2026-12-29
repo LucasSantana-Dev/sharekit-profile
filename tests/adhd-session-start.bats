@@ -65,3 +65,11 @@ plugin_hook() {
   [ -n "$output" ]
   printf '%s' "$output" | jq -e '.hookSpecificOutput.hookEventName == "SessionStart" and (.hookSpecificOutput.additionalContext | contains("ADHD mode is ON"))'
 }
+
+@test "adhd SessionStart: the injected rules stay short and complete" {
+  run plugin_hook
+  [ "$status" -eq 0 ]
+  rules="$(printf '%s' "$output" | jq -r '.hookSpecificOutput.additionalContext')"
+  [ "${#rules}" -le 2600 ]
+  [ "$(printf '%s\n' "$rules" | grep -cE '^[0-9]+\. ')" -eq 10 ]
+}
