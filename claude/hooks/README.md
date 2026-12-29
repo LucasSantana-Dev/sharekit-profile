@@ -53,7 +53,7 @@ To list what is really wired, read `~/.claude/settings.json`, not this file. Any
 | PreToolUse | Agent, Task | `check-analysis-agent-type.sh` | Analysis agents must use write-incapable types |
 | PostToolUse | Write, Edit, MultiEdit | `skill-quality-gate.sh` | Skill quality gate on edits (calls `gate.sh`) |
 | PostToolUse | * (async) | `tool-logger.sh` | Trajectory log, skill invocation log, rtk-miss log (one process) |
-| SessionStart | startup, clear, compact | `adhd-session-start.sh` | Load the full i-have-adhd rules (ADHD on by default) |
+| SessionStart | startup, clear, compact | `adhd-session-start.sh` | Load the short form of the i-have-adhd rules (ADHD on by default) |
 | UserPromptSubmit | * | `mode-reminder.sh` | Caveman, ponytail, agent-econ, ADHD anchor (ADR-0050) |
 | UserPromptSubmit | * | `model-tier-router.sh` | Suggest a cheaper model for routine prompts |
 | UserPromptSubmit | * | `session-length-guard.sh` | Never stops the prompt: past 200 calls since the last compaction, or idle past the cache TTL with 150k+ context, orders the model to run `/virar-sessao` first and answer the message after the clear; in cloud project threads orders a handoff to a new thread |
