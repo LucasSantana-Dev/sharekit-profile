@@ -19,11 +19,12 @@
 #   SESSION_GUARD_TURNS_WARN (150)    warn once before the limit
 #   SESSION_GUARD_ENFORCE   (1)       0 turns both orders back into warnings
 #   SESSION_GUARD_ORDER_EVERY (50)    model calls before the turn order repeats
-#   SESSION_GUARD_IDLE_ORDER_CTX (150000) min context tokens for the idle order
+#   SESSION_GUARD_IDLE_ORDER_CTX (250000) min context tokens for the idle order
 #
 # Enforcing (default): past SESSION_GUARD_TURNS calls since the last compaction,
 # or after an idle gap past the cache TTL with SESSION_GUARD_IDLE_ORDER_CTX of
-# context (startup alone is about 100k; below that the idle gap only warns), the
+# context (below that the idle gap only warns: measured 2026-12-29, one order costs
+# about $1.90 plus a new 134k start, so it only pays on a large context), the
 # prompt goes through and the model is ordered to run the virar-sessao skill
 # first (owner decision, 2026-12-24: run it instead of stopping the session).
 # The pending message is carried in the handoff and answered after the clear.
@@ -61,7 +62,7 @@ TURNS = int(env("SESSION_GUARD_TURNS", "200"))
 TURNS_WARN = int(env("SESSION_GUARD_TURNS_WARN", "150"))
 ENFORCE = env("SESSION_GUARD_ENFORCE", "1") != "0"
 ORDER_EVERY = int(env("SESSION_GUARD_ORDER_EVERY", "50"))
-IDLE_ORDER_CTX = int(env("SESSION_GUARD_IDLE_ORDER_CTX", "150000"))
+IDLE_ORDER_CTX = int(env("SESSION_GUARD_IDLE_ORDER_CTX", "250000"))
 REMOTE = env("CLAUDE_CODE_REMOTE", "") == "true"
 prompt = str(hook.get("prompt") or "")
 
