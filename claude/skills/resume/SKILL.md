@@ -91,6 +91,15 @@ Read order:
 4. Subagent checkpoints: `python3 "${DEV_ROOT:-$HOME/dev}/harness-evals/swarm_state.py"`. Any LOST in-flight agents from a crashed swarm must be re-dispatched or explicitly abandoned before new work; inspect their uncommitted worktree files first. Do not propose the next phase while agents are LOST.
 5. Current git branch, status, and open PRs.
 
+Context budget: a resume that fills the window defeats the clear that came before it.
+
+- The handoff is the summary. Do not open the files, notes or skills it lists in advance. Open one
+  only when the exact next action needs it now, and read the part you need (grep, then a range).
+- Always read what the handoff marks as `LEIA ANTES` (or "read first"), and any owner rule or gate
+  that governs the next action. Saving tokens never justifies skipping those.
+- If a subagent will do the next action, do not read its material here: put the paths in its brief
+  and let it read them. Read in this session only what you need to brief it and review the result.
+
 Post-incident check: after loading the handoff, scan for OPEN incident flags (P0/P1 failures). If present, surface them before anything else: a committed root-cause artifact (ADR or incident-log) is required before the next task proceeds. Do not recommend the next task, or silently skip the flag.
 
 Return, in this order:
