@@ -72,13 +72,15 @@ order(run(4))  # Compaction restarted the cycle.
 assert "virar-sessao e siga" not in warning(run(4, sid="off", enforce=False))
 small = warning(run(1, idle=70, sid="idle-small"))
 assert "cache" in small and "virar-sessao e siga" not in small, small
-order(run(1, idle=70, ctx=160000, sid="idle-big"))
-order(run(1, idle=70, ctx=160000, sid="idle-big"))  # A second idle gap.
-order(run(195, defaults=True, idle=70, ctx=160000, sid="idle-late"))
-assert not run(201, defaults=True, ctx=160000, sid="idle-late")  # The idle order starts the wait too.
-order(run(245, defaults=True, ctx=160000, sid="idle-late"))
+mid = run(1, idle=70, ctx=240000, sid="idle-mid")
+assert mid and "obrigat" not in json.dumps(mid, ensure_ascii=False)  # Only warns.
+order(run(1, idle=70, ctx=260000, sid="idle-big"))
+order(run(1, idle=70, ctx=260000, sid="idle-big"))  # A second idle gap.
+order(run(195, defaults=True, idle=70, ctx=260000, sid="idle-late"))
+assert not run(201, defaults=True, ctx=260000, sid="idle-late")  # The idle order starts the wait too.
+order(run(245, defaults=True, ctx=260000, sid="idle-late"))
 for i, prompt in enumerate(("/compact", "/virar-sessao", "quero virar sessão")):
-    assert not run(4, prompt=prompt, idle=70, ctx=160000, sid=f"exempt-{i}")
+    assert not run(4, prompt=prompt, idle=70, ctx=260000, sid=f"exempt-{i}")
 assert not run(4, reset=True)
 assert warning(run(3))  # New warning cycle after compaction.
 
