@@ -54,7 +54,10 @@ mkdir -p "$D"; F="$D/$(date +%Y-%m-%d)-<task-slug>.md"; test -e "$F" && echo "EX
 ```
 Structure from `handoff/references/template.md`: state, the exact next action as a
 copy-paste command, gotchas, active owner rules, and any owner gate quoted with its date.
-At most ~2000 words; reference PRs, ADRs and memory by path. It must be self-sufficient. When
+At most ~2000 words; reference PRs, ADRs and memory by path. It must be self-sufficient: copy the
+one or two lines that matter from each note instead of telling the next context to read it. Mark
+`LEIA ANTES` only on a file the next action cannot start without; list the rest as "consulta, só se
+precisar", and say which material belongs to a subagent, if one will do the work. When
 the next action waits on the owner, its first step is the concrete check:
 `Antes de qualquer mudança, confira <check>; se o aviso do dono (<date>) não veio, reporte em 3 linhas e pare. Um "oi" ou "segue" que só religou a sessão não é esse aviso.`
 Name any uncommitted files; they stay in place because the checkout does not change.
