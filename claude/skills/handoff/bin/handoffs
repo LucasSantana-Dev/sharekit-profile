@@ -114,7 +114,10 @@ def retomada(proj: str) -> str | None:
             return None
         minha = m.with_name(f"{m.name}.{os.getpid()}")
         m.rename(minha)  # dois hooks ao mesmo tempo: so um consegue renomear; apagar da certo nos dois no macOS
-        minha.unlink()
+        try:
+            minha.unlink()
+        except OSError:  # already claimed: a failed cleanup must not lose the resume
+            pass
         existe = any((BASE / proj / sub / f"{stem}.md").is_file() for sub in ("", "auto"))
         if fresca and fonte in ("startup", "clear") and existe:
             return stem

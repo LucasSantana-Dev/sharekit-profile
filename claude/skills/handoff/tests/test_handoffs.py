@@ -40,7 +40,7 @@ class HandoffsTest(unittest.TestCase):
         if stdin is None:
             stdin = json.dumps({"source": source}) if source else ""
         return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.cwd, env=env or self.env,
-                              input=stdin, capture_output=True, text=True, timeout=10)
+                              input=stdin, capture_output=True, text=True, encoding="utf-8", timeout=10)
 
     def hook(self, source=None):
         r = self.run_cmd("hook", source=source)
@@ -78,25 +78,32 @@ class HandoffsTest(unittest.TestCase):
         self.assertFalse(self.marca.exists())
         self.assertEqual(self.hook("startup"), self.plain())
 
-    def test_two_hooks_at_once_resume_only_once(self):
-        # On macOS two processes can both unlink the same mark without an error: here unlink removes nothing.
+    def hook_with_unlink(self, unlink):
+        """Run the hook on a clear, with Path.unlink replaced by the given lambda."""
         code = (
             "import pathlib, runpy, sys\n"
-            "pathlib.Path.unlink = lambda *a, **k: None\n"
+            f"pathlib.Path.unlink = {unlink}\n"
             "sys.argv = sys.argv[1:]\n"
             "runpy.run_path(sys.argv[0], run_name='__main__')\n"
         )
-        payload = json.dumps({"source": "clear"})
+        r = subprocess.run([sys.executable, "-c", code, str(SCRIPT), "hook"],
+                           input=json.dumps({"source": "clear"}), env=self.env, cwd=self.cwd,
+                           capture_output=True, text=True, encoding="utf-8", timeout=10)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout
 
-        def hook():
-            r = subprocess.run([sys.executable, "-c", code, str(SCRIPT), "hook"], input=payload, env=self.env,
-                               cwd=self.cwd, capture_output=True, text=True, encoding="utf-8")
-            self.assertEqual(r.returncode, 0, r.stderr)
-            return r.stdout
-
+    def test_two_hooks_at_once_resume_only_once(self):
+        # On macOS two processes can both unlink the same mark without an error: here unlink removes nothing.
+        keep = "lambda *a, **k: None"
         self.virar()
-        self.assert_resumes(hook())
-        self.assertNotIn("initialUserMessage", hook())
+        self.assert_resumes(self.hook_with_unlink(keep))
+        self.assertNotIn("initialUserMessage", self.hook_with_unlink(keep))
+
+    def test_cleanup_failure_still_resumes(self):
+        fail = "lambda *a, **k: (_ for _ in ()).throw(PermissionError())"
+        self.virar()
+        self.assert_resumes(self.hook_with_unlink(fail))
+        self.assertEqual(self.hook_with_unlink(fail), self.plain())
 
     def test_clear_resumes(self):
         self.virar()
