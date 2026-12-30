@@ -78,6 +78,26 @@ class HandoffsTest(unittest.TestCase):
         self.assertFalse(self.marca.exists())
         self.assertEqual(self.hook("startup"), self.plain())
 
+    def test_two_hooks_at_once_resume_only_once(self):
+        # On macOS two processes can both unlink the same mark without an error: here unlink removes nothing.
+        code = (
+            "import pathlib, runpy, sys\n"
+            "pathlib.Path.unlink = lambda *a, **k: None\n"
+            "sys.argv = sys.argv[1:]\n"
+            "runpy.run_path(sys.argv[0], run_name='__main__')\n"
+        )
+        payload = json.dumps({"source": "clear"})
+
+        def hook():
+            r = subprocess.run([sys.executable, "-c", code, str(SCRIPT), "hook"], input=payload, env=self.env,
+                               cwd=self.cwd, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return r.stdout
+
+        self.virar()
+        self.assert_resumes(hook())
+        self.assertNotIn("initialUserMessage", hook())
+
     def test_clear_resumes(self):
         self.virar()
         self.assert_resumes(self.hook("clear"))

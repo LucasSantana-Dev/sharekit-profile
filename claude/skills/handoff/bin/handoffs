@@ -112,7 +112,9 @@ def retomada(proj: str) -> str | None:
             return None
         if fresca and alvo != proj:  # outro projeto: fica ate expirar
             return None
-        m.unlink()
+        minha = m.with_name(f"{m.name}.{os.getpid()}")
+        m.rename(minha)  # dois hooks ao mesmo tempo: so um consegue renomear; apagar da certo nos dois no macOS
+        minha.unlink()
         existe = any((BASE / proj / sub / f"{stem}.md").is_file() for sub in ("", "auto"))
         if fresca and fonte in ("startup", "clear") and existe:
             return stem
