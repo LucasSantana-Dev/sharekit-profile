@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.20.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.19.0...v0.20.0) (2026-12-30)
+
+
+### Features
+
+* **review:** compare old and new behavior on the same inputs ([#287](https://github.com/LucasSantana-Dev/sharekit-profile/issues/287)) ([3003473](https://github.com/LucasSantana-Dev/sharekit-profile/commit/3003473d4246149bf49be668935c7907ffe00d8e))
+* **skills:** offer scoped LoreKite handoff and resume by explicit opt-in ([#297](https://github.com/LucasSantana-Dev/sharekit-profile/issues/297)) ([b86bf96](https://github.com/LucasSantana-Dev/sharekit-profile/commit/b86bf960bfe994bd44c7f89dfd54ee9fad28eba3))
+* **skills:** verify a cited memory.v1 decision across handoff and resume ([#298](https://github.com/LucasSantana-Dev/sharekit-profile/issues/298)) ([a464e75](https://github.com/LucasSantana-Dev/sharekit-profile/commit/a464e75722ed92ede5de7b75ecea0b00cbd14305))
+
+
+### Bug Fixes
+
+* **handoff:** resume a mark only once when two hooks run together ([#303](https://github.com/LucasSantana-Dev/sharekit-profile/issues/303)) ([1a0e821](https://github.com/LucasSantana-Dev/sharekit-profile/commit/1a0e8216b13c7f71067dfa6b52cd1b917df415b4))
+* **hooks:** deduplicate startup context in active config ([#292](https://github.com/LucasSantana-Dev/sharekit-profile/issues/292)) ([773fdda](https://github.com/LucasSantana-Dev/sharekit-profile/commit/773fddaf5804f8948f143cde41ae1031457c41a1))
+* **hooks:** monitor the configured sqlrecall index freshness ([#289](https://github.com/LucasSantana-Dev/sharekit-profile/issues/289)) ([efb2b6b](https://github.com/LucasSantana-Dev/sharekit-profile/commit/efb2b6b8934847cfa6b4838e9b4e15ea5c48137d))
+* **hooks:** run hook Python in isolated mode ([#285](https://github.com/LucasSantana-Dev/sharekit-profile/issues/285)) ([b7060c8](https://github.com/LucasSantana-Dev/sharekit-profile/commit/b7060c824c6a35da7dcd4c24241b7e3efcb0bc17))
+* **hooks:** stop forcing cheap sessions to restart and price the 5.6 models ([#301](https://github.com/LucasSantana-Dev/sharekit-profile/issues/301)) ([a9a4346](https://github.com/LucasSantana-Dev/sharekit-profile/commit/a9a4346a719d64034e14d4589e4c8189b1612ed6))
+* **hooks:** support LoreKite and reject mixed context pack installations ([#296](https://github.com/LucasSantana-Dev/sharekit-profile/issues/296)) ([e2514fe](https://github.com/LucasSantana-Dev/sharekit-profile/commit/e2514fe282edf9b1d2cd0e7bb4c5a2115dc502cd))
+* **hooks:** support opt-in packaged sqlrecall context packs ([#291](https://github.com/LucasSantana-Dev/sharekit-profile/issues/291)) ([b8b0d17](https://github.com/LucasSantana-Dev/sharekit-profile/commit/b8b0d17d053783477d1052daf22b9574bcf34b74))
+* **plugin:** bundle the classifier for optional SQLRecall context packs ([#294](https://github.com/LucasSantana-Dev/sharekit-profile/issues/294)) ([f403bdb](https://github.com/LucasSantana-Dev/sharekit-profile/commit/f403bdb99f11a0b8371ae18ba1d2a957cbc55de3))
+* **release:** keep sharekit profile version in sync ([#290](https://github.com/LucasSantana-Dev/sharekit-profile/issues/290)) ([e337fc5](https://github.com/LucasSantana-Dev/sharekit-profile/commit/e337fc579e33127ab216651cd91b34e53ca824ce))
+* **review:** report incomplete comparisons as JSON ([#288](https://github.com/LucasSantana-Dev/sharekit-profile/issues/288)) ([3ad6354](https://github.com/LucasSantana-Dev/sharekit-profile/commit/3ad6354d5dbee003b470b14a6c6a815118ae6c82))
+* **skills:** read only what the next action needs when resuming a handoff ([#299](https://github.com/LucasSantana-Dev/sharekit-profile/issues/299)) ([f6f2cff](https://github.com/LucasSantana-Dev/sharekit-profile/commit/f6f2cffe462d15794e6089b4e4039aa8c07e78e3))
+
+
+### Performance Improvements
+
+* **hooks:** inject a short form of the ADHD rules at session start ([#300](https://github.com/LucasSantana-Dev/sharekit-profile/issues/300)) ([fbd05be](https://github.com/LucasSantana-Dev/sharekit-profile/commit/fbd05be0092487f5519466055d1cd48597b70454))
+
 ## [0.19.0](https://github.com/LucasSantana-Dev/sharekit-profile/compare/v0.18.0...v0.19.0) (2026-12-24)
 
 
